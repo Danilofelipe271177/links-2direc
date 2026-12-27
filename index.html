@@ -8,9 +8,9 @@
     <meta property="og:title" content="2ª DIREC · Links oficiais" />
     <meta property="og:description" content="Site, Instagram, contatos da SEEC/RN, endereço e telefone da 2ª Diretoria Regional de Educação e Cultura do RN." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://danilofelipe271177.github.io/links-2direc/profile.jpg" />
     <meta property="og:url" content="https://danilofelipe271177.github.io/links-2direc/" />
     <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://danilofelipe271177.github.io/links-2direc/profile.jpg" />
     <meta name="theme-color" content="#171e63" />
     <link rel="icon" href="profile.jpg" />
     <title>2ª DIREC · Links oficiais</title>
@@ -458,19 +458,52 @@
         transform-origin: left;
       }
       .cities p { margin: 0 0 14px; font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
+      .cities p strong { color: var(--navy); font-weight: 800; }
       .city-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-      .city-chips li {
+      .city-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 42px;
+        font: inherit;
         font-size: 0.82rem;
         font-weight: 600;
         color: var(--navy);
         background: #fff;
         border: 1.5px solid var(--line);
-        padding: 8px 13px;
+        padding: 8px 8px 8px 13px;
         border-radius: 999px;
-        transition: transform 260ms var(--spring), border-color 220ms ease, background 220ms ease;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring), border-color 220ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
       }
-      .city-chips li:hover { transform: translateY(-2px) scale(1.04); border-color: var(--yellow); background: var(--yellow-soft); }
-      .city-chips li.sede {
+      .city-chip:hover { transform: translateY(-2px) scale(1.04); border-color: var(--yellow); background: var(--yellow-soft); }
+      .city-chip:active { transform: scale(0.96); transition-duration: 90ms; }
+      .city-chip:focus-visible, .schools-close:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      .city-chip .city-count {
+        display: inline-grid;
+        place-items: center;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: var(--yellow-soft);
+        color: var(--navy);
+        font-size: 0.74rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        transition: background 220ms ease, color 220ms ease;
+      }
+      .city-chip .city-chevron {
+        width: 14px; height: 14px;
+        margin-right: 3px;
+        color: var(--muted);
+        transition: transform 320ms var(--spring), color 220ms ease;
+      }
+      .city-chip.sede {
         background: var(--navy);
         border-color: var(--navy);
         color: #fff;
@@ -478,11 +511,117 @@
         box-shadow: 0 6px 16px rgba(23, 30, 99, 0.28);
         animation: sede-glow 3.2s ease-in-out infinite;
       }
+      .city-chip.sede .sede-tag { color: var(--yellow); font-weight: 800; }
+      .city-chip.sede .city-count { background: var(--yellow); color: var(--navy-deep); }
+      .city-chip.sede .city-chevron { color: var(--yellow); }
       @keyframes sede-glow {
         0%, 100% { box-shadow: 0 6px 16px rgba(23, 30, 99, 0.28); }
         50% { box-shadow: 0 6px 22px rgba(255, 212, 0, 0.45); }
       }
-      .city-chips li.sede span { color: var(--yellow); font-weight: 800; }
+      .city-chip[aria-expanded="true"] {
+        background: var(--yellow);
+        border-color: var(--yellow);
+        color: var(--navy-deep);
+        font-weight: 800;
+        box-shadow: 0 10px 22px rgba(255, 212, 0, 0.38);
+        animation: none;
+      }
+      .city-chip[aria-expanded="true"] .sede-tag { color: var(--navy-deep); }
+      .city-chip[aria-expanded="true"] .city-count { background: var(--navy); color: #fff; }
+      .city-chip[aria-expanded="true"] .city-chevron { color: var(--navy-deep); transform: rotate(180deg); }
+
+      /* Painel com as escolas do município tocado */
+      .schools-panel {
+        margin-top: 16px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        animation: schools-in 520ms var(--spring) both;
+      }
+      @keyframes schools-in {
+        from { opacity: 0; transform: translateY(16px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .schools-head {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 17px 18px;
+        color: #fff;
+        background: linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        overflow: hidden;
+      }
+      .schools-head .tile { width: 44px; height: 44px; border-radius: 14px; background: var(--yellow); color: var(--navy-deep); }
+      .schools-head .tile svg { width: 22px; height: 22px; }
+      .schools-head-text { flex: 1; min-width: 0; }
+      .schools-head h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        overflow-wrap: anywhere;
+      }
+      .schools-head p { margin: 3px 0 0; font-size: 0.82rem; line-height: 1.4; color: #c9cff5; }
+      .schools-head p strong { color: var(--yellow); font-weight: 800; }
+      .schools-gear {
+        position: absolute;
+        width: 130px; height: 130px;
+        top: -58px; right: 34px;
+        color: rgba(255, 212, 0, 0.14);
+        animation: spin 60s linear infinite;
+        pointer-events: none;
+      }
+      .schools-close {
+        position: relative;
+        flex: none;
+        width: 40px; height: 40px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring), background 220ms ease;
+      }
+      .schools-close svg { width: 17px; height: 17px; }
+      .schools-close:hover { background: rgba(255, 255, 255, 0.26); transform: rotate(90deg) scale(1.06); }
+      .schools-close:active { transform: scale(0.94); transition-duration: 90ms; }
+      .school-list { margin: 0; padding: 8px 10px 12px; list-style: none; counter-reset: school; }
+      .school-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 8px;
+        border-radius: 14px;
+        animation: school-in 480ms var(--spring) both;
+        animation-delay: calc(var(--i, 0) * 45ms);
+        transition: background 200ms ease;
+      }
+      .school-list li:hover { background: var(--yellow-soft); }
+      .school-list li + li { border-top: 1px solid #f0eddd; }
+      @keyframes school-in {
+        from { opacity: 0; transform: translateX(-14px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .school-num {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 30px; height: 30px;
+        border-radius: 10px;
+        background: var(--navy);
+        color: var(--yellow);
+        font-size: 0.78rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .school-name { font-size: 0.92rem; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
 
       /* ---------- Compartilhar / rodapé ---------- */
       .share-row { margin: 30px 0 6px; text-align: center; }
@@ -549,28 +688,8 @@
           from { opacity: 0; transform: translateY(26px) scale(0.97); }
           to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        /* Revelação ao rolar (classe aplicada pelo JS; sem JS, tudo visível) */
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 620ms ease, transform 720ms var(--spring); }
-        .reveal.in { opacity: 1; transform: translateY(0); }
-        .reveal .city-chips li { opacity: 0; transform: translateY(14px) scale(0.92); }
-        .reveal.in .city-chips li {
-          opacity: 1; transform: translateY(0) scale(1);
-          transition: opacity 420ms ease, transform 560ms var(--spring), border-color 220ms ease, background 220ms ease;
-        }
-        .reveal.in .city-chips li:nth-child(1) { transition-delay: 60ms; }
-        .reveal.in .city-chips li:nth-child(2) { transition-delay: 115ms; }
-        .reveal.in .city-chips li:nth-child(3) { transition-delay: 170ms; }
-        .reveal.in .city-chips li:nth-child(4) { transition-delay: 225ms; }
-        .reveal.in .city-chips li:nth-child(5) { transition-delay: 280ms; }
-        .reveal.in .city-chips li:nth-child(6) { transition-delay: 335ms; }
-        .reveal.in .city-chips li:nth-child(7) { transition-delay: 390ms; }
-        .reveal.in .city-chips li:nth-child(8) { transition-delay: 445ms; }
-        .reveal.in .city-chips li:nth-child(9) { transition-delay: 500ms; }
-        .reveal.in .city-chips li:nth-child(10) { transition-delay: 555ms; }
-        .reveal.in .city-chips li:nth-child(11) { transition-delay: 610ms; }
-        .reveal.in .city-chips li:nth-child(12) { transition-delay: 665ms; }
-        .reveal .cities-line, .cities.reveal h2::after { transform: scaleX(0); }
-        .cities.reveal.in h2::after { transform: scaleX(1); transition: transform 800ms var(--ease-out) 200ms; }
+        /* Os chips dos municípios são botões: nascem visíveis e
+           operáveis, sem depender de revelação ao rolar. */
       }
 
       /* ---------- Página de notícias e avisos ---------- */
@@ -1287,22 +1406,23 @@
         </ul>
 
         <section class="cities" id="cities" aria-labelledby="cities-title">
-          <h2 id="cities-title">Municípios atendidos</h2>
-          <p>A 2ª DIREC acompanha as escolas estaduais destes 12 municípios potiguares.</p>
-          <ul class="city-chips">
-            <li class="sede">Parnamirim <span>· sede</span></li>
-            <li>Arez</li>
-            <li>Baía Formosa</li>
-            <li>Canguaretama</li>
-            <li>Goianinha</li>
-            <li>Monte Alegre</li>
-            <li>Nísia Floresta</li>
-            <li>São José de Mipibu</li>
-            <li>Senador Georgino Avelino</li>
-            <li>Tibau do Sul</li>
-            <li>Vera Cruz</li>
-            <li>Vila Flor</li>
+          <h2 id="cities-title">Municípios e escolas</h2>
+          <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Toque em um município para ver as escolas dele.</p>
+          <ul class="city-chips" id="cityChips">
+            <li><button type="button" class="city-chip sede" data-city="parnamirim" aria-expanded="false" aria-controls="schoolsPanel">Parnamirim <span class="sede-tag">· sede</span> <span class="city-count" aria-label="13 escolas">13</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="arez" aria-expanded="false" aria-controls="schoolsPanel">Arez <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="baia-formosa" aria-expanded="false" aria-controls="schoolsPanel">Baía Formosa <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="canguaretama" aria-expanded="false" aria-controls="schoolsPanel">Canguaretama <span class="city-count" aria-label="5 escolas">5</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="goianinha" aria-expanded="false" aria-controls="schoolsPanel">Goianinha <span class="city-count" aria-label="3 escolas">3</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="monte-alegre" aria-expanded="false" aria-controls="schoolsPanel">Monte Alegre <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="nisia-floresta" aria-expanded="false" aria-controls="schoolsPanel">Nísia Floresta <span class="city-count" aria-label="3 escolas">3</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="sao-jose-de-mipibu" aria-expanded="false" aria-controls="schoolsPanel">São José de Mipibu <span class="city-count" aria-label="7 escolas">7</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="senador-georgino-avelino" aria-expanded="false" aria-controls="schoolsPanel">Senador Georgino Avelino <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="tibau-do-sul" aria-expanded="false" aria-controls="schoolsPanel">Tibau do Sul <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="vera-cruz" aria-expanded="false" aria-controls="schoolsPanel">Vera Cruz <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="vila-flor" aria-expanded="false" aria-controls="schoolsPanel">Vila Flor <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
           </ul>
+          <div id="schoolsPanel" hidden></div>
         </section>
 
         <div class="share-row" id="shareRow">
@@ -1500,11 +1620,11 @@
           function copyLink() {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(PROFILE_URL).then(
-                function () { say("Link da página copiado! É só colar e enviar."); },
-                function () { say("Link da página: danilofelipe271177.github.io/links-2direc"); }
+                function () { say("Link do perfil copiado! É só colar e enviar."); },
+                function () { say("Perfil oficial: instagram.com/2direc_rn"); }
               );
             } else {
-              say("Link da página: danilofelipe271177.github.io/links-2direc");
+              say("Perfil oficial: instagram.com/2direc_rn");
             }
           }
         });
@@ -1533,35 +1653,6 @@
         countUp(document.getElementById("countCities"), 12, function (v) {
           return String(Math.round(v));
         }, 650, 1100);
-
-        /* ---------- Revelação ao rolar ---------- */
-        /* Só a seção de municípios revela ao rolar; botão e rodapé
-           nascem sempre visíveis e operáveis. */
-        var revealEls = [document.getElementById("cities")];
-        if ("IntersectionObserver" in window) {
-          revealEls.forEach(function (el) { if (el) el.classList.add("reveal"); });
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in");
-                io.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
-          revealEls.forEach(function (el) { if (el) io.observe(el); });
-          /* O que já está na tela aparece já; e um fallback garante que
-             nenhum conteúdo dependa do observador para ficar visível. */
-          requestAnimationFrame(function () {
-            revealEls.forEach(function (el) {
-              if (!el) return;
-              var r = el.getBoundingClientRect();
-              if (r.top < window.innerHeight + 80) el.classList.add("in");
-            });
-          });
-          setTimeout(function () {
-            revealEls.forEach(function (el) { if (el) el.classList.add("in"); });
-          }, 2600);
-        }
 
         /* ---------- Rede de sinapse (canvas leve) ---------- */
         function synapse(canvas, opts) {
@@ -2303,6 +2394,189 @@
         });
 
         route();
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+
+        /* Escolas estaduais por município, conforme a lista passada
+           pela 2ª DIREC (41 escolas). Baía Formosa, Canguaretama e
+           Goianinha entraram inteiras, com os nomes da consulta
+           pública do SIGEduc/SEEC-RN. */
+        var SCHOOLS = {
+          "parnamirim": {
+            name: "Parnamirim",
+            note: "sede",
+            schools: [
+              "CEEP Professora Lourdinha Guerra",
+              "Escola Estadual de Emaús",
+              "Escola Estadual Dom Nivaldo Monte",
+              "Escola Estadual Doutor Antonio de Souza",
+              "Escola Estadual Maria Cristina",
+              "Escola Estadual Presidente Roosevelt",
+              "Escola Estadual Professora Maria Araújo",
+              "Escola Estadual Professor Antonio Basílio Filho",
+              "Escola Estadual Professor Apolinário Barbosa",
+              "Escola Estadual Professor Arnaldo Arsênio de Azevedo",
+              "Escola Estadual Professor Eliah Maia do Rêgo",
+              "Escola Estadual Roberto Rodrigues Krause",
+              "Escola Estadual Santos Dumont"
+            ]
+          },
+          "arez": {
+            name: "Arez",
+            schools: ["Escola Estadual Jacumauma"]
+          },
+          "baia-formosa": {
+            name: "Baía Formosa",
+            schools: [
+              "Escola Estadual Águida Sucupira",
+              "Escola Estadual Professor Paulo Freire"
+            ]
+          },
+          "canguaretama": {
+            name: "Canguaretama",
+            schools: [
+              "Escola Estadual 4 de Março",
+              "Escola Estadual Fabrício Maranhão",
+              "Escola Estadual Felipe Ferreira",
+              "Escola Estadual Guiomar Vasconcelos",
+              "Escola Estadual Matias Maciel"
+            ]
+          },
+          "goianinha": {
+            name: "Goianinha",
+            schools: [
+              "Escola Estadual Celita Freire Barbosa",
+              "Escola Estadual João Tiburcio",
+              "Escola Estadual Moreira Brandão"
+            ]
+          },
+          "monte-alegre": {
+            name: "Monte Alegre",
+            schools: ["Escola Estadual Professor Gaspar"]
+          },
+          "nisia-floresta": {
+            name: "Nísia Floresta",
+            schools: [
+              "Escola Estadual Francisco Camilo de Souza",
+              "Escola Estadual Nísia Floresta",
+              "Escola Estadual Zildevar Ferreira"
+            ]
+          },
+          "sao-jose-de-mipibu": {
+            name: "São José de Mipibu",
+            schools: [
+              "Escola Estadual Barão de Mipibu",
+              "Escola Estadual Hilton Gurgel de Castro",
+              "Escola Estadual Laranjeiras do Abdias",
+              "Escola Estadual Prof. Francisco Barbosa",
+              "Escola Estadual Prof. Rafael Garcia",
+              "Escola Estadual Professora Terceira Rocha",
+              "EI Zita Freire"
+            ]
+          },
+          "senador-georgino-avelino": {
+            name: "Senador Georgino Avelino",
+            schools: ["Escola Estadual Jose Alves Aciole"]
+          },
+          "tibau-do-sul": {
+            name: "Tibau do Sul",
+            schools: [
+              "Escola Estadual Meiroz Grilo",
+              "Escola Estadual Professor José Mamede"
+            ]
+          },
+          "vera-cruz": {
+            name: "Vera Cruz",
+            schools: [
+              "Escola Estadual Monsenhor Paiva",
+              "Escola Estadual Santa Luzia"
+            ]
+          },
+          "vila-flor": {
+            name: "Vila Flor",
+            schools: ["Escola Estadual Presidente Tancredo Neves"]
+          }
+        };
+
+        var panel = document.getElementById("schoolsPanel");
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".city-chip"));
+        if (!panel || !chips.length) return;
+        var openKey = null;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function esc(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function closePanel(refocus) {
+          var current = chips.filter(function (c) {
+            return c.getAttribute("data-city") === openKey;
+          })[0];
+          openKey = null;
+          panel.hidden = true;
+          panel.innerHTML = "";
+          chips.forEach(function (c) { c.setAttribute("aria-expanded", "false"); });
+          if (refocus && current) current.focus();
+        }
+
+        function openPanel(key, chip) {
+          var data = SCHOOLS[key];
+          if (!data) return;
+          openKey = key;
+          chips.forEach(function (c) {
+            c.setAttribute("aria-expanded", c === chip ? "true" : "false");
+          });
+          var total = data.schools.length;
+          var countLabel = total === 1 ? "1 escola estadual" : total + " escolas estaduais";
+          panel.innerHTML =
+            '<div class="schools-panel" role="region" aria-label="Escolas de ' + esc(data.name) + '">' +
+              '<div class="schools-head">' +
+                '<svg class="schools-gear" aria-hidden="true"><use href="#gear" /></svg>' +
+                '<span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>' +
+                '<div class="schools-head-text">' +
+                  "<h3>" + esc(data.name) + "</h3>" +
+                  "<p><strong>" + esc(countLabel) + "</strong>" +
+                    (data.note ? " · " + esc(data.note) : "") + "</p>" +
+                "</div>" +
+                '<button type="button" class="schools-close" id="schoolsClose" aria-label="Fechar lista de escolas de ' + esc(data.name) + '">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+                "</button>" +
+              "</div>" +
+              '<ol class="school-list">' +
+                data.schools.map(function (school, i) {
+                  return '<li style="--i:' + i + '">' +
+                    '<span class="school-num" aria-hidden="true">' + (i + 1) + "</span>" +
+                    '<span class="school-name">' + esc(school) + "</span></li>";
+                }).join("") +
+              "</ol>" +
+            "</div>";
+          panel.hidden = false;
+          var closeBtn = document.getElementById("schoolsClose");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", function () { closePanel(true); });
+          }
+          /* Traz o painel para a vista sem esconder o chip tocado */
+          var rect = panel.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight && rect.top > 0) {
+            panel.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+          }
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var key = chip.getAttribute("data-city");
+            if (openKey === key) closePanel(false);
+            else openPanel(key, chip);
+          });
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && openKey) closePanel(true);
+        });
       })();
     </script>
   </body>

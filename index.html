@@ -438,6 +438,72 @@
         50% { transform: scale(1.07); }
       }
 
+      /* ---------- Links rápidos do professor ---------- */
+      .teacher-links { margin-top: 28px; }
+      .teacher-links h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 12px;
+        font-size: 0.92rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .teacher-links h2::after {
+        content: "";
+        flex: 1;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--yellow), transparent);
+      }
+      .teacher-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0; padding: 0; list-style: none;
+      }
+      .teacher-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 96px;
+        padding: 14px 6px 12px;
+        text-align: center;
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--card-shadow);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 240ms var(--spring), border-color 220ms ease, box-shadow 220ms ease;
+      }
+      .teacher-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--navy-2);
+        box-shadow: 0 4px 0 rgba(23, 30, 99, 0.08), 0 16px 30px rgba(23, 30, 99, 0.15);
+      }
+      .teacher-card:active { transform: scale(0.97); transition-duration: 90ms; }
+      .teacher-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .teacher-card .tile { width: 40px; height: 40px; border-radius: 13px; }
+      .teacher-card .tile svg { width: 20px; height: 20px; }
+      .teacher-card:hover .tile { transform: rotate(-5deg) scale(1.08); }
+      .teacher-name {
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .teacher-sub {
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--muted);
+      }
+
       /* ---------- Municípios ---------- */
       .cities { margin-top: 34px; }
       .cities h2 {
@@ -756,6 +822,79 @@
 
       /* ---------- Compartilhar / rodapé ---------- */
       .share-row { margin: 30px 0 6px; text-align: center; }
+      /* QR Code da página: vetor com margem branca (quiet zone) para
+         a câmera ler na tela e impresso na sede e nas escolas. */
+      .qr-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0 auto 20px;
+        padding: 18px;
+        text-align: left;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--card-shadow);
+      }
+      .qr-link {
+        flex: none;
+        width: 136px;
+        height: 136px;
+        border: 1px solid #ece8d8;
+        border-radius: 16px;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring), border-color 220ms ease;
+      }
+      .qr-link:hover { transform: translateY(-2px) scale(1.02); border-color: var(--yellow); }
+      .qr-link:active { transform: scale(0.98); transition-duration: 90ms; }
+      .qr-link:focus-visible, .qr-url:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      .qr-code {
+        display: block;
+        width: 100%;
+        height: 100%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .qr-text { min-width: 0; }
+      .qr-text h2 {
+        margin: 0;
+        font-size: 1.02rem;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .qr-text p {
+        margin: 5px 0 0;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .qr-url {
+        display: inline-block;
+        margin-top: 9px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        line-height: 1.45;
+        color: var(--blue);
+        overflow-wrap: anywhere;
+        text-underline-offset: 3px;
+      }
+      .qr-url:hover { color: var(--navy-deep); }
+      @media (max-width: 380px) {
+        .qr-card { gap: 14px; padding: 14px; }
+        .qr-link { width: 112px; height: 112px; border-radius: 14px; }
+        .qr-text h2 { font-size: 0.97rem; }
+        .qr-text p { font-size: 0.82rem; }
+      }
+      @media print {
+        .qr-card { break-inside: avoid; box-shadow: none; border-color: #b9b4a0; }
+        .qr-link { width: 160px; height: 160px; }
+      }
       .share-btn {
         position: relative;
         display: inline-flex;
@@ -815,7 +954,6 @@
         .rise:nth-child(5) { animation-delay: 1020ms; }
         .rise:nth-child(6) { animation-delay: 1120ms; }
         .rise:nth-child(7) { animation-delay: 1220ms; }
-        .rise:nth-child(8) { animation-delay: 1320ms; }
         @keyframes rise {
           from { opacity: 0; transform: translateY(26px) scale(0.97); }
           to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1264,53 +1402,63 @@
       }
       .modal-note strong { color: var(--navy); }
 
-      /* ---------- Portão de senha do Publicar ---------- */
-      .password-overlay { z-index: 60; }
-      .password-card { max-width: 400px; }
-      .password-card.shake { animation: modal-in 460ms var(--spring) both, pw-shake 420ms ease; }
-      @keyframes pw-shake {
-        0%, 100% { transform: translateX(0); }
-        20% { transform: translateX(-9px); }
-        40% { transform: translateX(8px); }
-        60% { transform: translateX(-6px); }
-        80% { transform: translateX(4px); }
+      .publish-actions { display: flex; gap: 10px; margin-top: 14px; }
+      .publish-actions .state-btn { flex: 1; margin-top: 0; justify-content: center; }
+      .btn-outline {
+        color: var(--navy) !important;
+        background: #fff !important;
+        border-color: var(--navy) !important;
       }
-      .password-lock-tile {
-        flex: none; width: 48px; height: 48px;
-        display: grid; place-items: center;
-        color: var(--navy-deep); background: var(--yellow);
-        border-radius: 15px;
-        box-shadow: 0 8px 20px rgba(255, 212, 0, 0.35);
-      }
-      .password-lock-tile svg { width: 24px; height: 24px; }
+      .btn-outline svg { width: 16px; height: 16px; flex: none; }
+
+      /* Portão de senha do Publicar (barreira visual pedida pela equipe;
+         a proteção real é o login de editor da planilha no Google). */
       .password-head { display: flex; align-items: flex-start; gap: 14px; }
-      .password-head .modal-close { margin-left: auto; }
+      .password-head .tile {
+        width: 48px; height: 48px; border-radius: 15px;
+        background: var(--yellow); color: var(--navy-deep);
+      }
+      .password-head .tile svg { width: 24px; height: 24px; }
+      .password-head-text { flex: 1; min-width: 0; }
       .password-form { margin-top: 20px; }
       .password-label {
-        display: block; margin-bottom: 8px;
-        font-size: 0.84rem; font-weight: 700; color: var(--navy);
+        display: block;
+        margin: 0 0 8px;
+        font-size: 0.84rem; font-weight: 800; color: var(--navy);
       }
       .password-field { position: relative; }
+      .password-field > svg {
+        position: absolute; left: 16px; top: 50%;
+        width: 19px; height: 19px;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
       .password-field input {
-        width: 100%; min-height: 54px;
-        padding: 13px 54px 13px 16px;
-        font: inherit; font-size: 1rem; letter-spacing: 0.04em;
-        color: var(--ink); background: #fff;
-        border: 1.5px solid var(--line); border-radius: 16px;
+        width: 100%;
+        min-height: 54px;
+        padding: 13px 52px 13px 46px;
+        font: inherit;
+        font-size: 1rem;
+        color: var(--ink);
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
         box-shadow: var(--card-shadow);
         transition: border-color 220ms ease, box-shadow 220ms ease;
       }
-      .password-field input::placeholder { color: #7a81a8; letter-spacing: 0; }
+      .password-field input::placeholder { color: #7a81a8; }
       .password-field input:focus {
         border-color: var(--navy-2);
         box-shadow: 0 10px 24px rgba(23, 30, 99, 0.14);
         outline: none;
       }
-      .password-field input[aria-invalid="true"] { border-color: #c62828; }
+      .password-field input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+      .password-field input[aria-invalid="true"] { border-color: #c81e1e; }
       .password-toggle {
-        position: absolute; right: 6px; top: 50%;
+        position: absolute; right: 7px; top: 50%;
         transform: translateY(-50%);
-        width: 42px; height: 42px;
+        width: 40px; height: 40px;
         display: grid; place-items: center;
         color: var(--muted); background: transparent;
         border: 0; border-radius: 50%; cursor: pointer;
@@ -1318,57 +1466,25 @@
         transition: color 200ms ease, background 200ms ease;
       }
       .password-toggle svg { width: 20px; height: 20px; }
-      .password-toggle:hover { color: var(--navy); background: var(--yellow-soft); }
-      .password-toggle:focus-visible, .password-cancel:focus-visible,
-      .password-submit:focus-visible, .lock-btn:focus-visible {
+      .password-toggle:hover { color: var(--navy-deep); background: var(--yellow-soft); }
+      .password-toggle:focus-visible, .btn-outline:focus-visible {
         outline: 3px solid var(--yellow); outline-offset: 2px;
       }
       .password-error {
-        min-height: 1.35em; margin: 10px 2px 0;
-        font-size: 0.84rem; font-weight: 700; color: #b71c1c;
-        opacity: 0; transform: translateY(-3px);
-        transition: opacity 220ms ease, transform 300ms var(--spring);
+        margin: 10px 2px 0;
+        font-size: 0.86rem; font-weight: 700; line-height: 1.45;
+        color: #b91c1c;
       }
-      .password-error.show { opacity: 1; transform: translateY(0); }
-      .password-actions { display: flex; gap: 10px; margin-top: 8px; }
-      .password-cancel, .password-submit {
-        min-height: 50px; padding: 12px 20px;
-        font: inherit; font-size: 0.92rem; font-weight: 700;
-        border-radius: 999px; cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: transform 260ms var(--spring), background 220ms ease, color 220ms ease;
+      .password-actions { display: flex; gap: 10px; margin-top: 20px; }
+      .password-actions .state-btn { flex: 1; margin-top: 0; justify-content: center; }
+      .modal-card.shake { animation: modal-shake 420ms ease both; }
+      @keyframes modal-shake {
+        0%, 100% { transform: translateX(0); }
+        18% { transform: translateX(-9px); }
+        38% { transform: translateX(8px); }
+        58% { transform: translateX(-6px); }
+        78% { transform: translateX(4px); }
       }
-      .password-cancel {
-        color: var(--navy); background: #fff;
-        border: 2px solid var(--navy);
-      }
-      .password-cancel:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
-      .password-submit {
-        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        color: var(--navy-deep); background: var(--yellow);
-        border: 1.5px solid var(--yellow);
-        box-shadow: 0 8px 20px rgba(255, 212, 0, 0.3);
-      }
-      .password-submit svg { width: 17px; height: 17px; }
-      .password-submit:hover { transform: translateY(-2px) scale(1.02); }
-      .password-cancel:active, .password-submit:active { transform: scale(0.96); transition-duration: 90ms; }
-      .password-submit[disabled] { opacity: 0.65; cursor: wait; transform: none; }
-      .publish-actions { display: flex; gap: 10px; }
-      .publish-actions .state-btn { flex: 1; }
-      .lock-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 44px; margin-top: 16px;
-        padding: 10px 18px;
-        font: inherit; font-size: 0.88rem; font-weight: 700;
-        color: #b71c1c; background: #fff;
-        border: 1.5px solid #e8b4b4; border-radius: 999px;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: transform 260ms var(--spring), background 220ms ease, border-color 220ms ease;
-      }
-      .lock-btn svg { width: 16px; height: 16px; }
-      .lock-btn:hover { background: #fdf0f0; border-color: #c62828; transform: translateY(-2px); }
-      .lock-btn:active { transform: scale(0.96); transition-duration: 90ms; }
 
 
       /* ---------- Toast do botão Ligar (desktop sem discador) ---------- */
@@ -1557,18 +1673,6 @@
             </a>
           </li>
           <li class="rise">
-            <a class="link-card" href="https://sigeduc.rn.gov.br/" target="_blank" rel="noopener">
-              <span class="tile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="link-title">SIGEduc</span>
-                <span class="link-sub">Sistema Integrado de Gestão da Educação</span>
-              </span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <li class="rise">
             <a class="link-card" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Tenente%20Os%C3%B3rio%2C%20115%2C%20Santos%20Reis%2C%20Parnamirim%2FRN%2C%2059141-025" target="_blank" rel="noopener">
               <span class="tile tile--yellow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1593,6 +1697,39 @@
             </a>
           </li>
         </ul>
+
+        <section class="teacher-links" aria-labelledby="teacher-title">
+          <h2 id="teacher-title">Para o professor</h2>
+          <ul class="teacher-grid">
+            <li>
+              <a class="teacher-card" href="https://portaldoservidor.rn.gov.br/" target="_blank" rel="noopener" aria-label="Contracheque — Portal do Servidor do RN (abre em nova aba)">
+                <span class="tile tile--yellow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.6L14.4 22l-2.4-1.6L9.6 22l-2.3-1.6L5 22Z"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>
+                </span>
+                <span class="teacher-name">Contracheque</span>
+                <span class="teacher-sub">Portal do Servidor</span>
+              </a>
+            </li>
+            <li>
+              <a class="teacher-card" href="https://www.educacao.rn.gov.br/" target="_blank" rel="noopener" aria-label="SEEC/RN — site oficial da Secretaria de Educação (abre em nova aba)">
+                <span class="tile tile--blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 3 9 5H3Z"/></svg>
+                </span>
+                <span class="teacher-name">SEEC/RN</span>
+                <span class="teacher-sub">Site oficial</span>
+              </a>
+            </li>
+            <li>
+              <a class="teacher-card" href="https://sigeduc.rn.gov.br/" target="_blank" rel="noopener" aria-label="SIGEduc — Sistema Integrado de Gestão da Educação (abre em nova aba)">
+                <span class="tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>
+                </span>
+                <span class="teacher-name">SIGEduc</span>
+                <span class="teacher-sub">Gestão escolar</span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <section class="cities" id="cities" aria-labelledby="cities-title">
           <h2 id="cities-title">Municípios e escolas</h2>
@@ -1625,6 +1762,16 @@
         </section>
 
         <div class="share-row" id="shareRow">
+          <section class="qr-card" aria-labelledby="qrHeading">
+            <a class="qr-link" href="https://danilofelipe271177.github.io/links-2direc/" aria-label="Abrir os links oficiais da 2ª DIREC">
+              <svg class="qr-code" viewBox="0 0 45 45" role="img" aria-labelledby="qrTitle qrDesc" shape-rendering="crispEdges"><title id="qrTitle">QR Code para os links oficiais da 2ª DIREC</title><desc id="qrDesc">Aponte a câmera do celular para abrir https://danilofelipe271177.github.io/links-2direc/</desc><rect width="45" height="45" fill="#ffffff"/><path fill="#10154a" d="M4 4h7v1h-7zM12 4h4v1h-4zM17 4h1v1h-1zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h3v1h-3zM24 5h2v1h-2zM29 5h4v1h-4zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h3v1h-3zM20 6h1v1h-1zM23 6h4v1h-4zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM17 7h1v1h-1zM19 7h2v1h-2zM22 7h1v1h-1zM26 7h1v1h-1zM29 7h3v1h-3zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h6v1h-6zM21 8h3v1h-3zM27 8h1v1h-1zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h3v1h-3zM18 9h2v1h-2zM24 9h1v1h-1zM26 9h1v1h-1zM31 9h2v1h-2zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM13 11h1v1h-1zM16 11h1v1h-1zM21 11h5v1h-5zM27 11h2v1h-2zM30 11h1v1h-1zM32 11h1v1h-1zM5 12h7v1h-7zM13 12h5v1h-5zM19 12h5v1h-5zM26 12h3v1h-3zM35 12h2v1h-2zM40 12h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h3v1h-3zM24 13h2v1h-2zM27 13h6v1h-6zM37 13h2v1h-2zM5 14h1v1h-1zM7 14h1v1h-1zM10 14h5v1h-5zM16 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM29 14h2v1h-2zM34 14h3v1h-3zM39 14h2v1h-2zM4 15h3v1h-3zM12 15h1v1h-1zM15 15h1v1h-1zM18 15h10v1h-10zM30 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM40 15h1v1h-1zM4 16h2v1h-2zM7 16h8v1h-8zM16 16h2v1h-2zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM28 16h3v1h-3zM33 16h2v1h-2zM36 16h1v1h-1zM38 16h3v1h-3zM5 17h5v1h-5zM12 17h1v1h-1zM14 17h1v1h-1zM21 17h1v1h-1zM27 17h1v1h-1zM33 17h1v1h-1zM37 17h2v1h-2zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h1v1h-1zM20 18h2v1h-2zM23 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM31 18h2v1h-2zM34 18h1v1h-1zM36 18h2v1h-2zM39 18h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM15 19h4v1h-4zM20 19h1v1h-1zM22 19h2v1h-2zM27 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM10 20h1v1h-1zM12 20h3v1h-3zM17 20h4v1h-4zM22 20h1v1h-1zM24 20h6v1h-6zM32 20h5v1h-5zM38 20h3v1h-3zM5 21h1v1h-1zM8 21h1v1h-1zM12 21h2v1h-2zM15 21h1v1h-1zM17 21h2v1h-2zM21 21h1v1h-1zM24 21h1v1h-1zM29 21h2v1h-2zM35 21h1v1h-1zM4 22h4v1h-4zM10 22h1v1h-1zM15 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM25 22h4v1h-4zM30 22h2v1h-2zM33 22h1v1h-1zM35 22h1v1h-1zM39 22h2v1h-2zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM20 23h2v1h-2zM25 23h1v1h-1zM27 23h1v1h-1zM36 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h3v1h-3zM14 24h2v1h-2zM17 24h5v1h-5zM23 24h2v1h-2zM26 24h6v1h-6zM33 24h6v1h-6zM40 24h1v1h-1zM11 25h4v1h-4zM16 25h1v1h-1zM18 25h2v1h-2zM21 25h2v1h-2zM25 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM35 25h1v1h-1zM37 25h2v1h-2zM4 26h1v1h-1zM7 26h5v1h-5zM13 26h3v1h-3zM18 26h1v1h-1zM20 26h2v1h-2zM26 26h1v1h-1zM28 26h4v1h-4zM33 26h1v1h-1zM37 26h1v1h-1zM39 26h2v1h-2zM4 27h1v1h-1zM6 27h4v1h-4zM11 27h2v1h-2zM15 27h1v1h-1zM18 27h5v1h-5zM24 27h4v1h-4zM29 27h1v1h-1zM33 27h1v1h-1zM35 27h1v1h-1zM40 27h1v1h-1zM4 28h7v1h-7zM12 28h3v1h-3zM18 28h1v1h-1zM23 28h2v1h-2zM26 28h2v1h-2zM30 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM38 28h3v1h-3zM4 29h1v1h-1zM6 29h1v1h-1zM11 29h1v1h-1zM14 29h3v1h-3zM18 29h1v1h-1zM22 29h3v1h-3zM27 29h2v1h-2zM31 29h1v1h-1zM34 29h2v1h-2zM37 29h1v1h-1zM39 29h1v1h-1zM4 30h1v1h-1zM6 30h8v1h-8zM15 30h1v1h-1zM20 30h1v1h-1zM22 30h5v1h-5zM30 30h2v1h-2zM34 30h2v1h-2zM37 30h4v1h-4zM4 31h1v1h-1zM15 31h4v1h-4zM22 31h2v1h-2zM25 31h3v1h-3zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM39 31h2v1h-2zM4 32h1v1h-1zM9 32h2v1h-2zM12 32h4v1h-4zM17 32h8v1h-8zM28 32h11v1h-11zM12 33h2v1h-2zM15 33h6v1h-6zM25 33h3v1h-3zM31 33h2v1h-2zM36 33h1v1h-1zM4 34h7v1h-7zM12 34h1v1h-1zM14 34h2v1h-2zM17 34h1v1h-1zM22 34h1v1h-1zM24 34h2v1h-2zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h2v1h-2zM39 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h3v1h-3zM16 35h4v1h-4zM21 35h1v1h-1zM23 35h4v1h-4zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM39 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h2v1h-2zM20 36h1v1h-1zM23 36h1v1h-1zM25 36h1v1h-1zM29 36h1v1h-1zM31 36h6v1h-6zM38 36h2v1h-2zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM12 37h2v1h-2zM17 37h1v1h-1zM20 37h3v1h-3zM24 37h3v1h-3zM28 37h3v1h-3zM34 37h1v1h-1zM36 37h1v1h-1zM38 37h2v1h-2zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM12 38h2v1h-2zM20 38h2v1h-2zM23 38h1v1h-1zM31 38h3v1h-3zM35 38h1v1h-1zM37 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM14 39h3v1h-3zM20 39h2v1h-2zM23 39h3v1h-3zM28 39h1v1h-1zM30 39h1v1h-1zM32 39h4v1h-4zM40 39h1v1h-1zM4 40h7v1h-7zM13 40h1v1h-1zM16 40h1v1h-1zM19 40h1v1h-1zM23 40h1v1h-1zM26 40h1v1h-1zM28 40h4v1h-4zM33 40h3v1h-3zM37 40h4v1h-4z"/></svg>
+            </a>
+            <div class="qr-text">
+              <h2 id="qrHeading">Aponte a câmera</h2>
+              <p>Escaneie o código para cair direto nos links oficiais da 2ª DIREC. Dá para imprimir e colar na sede e nas escolas.</p>
+              <a class="qr-url" href="https://danilofelipe271177.github.io/links-2direc/">https://danilofelipe271177.github.io/links-2direc/</a>
+            </div>
+          </section>
           <button class="share-btn" id="shareBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
             Compartilhar o perfil
@@ -1742,49 +1889,51 @@
         </a>
         <p style="margin:10px 0 0;text-align:center;font-size:0.8rem;color:var(--muted)">Abre em nova aba e pede login de editor.</p>
         <div class="publish-actions">
-          <button class="state-btn" id="publishOkBtn" type="button" style="justify-content:center;background:#fff;border-color:var(--navy);color:var(--navy)">Entendi</button>
-          <button class="lock-btn" id="lockPublishBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <button class="state-btn btn-outline" id="lockPublishBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             Bloquear
           </button>
+          <button class="state-btn" id="publishOkBtn" type="button">Entendi</button>
         </div>
       </div>
     </div>
 
-    <!-- ===== Senha do Publicar ===== -->
-    <div class="modal-overlay password-overlay" id="passwordModal" hidden role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
-      <div class="modal-card password-card" id="passwordCard">
-        <div class="password-head">
-          <span class="password-lock-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </span>
-          <div>
-            <h3 id="passwordTitle" style="margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-0.01em">Área de publicação</h3>
-            <p style="margin:5px 0 0;font-size:0.86rem;line-height:1.5;color:var(--muted)">Informe a senha para abrir o painel de publicação.</p>
+    <!-- ===== Portão de senha do Publicar ===== -->
+    <div class="modal-overlay" id="passwordModal" hidden role="dialog" aria-modal="true" aria-labelledby="passwordTitle" aria-describedby="passwordDesc">
+      <div class="modal-card" id="passwordCard">
+        <div class="modal-head">
+          <div class="password-head">
+            <span class="tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div class="password-head-text">
+              <h3 id="passwordTitle">Senha para publicar</h3>
+              <p id="passwordDesc">Digite a senha da equipe para abrir as instruções de publicação.</p>
+            </div>
           </div>
-          <button class="modal-close" id="closePasswordBtn" type="button" aria-label="Fechar solicitação de senha">
+          <button class="modal-close" id="closePasswordBtn" type="button" aria-label="Fechar e cancelar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
         <form class="password-form" id="passwordForm" novalidate>
           <label class="password-label" for="passwordInput">Senha</label>
           <div class="password-field">
-            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Digite a senha" aria-describedby="passwordError" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="passwordInput" type="password" placeholder="Digite a senha" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="passwordError" />
             <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eyeClosedIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>
             </button>
           </div>
-          <p class="password-error" id="passwordError" role="alert" aria-live="polite"></p>
+          <p class="password-error" id="passwordError" role="alert" hidden></p>
           <div class="password-actions">
-            <button class="password-cancel" id="passwordCancelBtn" type="button">Cancelar</button>
-            <button class="password-submit" id="passwordSubmitBtn" type="submit">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-              Desbloquear
-            </button>
+            <button class="state-btn btn-outline" id="cancelPasswordBtn" type="button">Cancelar</button>
+            <button class="state-btn" id="confirmPasswordBtn" type="submit">Entrar</button>
           </div>
         </form>
       </div>
     </div>
+
 
     <script>
       (function () {
@@ -2532,12 +2681,87 @@
           renderList();
         });
 
-        /* ---------- Painel Publicar (com senha) ---------- */
-        /* Barreira visual pedida pelo usuário: guardamos só o hash SHA-256 da
-           senha, nunca a senha em texto puro. A proteção real de publicar
-           continua sendo o login de editor da planilha. */
-        var PUBLISH_PASSWORD_HASH = "a1641e2dd1855d4215f9b9a72e445f9ca99eb4729fa70ecccc43091f942a2651";
-        var UNLOCK_KEY = "direc2-publish-unlocked";
+        /* ---------- Painel Publicar + portão de senha ---------- */
+        /* Portão pedido expressamente pela equipe como barreira visual:
+           guarda só o SHA-256 da senha (nunca a senha em texto) e
+           desbloqueia apenas nesta sessão. A proteção real de publicar
+           continua sendo o login de editor da planilha no Google —
+           só a equipe autorizada consegue editar e publicar. */
+        var PUBLISH_PASSWORD_SHA256 = "a1641e2dd1855d4215f9b9a72e445f9ca99eb4729fa70ecccc43091f942a2651";
+        var UNLOCK_KEY = "direc2PublishUnlocked";
+        var unlockedInMemory = false;
+
+        /* SHA-256 síncrono (funciona também sem contexto seguro,
+           onde crypto.subtle não está disponível). */
+        function sha256Hex(text) {
+          var bytes;
+          if (window.TextEncoder) {
+            bytes = Array.prototype.slice.call(new TextEncoder().encode(text));
+          } else {
+            var utf8 = unescape(encodeURIComponent(text));
+            bytes = [];
+            for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+          }
+          var primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311];
+          function frac32(x) { return Math.floor((x - Math.floor(x)) * 4294967296) >>> 0; }
+          var H = primes.slice(0, 8).map(function (p) { return frac32(Math.sqrt(p)); });
+          var K = primes.map(function (p) { return frac32(Math.cbrt(p)); });
+          var bitLength = bytes.length * 8;
+          bytes.push(0x80);
+          while (bytes.length % 64 !== 56) bytes.push(0);
+          bytes.push(0, 0, 0, 0,
+            (bitLength >>> 24) & 255, (bitLength >>> 16) & 255,
+            (bitLength >>> 8) & 255, bitLength & 255);
+          function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+          var w = new Array(64);
+          for (var block = 0; block < bytes.length; block += 64) {
+            var t;
+            for (t = 0; t < 16; t++) {
+              var j = block + t * 4;
+              w[t] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+            }
+            for (t = 16; t < 64; t++) {
+              var s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) >>> 0;
+              var s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) >>> 0;
+              w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+            }
+            var a = H[0], b = H[1], c = H[2], d = H[3];
+            var e = H[4], f = H[5], g = H[6], h = H[7];
+            for (t = 0; t < 64; t++) {
+              var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+              var ch = ((e & f) ^ (~e & g)) >>> 0;
+              var temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+              var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+              var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+              var temp2 = (S0 + maj) >>> 0;
+              h = g; g = f; f = e;
+              e = (d + temp1) >>> 0;
+              d = c; c = b; b = a;
+              a = (temp1 + temp2) >>> 0;
+            }
+            H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+            H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+            H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+            H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+          }
+          return H.map(function (x) {
+            return ("00000000" + x.toString(16)).slice(-8);
+          }).join("");
+        }
+
+        function isUnlocked() {
+          if (unlockedInMemory) return true;
+          try { return window.sessionStorage.getItem(UNLOCK_KEY) === "1"; }
+          catch (err) { return false; }
+        }
+        function setUnlocked(value) {
+          unlockedInMemory = value;
+          try {
+            if (value) window.sessionStorage.setItem(UNLOCK_KEY, "1");
+            else window.sessionStorage.removeItem(UNLOCK_KEY);
+          } catch (err) { /* sessão em memória continua valendo */ }
+        }
+
         var modal = document.getElementById("publishModal");
         var passwordModal = document.getElementById("passwordModal");
         var passwordCard = document.getElementById("passwordCard");
@@ -2545,49 +2769,52 @@
         var passwordInput = document.getElementById("passwordInput");
         var passwordError = document.getElementById("passwordError");
         var passwordToggle = document.getElementById("passwordToggle");
-        var passwordSubmit = document.getElementById("passwordSubmitBtn");
+        var eyeOpenIcon = document.getElementById("eyeOpenIcon");
+        var eyeClosedIcon = document.getElementById("eyeClosedIcon");
         var lastFocus = null;
 
-        function isUnlocked() {
-          try { return window.sessionStorage.getItem(UNLOCK_KEY) === "1"; }
-          catch (err) { return false; }
+        function setIconHidden(icon, hidden) {
+          if (hidden) icon.setAttribute("hidden", "");
+          else icon.removeAttribute("hidden");
         }
-        function setUnlocked(value) {
-          try {
-            if (value) window.sessionStorage.setItem(UNLOCK_KEY, "1");
-            else window.sessionStorage.removeItem(UNLOCK_KEY);
-          } catch (err) { /* sem sessionStorage: pede a senha a cada clique */ }
-        }
-        function showPublishPanel() {
-          modal.hidden = false;
-          document.getElementById("closePublishBtn").focus();
-        }
-        function openPublish() {
-          lastFocus = document.activeElement;
-          if (isUnlocked()) { showPublishPanel(); return; }
+        function resetPasswordField() {
           passwordInput.value = "";
           passwordInput.type = "password";
           passwordInput.removeAttribute("aria-invalid");
-          passwordToggle.setAttribute("aria-pressed", "false");
-          passwordToggle.setAttribute("aria-label", "Mostrar senha");
           passwordError.textContent = "";
-          passwordError.classList.remove("show");
+          passwordError.hidden = true;
+          passwordToggle.setAttribute("aria-label", "Mostrar senha");
+          passwordToggle.setAttribute("aria-pressed", "false");
+          setIconHidden(eyeOpenIcon, false);
+          setIconHidden(eyeClosedIcon, true);
           passwordCard.classList.remove("shake");
+        }
+        function openPublishPanel() {
+          modal.hidden = false;
+          document.getElementById("closePublishBtn").focus();
+        }
+        function openPassword() {
+          resetPasswordField();
           passwordModal.hidden = false;
-          setTimeout(function () { passwordInput.focus(); }, 60);
+          window.setTimeout(function () { passwordInput.focus(); }, 60);
+        }
+        function requestPublish(event) {
+          lastFocus = (event && event.currentTarget) || document.activeElement;
+          if (isUnlocked()) openPublishPanel();
+          else openPassword();
+        }
+        function closePassword(returnFocus) {
+          passwordModal.hidden = true;
+          resetPasswordField();
+          if (returnFocus && lastFocus && lastFocus.focus) lastFocus.focus();
         }
         function closeModal() {
           modal.hidden = true;
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
-        function closePassword() {
-          passwordModal.hidden = true;
-          passwordInput.value = "";
-          if (lastFocus && lastFocus.focus) lastFocus.focus();
-        }
-        function passwordFail(message) {
+        function showPasswordError(message) {
           passwordError.textContent = message;
-          passwordError.classList.add("show");
+          passwordError.hidden = false;
           passwordInput.setAttribute("aria-invalid", "true");
           passwordCard.classList.remove("shake");
           void passwordCard.offsetWidth;
@@ -2595,66 +2822,74 @@
           passwordInput.focus();
           passwordInput.select();
         }
-        function sha256Hex(text) {
-          var bytes = new TextEncoder().encode(text);
-          return window.crypto.subtle.digest("SHA-256", bytes).then(function (buffer) {
-            return Array.prototype.map.call(new Uint8Array(buffer), function (b) {
-              return ("0" + b.toString(16)).slice(-2);
-            }).join("");
-          });
-        }
 
-        document.getElementById("openPublishBtn").addEventListener("click", openPublish);
-        document.getElementById("openPublishBtn2").addEventListener("click", openPublish);
+        document.getElementById("openPublishBtn").addEventListener("click", requestPublish);
+        document.getElementById("openPublishBtn2").addEventListener("click", requestPublish);
         document.getElementById("closePublishBtn").addEventListener("click", closeModal);
         document.getElementById("publishOkBtn").addEventListener("click", closeModal);
         document.getElementById("lockPublishBtn").addEventListener("click", function () {
           setUnlocked(false);
           closeModal();
         });
-        document.getElementById("closePasswordBtn").addEventListener("click", closePassword);
-        document.getElementById("passwordCancelBtn").addEventListener("click", closePassword);
+        document.getElementById("closePasswordBtn").addEventListener("click", function () { closePassword(true); });
+        document.getElementById("cancelPasswordBtn").addEventListener("click", function () { closePassword(true); });
+        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+        passwordModal.addEventListener("click", function (e) { if (e.target === passwordModal) closePassword(true); });
+        passwordCard.addEventListener("animationend", function () {
+          passwordCard.classList.remove("shake");
+        });
         passwordToggle.addEventListener("click", function () {
-          var showing = passwordInput.type === "text";
-          passwordInput.type = showing ? "password" : "text";
-          passwordToggle.setAttribute("aria-pressed", String(!showing));
-          passwordToggle.setAttribute("aria-label", showing ? "Mostrar senha" : "Ocultar senha");
+          var show = passwordInput.type === "password";
+          passwordInput.type = show ? "text" : "password";
+          passwordToggle.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+          passwordToggle.setAttribute("aria-pressed", show ? "true" : "false");
+          setIconHidden(eyeOpenIcon, show);
+          setIconHidden(eyeClosedIcon, !show);
           passwordInput.focus();
         });
         passwordInput.addEventListener("input", function () {
-          passwordInput.removeAttribute("aria-invalid");
-          passwordError.classList.remove("show");
+          if (!passwordError.hidden) {
+            passwordError.textContent = "";
+            passwordError.hidden = true;
+            passwordInput.removeAttribute("aria-invalid");
+          }
         });
         passwordForm.addEventListener("submit", function (e) {
           e.preventDefault();
           var value = passwordInput.value;
-          if (!value) { passwordFail("Digite a senha para continuar."); return; }
-          if (!window.crypto || !window.crypto.subtle) {
-            passwordFail("Não foi possível verificar a senha neste navegador.");
+          if (!value) {
+            showPasswordError("Digite a senha para continuar.");
             return;
           }
-          passwordSubmit.disabled = true;
-          sha256Hex(value).then(function (hex) {
-            passwordSubmit.disabled = false;
-            if (hex === PUBLISH_PASSWORD_HASH) {
-              setUnlocked(true);
-              passwordModal.hidden = true;
-              passwordInput.value = "";
-              showPublishPanel();
-            } else {
-              passwordFail("Senha incorreta. Tente novamente.");
-            }
-          }).catch(function () {
-            passwordSubmit.disabled = false;
-            passwordFail("Não foi possível verificar a senha. Tente novamente.");
-          });
+          if (sha256Hex(value) === PUBLISH_PASSWORD_SHA256) {
+            setUnlocked(true);
+            closePassword(false);
+            openPublishPanel();
+          } else {
+            showPasswordError("Senha incorreta. Tente novamente.");
+          }
         });
-        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-        passwordModal.addEventListener("click", function (e) { if (e.target === passwordModal) closePassword(); });
         document.addEventListener("keydown", function (e) {
-          if (e.key !== "Escape") return;
-          if (!passwordModal.hidden) closePassword();
-          else if (!modal.hidden) closeModal();
+          var open = !passwordModal.hidden ? passwordModal : (!modal.hidden ? modal : null);
+          if (!open) return;
+          if (e.key === "Escape") {
+            if (open === passwordModal) closePassword(true);
+            else closeModal();
+            return;
+          }
+          if (e.key === "Tab") {
+            var focusable = open.querySelectorAll("a[href], button:not([disabled]), input:not([disabled])");
+            if (!focusable.length) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
         });
 
         route();

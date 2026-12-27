@@ -1247,13 +1247,13 @@
             </a>
           </li>
           <li class="rise">
-            <a class="link-card" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Tenente%20Os%C3%B3rio%2C%20115%2C%20Santos%20Reis%2C%20Parnamirim%2FRN%2C%2059150-000" target="_blank" rel="noopener">
+            <a class="link-card" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Tenente%20Os%C3%B3rio%2C%20115%2C%20Santos%20Reis%2C%20Parnamirim%2FRN%2C%2059141-025" target="_blank" rel="noopener">
               <span class="tile tile--yellow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               </span>
               <span class="link-text">
                 <span class="link-title">Como chegar</span>
-                <span class="link-sub">Rua Tenente Osório, 115 · Santos Reis, Parnamirim/RN · CEP 59150-000</span>
+                <span class="link-sub">Rua Tenente Osório, 115 · Santos Reis, Parnamirim/RN · CEP 59141-025</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
@@ -1384,42 +1384,6 @@
      </section>
     </div>
 
-    <!-- ===== Portão de senha: área de publicação ===== -->
-    <div class="modal-overlay password-overlay" id="passwordModal" hidden role="dialog" aria-modal="true" aria-labelledby="passwordTitle" aria-describedby="passwordDesc">
-      <div class="modal-card password-card" id="passwordCard">
-        <div class="password-head">
-          <span class="password-lock-tile" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
-          </span>
-          <div>
-            <h3 id="passwordTitle" style="margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-0.01em">Área de publicação</h3>
-            <p id="passwordDesc" style="margin:5px 0 0;font-size:0.86rem;line-height:1.5;color:var(--muted)">Digite a senha para acessar as orientações de publicação da 2ª DIREC.</p>
-          </div>
-          <button class="modal-close" id="closePasswordBtn" type="button" aria-label="Fechar e cancelar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-        <form class="password-form" id="passwordForm" novalidate>
-          <label class="password-label" for="passwordInput">Senha</label>
-          <div class="password-field">
-            <input id="passwordInput" type="password" placeholder="Digite a senha" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="passwordError" />
-            <button class="password-toggle" id="togglePasswordBtn" type="button" aria-label="Mostrar senha" aria-pressed="false">
-              <svg id="eyeShowIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <svg id="eyeHideIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>
-            </button>
-          </div>
-          <p class="password-error" id="passwordError" role="alert" aria-live="assertive"></p>
-          <div class="password-actions">
-            <button class="password-cancel" id="cancelPasswordBtn" type="button">Cancelar</button>
-            <button class="password-submit" id="submitPasswordBtn" type="submit">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/></svg>
-              Entrar
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
     <!-- ===== Painel: como publicar ===== -->
     <div class="modal-overlay" id="publishModal" hidden role="dialog" aria-modal="true" aria-labelledby="publishTitle">
       <div class="modal-card">
@@ -1445,12 +1409,47 @@
         </a>
         <p style="margin:10px 0 0;text-align:center;font-size:0.8rem;color:var(--muted)">Abre em nova aba e pede login de editor.</p>
         <div class="publish-actions">
+          <button class="state-btn" id="publishOkBtn" type="button" style="justify-content:center;background:#fff;border-color:var(--navy);color:var(--navy)">Entendi</button>
           <button class="lock-btn" id="lockPublishBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             Bloquear
           </button>
-          <button class="state-btn" id="publishOkBtn" type="button" style="justify-content:center;background:#fff;border-color:var(--navy);color:var(--navy)">Entendi</button>
         </div>
+      </div>
+    </div>
+
+    <!-- ===== Senha do Publicar ===== -->
+    <div class="modal-overlay password-overlay" id="passwordModal" hidden role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+      <div class="modal-card password-card" id="passwordCard">
+        <div class="password-head">
+          <span class="password-lock-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <div>
+            <h3 id="passwordTitle" style="margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-0.01em">Área de publicação</h3>
+            <p style="margin:5px 0 0;font-size:0.86rem;line-height:1.5;color:var(--muted)">Informe a senha para abrir o painel de publicação.</p>
+          </div>
+          <button class="modal-close" id="closePasswordBtn" type="button" aria-label="Fechar solicitação de senha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <form class="password-form" id="passwordForm" novalidate>
+          <label class="password-label" for="passwordInput">Senha</label>
+          <div class="password-field">
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Digite a senha" aria-describedby="passwordError" />
+            <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="password-error" id="passwordError" role="alert" aria-live="polite"></p>
+          <div class="password-actions">
+            <button class="password-cancel" id="passwordCancelBtn" type="button">Cancelar</button>
+            <button class="password-submit" id="passwordSubmitBtn" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              Desbloquear
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -2164,66 +2163,60 @@
           renderList();
         });
 
-        /* ---------- Painel Publicar (com portão de senha) ---------- */
+        /* ---------- Painel Publicar (com senha) ---------- */
+        /* Barreira visual pedida pelo usuário: guardamos só o hash SHA-256 da
+           senha, nunca a senha em texto puro. A proteção real de publicar
+           continua sendo o login de editor da planilha. */
+        var PUBLISH_PASSWORD_HASH = "a1641e2dd1855d4215f9b9a72e445f9ca99eb4729fa70ecccc43091f942a2651";
+        var UNLOCK_KEY = "direc2-publish-unlocked";
         var modal = document.getElementById("publishModal");
         var passwordModal = document.getElementById("passwordModal");
         var passwordCard = document.getElementById("passwordCard");
         var passwordForm = document.getElementById("passwordForm");
         var passwordInput = document.getElementById("passwordInput");
         var passwordError = document.getElementById("passwordError");
-        var togglePasswordBtn = document.getElementById("togglePasswordBtn");
-        var submitPasswordBtn = document.getElementById("submitPasswordBtn");
+        var passwordToggle = document.getElementById("passwordToggle");
+        var passwordSubmit = document.getElementById("passwordSubmitBtn");
         var lastFocus = null;
-        var SESSION_KEY = "direc-publicar-desbloqueado";
-        var EXPECTED_HASH = "a1641e2dd1855d4215f9b9a72e445f9ca99eb4729fa70ecccc43091f942a2651";
 
         function isUnlocked() {
-          try { return window.sessionStorage.getItem(SESSION_KEY) === "1"; }
+          try { return window.sessionStorage.getItem(UNLOCK_KEY) === "1"; }
           catch (err) { return false; }
         }
         function setUnlocked(value) {
           try {
-            if (value) window.sessionStorage.setItem(SESSION_KEY, "1");
-            else window.sessionStorage.removeItem(SESSION_KEY);
-          } catch (err) { /* sem armazenamento: pede a senha a cada clique */ }
+            if (value) window.sessionStorage.setItem(UNLOCK_KEY, "1");
+            else window.sessionStorage.removeItem(UNLOCK_KEY);
+          } catch (err) { /* sem sessionStorage: pede a senha a cada clique */ }
         }
-        function openModal() {
+        function showPublishPanel() {
           modal.hidden = false;
           document.getElementById("closePublishBtn").focus();
+        }
+        function openPublish() {
+          lastFocus = document.activeElement;
+          if (isUnlocked()) { showPublishPanel(); return; }
+          passwordInput.value = "";
+          passwordInput.type = "password";
+          passwordInput.removeAttribute("aria-invalid");
+          passwordToggle.setAttribute("aria-pressed", "false");
+          passwordToggle.setAttribute("aria-label", "Mostrar senha");
+          passwordError.textContent = "";
+          passwordError.classList.remove("show");
+          passwordCard.classList.remove("shake");
+          passwordModal.hidden = false;
+          setTimeout(function () { passwordInput.focus(); }, 60);
         }
         function closeModal() {
           modal.hidden = true;
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
-        function resetPasswordField() {
-          passwordInput.value = "";
-          passwordInput.type = "password";
-          passwordInput.removeAttribute("aria-invalid");
-          passwordError.textContent = "";
-          passwordError.classList.remove("show");
-          passwordCard.classList.remove("shake");
-          togglePasswordBtn.setAttribute("aria-label", "Mostrar senha");
-          togglePasswordBtn.setAttribute("aria-pressed", "false");
-          document.getElementById("eyeShowIcon").hidden = false;
-          document.getElementById("eyeHideIcon").hidden = true;
-          submitPasswordBtn.disabled = false;
-        }
-        function openPassword() {
-          resetPasswordField();
-          passwordModal.hidden = false;
-          passwordInput.focus();
-        }
-        function closePassword(restoreFocus) {
+        function closePassword() {
           passwordModal.hidden = true;
-          resetPasswordField();
-          if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
+          passwordInput.value = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
-        function openPublish() {
-          lastFocus = document.activeElement;
-          if (isUnlocked()) openModal();
-          else openPassword();
-        }
-        function showPasswordError(message) {
+        function passwordFail(message) {
           passwordError.textContent = message;
           passwordError.classList.add("show");
           passwordInput.setAttribute("aria-invalid", "true");
@@ -2234,19 +2227,12 @@
           passwordInput.select();
         }
         function sha256Hex(text) {
-          if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
-            return Promise.reject(new Error("crypto indisponível"));
-          }
-          return window.crypto.subtle
-            .digest("SHA-256", new TextEncoder().encode(text))
-            .then(function (buffer) {
-              var bytes = new Uint8Array(buffer);
-              var hex = "";
-              for (var i = 0; i < bytes.length; i++) {
-                hex += ("0" + bytes[i].toString(16)).slice(-2);
-              }
-              return hex;
-            });
+          var bytes = new TextEncoder().encode(text);
+          return window.crypto.subtle.digest("SHA-256", bytes).then(function (buffer) {
+            return Array.prototype.map.call(new Uint8Array(buffer), function (b) {
+              return ("0" + b.toString(16)).slice(-2);
+            }).join("");
+          });
         }
 
         document.getElementById("openPublishBtn").addEventListener("click", openPublish);
@@ -2257,48 +2243,45 @@
           setUnlocked(false);
           closeModal();
         });
-        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-
-        document.getElementById("closePasswordBtn").addEventListener("click", function () { closePassword(); });
-        document.getElementById("cancelPasswordBtn").addEventListener("click", function () { closePassword(); });
-        passwordModal.addEventListener("click", function (e) { if (e.target === passwordModal) closePassword(); });
-        togglePasswordBtn.addEventListener("click", function () {
+        document.getElementById("closePasswordBtn").addEventListener("click", closePassword);
+        document.getElementById("passwordCancelBtn").addEventListener("click", closePassword);
+        passwordToggle.addEventListener("click", function () {
           var showing = passwordInput.type === "text";
           passwordInput.type = showing ? "password" : "text";
-          togglePasswordBtn.setAttribute("aria-label", showing ? "Mostrar senha" : "Ocultar senha");
-          togglePasswordBtn.setAttribute("aria-pressed", showing ? "false" : "true");
-          document.getElementById("eyeShowIcon").hidden = !showing;
-          document.getElementById("eyeHideIcon").hidden = showing;
+          passwordToggle.setAttribute("aria-pressed", String(!showing));
+          passwordToggle.setAttribute("aria-label", showing ? "Mostrar senha" : "Ocultar senha");
           passwordInput.focus();
         });
         passwordInput.addEventListener("input", function () {
-          if (passwordError.classList.contains("show")) {
-            passwordError.textContent = "";
-            passwordError.classList.remove("show");
-            passwordInput.removeAttribute("aria-invalid");
-          }
+          passwordInput.removeAttribute("aria-invalid");
+          passwordError.classList.remove("show");
         });
         passwordForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          if (!passwordInput.value) {
-            showPasswordError("Digite a senha para continuar.");
+          var value = passwordInput.value;
+          if (!value) { passwordFail("Digite a senha para continuar."); return; }
+          if (!window.crypto || !window.crypto.subtle) {
+            passwordFail("Não foi possível verificar a senha neste navegador.");
             return;
           }
-          submitPasswordBtn.disabled = true;
-          sha256Hex(passwordInput.value).then(function (hash) {
-            if (hash === EXPECTED_HASH) {
+          passwordSubmit.disabled = true;
+          sha256Hex(value).then(function (hex) {
+            passwordSubmit.disabled = false;
+            if (hex === PUBLISH_PASSWORD_HASH) {
               setUnlocked(true);
-              closePassword(false);
-              openModal();
+              passwordModal.hidden = true;
+              passwordInput.value = "";
+              showPublishPanel();
             } else {
-              submitPasswordBtn.disabled = false;
-              showPasswordError("Senha incorreta. Tente novamente.");
+              passwordFail("Senha incorreta. Tente novamente.");
             }
           }).catch(function () {
-            submitPasswordBtn.disabled = false;
-            showPasswordError("Não foi possível verificar a senha neste navegador.");
+            passwordSubmit.disabled = false;
+            passwordFail("Não foi possível verificar a senha. Tente novamente.");
           });
         });
+        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+        passwordModal.addEventListener("click", function (e) { if (e.target === passwordModal) closePassword(); });
         document.addEventListener("keydown", function (e) {
           if (e.key !== "Escape") return;
           if (!passwordModal.hidden) closePassword();

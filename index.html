@@ -1238,6 +1238,51 @@
       .lock-btn:hover { background: #fdf0f0; border-color: #c62828; transform: translateY(-2px); }
       .lock-btn:active { transform: scale(0.96); transition-duration: 90ms; }
 
+
+      /* ---------- Toast do botão Ligar (desktop sem discador) ---------- */
+      .call-toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: calc(100vw - 32px);
+        padding: 13px 18px 13px 14px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #fff;
+        background: linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border: 1.5px solid rgba(255, 212, 0, 0.65);
+        border-radius: 999px;
+        box-shadow: 0 18px 38px rgba(8, 10, 45, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, 18px) scale(0.96);
+        transition: opacity 280ms ease, transform 420ms var(--spring), visibility 0s linear 300ms;
+        pointer-events: none;
+        text-align: left;
+      }
+      .call-toast.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+        transition: opacity 240ms ease, transform 420ms var(--spring);
+      }
+      .call-toast .call-toast-check {
+        flex: none;
+        width: 28px; height: 28px;
+        display: grid;
+        place-items: center;
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border-radius: 50%;
+      }
+      .call-toast .call-toast-check svg { width: 15px; height: 15px; }
+      .link-sub.call-copied { color: var(--navy-2); font-weight: 800; }
+
       /* ---------- Movimento reduzido: tudo no estado final ---------- */
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
@@ -1392,13 +1437,13 @@
             </a>
           </li>
           <li class="rise">
-            <a class="link-card" href="tel:+558436446418">
+            <a class="link-card" id="callCard" href="tel:+558436446418" aria-label="Ligar para a 2ª DIREC: (84) 3644-6418">
               <span class="tile tile--soft">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
               </span>
               <span class="link-text">
                 <span class="link-title">Ligar para a 2ª DIREC</span>
-                <span class="link-sub">(84) 3644-6418</span>
+                <span class="link-sub" id="callSub">(84) 3644-6418</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
@@ -1628,6 +1673,71 @@
             }
           }
         });
+
+
+        /* ---------- Ligar: no celular abre o discador (tel:);
+           no computador, sem discador, copia o número ---------- */
+        var callCard = document.getElementById("callCard");
+        var callSub = document.getElementById("callSub");
+        var callToast = document.getElementById("callToast");
+        var callToastText = document.getElementById("callToastText");
+        var PHONE_DISPLAY = "(84) 3644-6418";
+        var callTimer = null;
+        function showCallFeedback(copied) {
+          var msg = copied
+            ? "Número copiado: " + PHONE_DISPLAY
+            : "Telefone da 2ª DIREC: " + PHONE_DISPLAY;
+          if (callToast && callToastText) {
+            callToastText.textContent = msg;
+            callToast.classList.add("show");
+          }
+          if (callSub) {
+            callSub.textContent = copied ? "Número copiado!" : PHONE_DISPLAY;
+            callSub.classList.toggle("call-copied", copied);
+          }
+          clearTimeout(callTimer);
+          callTimer = setTimeout(function () {
+            if (callToast) callToast.classList.remove("show");
+            if (callSub) {
+              callSub.textContent = PHONE_DISPLAY;
+              callSub.classList.remove("call-copied");
+            }
+          }, 3600);
+        }
+        function copyPhoneFallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = PHONE_DISPLAY;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            showCallFeedback(!!ok);
+          } catch (err) {
+            showCallFeedback(false);
+          }
+        }
+        if (callCard) {
+          callCard.addEventListener("click", function (e) {
+            /* Toque/celular: mantém o tel: e o discador do aparelho.
+               Mouse/teclado em tela com hover (desktop): sem discador,
+               o clique não teria efeito — copia o número. */
+            var desktopLike = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            if (!desktopLike) return;
+            e.preventDefault();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(PHONE_DISPLAY).then(
+                function () { showCallFeedback(true); },
+                function () { copyPhoneFallback(); }
+              );
+            } else {
+              copyPhoneFallback();
+            }
+          });
+        }
 
         if (reduced) return; /* estado final, sem movimento */
 
@@ -2401,32 +2511,11 @@
         "use strict";
 
         /* Escolas estaduais por município, conforme a lista passada
-           pela 2ª DIREC (41 escolas). Baía Formosa, Canguaretama e
-           Goianinha entraram inteiras, com os nomes da consulta
-           pública do SIGEduc/SEEC-RN. */
+           pela 2ª DIREC (41 escolas). */
         var SCHOOLS = {
-          "parnamirim": {
-            name: "Parnamirim",
-            note: "sede",
-            schools: [
-              "CEEP Professora Lourdinha Guerra",
-              "Escola Estadual de Emaús",
-              "Escola Estadual Dom Nivaldo Monte",
-              "Escola Estadual Doutor Antonio de Souza",
-              "Escola Estadual Maria Cristina",
-              "Escola Estadual Presidente Roosevelt",
-              "Escola Estadual Professora Maria Araújo",
-              "Escola Estadual Professor Antonio Basílio Filho",
-              "Escola Estadual Professor Apolinário Barbosa",
-              "Escola Estadual Professor Arnaldo Arsênio de Azevedo",
-              "Escola Estadual Professor Eliah Maia do Rêgo",
-              "Escola Estadual Roberto Rodrigues Krause",
-              "Escola Estadual Santos Dumont"
-            ]
-          },
           "arez": {
             name: "Arez",
-            schools: ["Escola Estadual Jacumauma"]
+            schools: ["Escola Estadual Jacumaúma"]
           },
           "baia-formosa": {
             name: "Baía Formosa",
@@ -2438,19 +2527,19 @@
           "canguaretama": {
             name: "Canguaretama",
             schools: [
+              "Escola Estadual Matias Maciel",
               "Escola Estadual 4 de Março",
+              "Escola Estadual em Tempo Integral Felipe Ferreira",
               "Escola Estadual Fabrício Maranhão",
-              "Escola Estadual Felipe Ferreira",
-              "Escola Estadual Guiomar Vasconcelos",
-              "Escola Estadual Matias Maciel"
+              "Escola Estadual Guiomar Vasconcelos"
             ]
           },
           "goianinha": {
             name: "Goianinha",
             schools: [
-              "Escola Estadual Celita Freire Barbosa",
-              "Escola Estadual João Tiburcio",
-              "Escola Estadual Moreira Brandão"
+              "Escola Estadual João Tibúrcio",
+              "Escola Estadual Moreira Brandão",
+              "Escola Estadual Celita Freire Barbosa"
             ]
           },
           "monte-alegre": {
@@ -2465,21 +2554,40 @@
               "Escola Estadual Zildevar Ferreira"
             ]
           },
+          "parnamirim": {
+            name: "Parnamirim",
+            note: "sede",
+            schools: [
+              "CEEP Professora Lourdinha Guerra",
+              "Escola Estadual de Emaús",
+              "Escola Estadual Dom Nivaldo Monte",
+              "Escola Estadual Doutor Antônio de Souza",
+              "Escola Estadual Maria Cristina",
+              "Escola Estadual Presidente Roosevelt",
+              "Escola Estadual Professora Maria Araújo",
+              "Escola Estadual Professor Antônio Basílio Filho",
+              "Escola Estadual Professor Apolinário Barbosa",
+              "Escola Estadual Professor Arnaldo Arsênio de Azevedo",
+              "Escola Estadual Professor Eliah Maia do Rêgo",
+              "Escola Estadual Roberto Rodrigues Krause",
+              "Escola Estadual Santos Dumont"
+            ]
+          },
           "sao-jose-de-mipibu": {
             name: "São José de Mipibu",
             schools: [
               "Escola Estadual Barão de Mipibu",
-              "Escola Estadual Hilton Gurgel de Castro",
               "Escola Estadual Laranjeiras do Abdias",
-              "Escola Estadual Prof. Francisco Barbosa",
-              "Escola Estadual Prof. Rafael Garcia",
-              "Escola Estadual Professora Terceira Rocha",
-              "EI Zita Freire"
+              "Escola Estadual Professor Francisco Barbosa",
+              "Escola Estadual Professor Rafael Garcia",
+              "Escola Indígena Zita Freire",
+              "Escola Estadual Hilton Gurgel de Castro",
+              "Escola Estadual Professora Terceira Rocha"
             ]
           },
           "senador-georgino-avelino": {
             name: "Senador Georgino Avelino",
-            schools: ["Escola Estadual Jose Alves Aciole"]
+            schools: ["Escola Estadual José Alves Aciole"]
           },
           "tibau-do-sul": {
             name: "Tibau do Sul",
@@ -2579,5 +2687,9 @@
         });
       })();
     </script>
+    <div class="call-toast" id="callToast" role="status" aria-live="polite">
+      <span class="call-toast-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span id="callToastText"></span>
+    </div>
   </body>
 </html>

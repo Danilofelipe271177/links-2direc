@@ -110,7 +110,8 @@
         position: relative;
         text-align: center;
         color: #fff;
-        padding: 34px 22px 28px;
+        /* Respiro lateral de 20px, o mesmo dos cards abaixo. */
+        padding: 34px 20px 28px;
         background: linear-gradient(165deg, var(--navy-2), var(--navy) 58%, var(--navy-deep));
         border-radius: 0 0 34px 34px;
         overflow: hidden;
@@ -268,29 +269,42 @@
         to { opacity: 1; transform: translateY(0); }
       }
       .stats {
+        /* Os dois chips dividem a largura útil do hero (já com o
+           respiro lateral de 20px, igual ao dos cards) em vez de
+           estourar para as bordas no iPhone 13 (390px) e em 360px.
+           Gap de 8px: espaçamento mínimo entre alvos vizinhos. */
         display: flex;
         justify-content: center;
+        align-items: stretch;
         flex-wrap: nowrap;
-        gap: 7px;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
         margin-top: 20px;
       }
       .stat {
+        flex: 1 1 0;
+        min-width: 0;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 0.76rem;
+        justify-content: center;
+        gap: 5px;
+        /* Rótulo inteiro numa linha só: a fonte acompanha a largura
+           da tela para "12 municípios atendidos" caber sem corte. */
+        font-size: clamp(0.66rem, 2.9vw, 0.76rem);
         font-weight: 600;
+        letter-spacing: -0.015em;
         white-space: nowrap;
         color: #fff;
         background: rgba(255, 255, 255, 0.1);
         border: 1px solid rgba(255, 255, 255, 0.22);
-        padding: 8px 12px;
+        padding: 8px clamp(6px, 2vw, 12px);
         border-radius: 999px;
         animation: hero-rise 620ms var(--spring) both;
       }
       .stat:nth-child(1) { animation-delay: 520ms; }
       .stat:nth-child(2) { animation-delay: 610ms; }
-      .stat svg { width: 15px; height: 15px; color: var(--yellow); flex: none; }
+      .stat svg { width: 14px; height: 14px; color: var(--yellow); flex: none; }
       .stat strong { font-weight: 800; font-variant-numeric: tabular-nums; }
 
       /* ---------- Links ---------- */

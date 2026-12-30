@@ -759,7 +759,8 @@
         margin: -1px; padding: 0; overflow: hidden;
         clip: rect(0 0 0 0); white-space: nowrap; border: 0;
       }
-      .school-search { position: relative; margin: 0 0 14px; }
+      .school-search-wrap { margin: 0 0 14px; }
+      .school-search { position: relative; }
       .school-search-icon {
         position: absolute; left: 17px; top: 50%;
         width: 18px; height: 18px;
@@ -772,7 +773,8 @@
       .school-search input {
         width: 100%;
         min-height: 50px;
-        padding: 12px 48px 12px 45px;
+        /* Direita reserva o botão de filtros (44px) e o de apagar */
+        padding: 12px 98px 12px 45px;
         font: inherit;
         font-size: 0.94rem;
         color: var(--ink);
@@ -793,7 +795,7 @@
       }
       .school-search input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
       .school-search-clear {
-        position: absolute; right: 6px; top: 50%;
+        position: absolute; right: 54px; top: 50%;
         transform: translateY(-50%);
         width: 38px; height: 38px;
         display: grid; place-items: center;
@@ -807,8 +809,190 @@
       .school-search-clear:focus-visible, .school-result:focus-visible, .school-results-clear:focus-visible {
         outline: 3px solid var(--yellow); outline-offset: 2px;
       }
+      /* ---------- Filtro inteligente de escolas ----------
+         Os filtros moram dentro da barra de pesquisa: o botão de
+         três tracinhos (sliders), à direita e dentro da barra, abre
+         o painel de opções. Nada de chips expostos na página. */
+      .school-filter-toggle {
+        position: absolute; right: 4px; top: 50%;
+        transform: translateY(-50%);
+        width: 44px; height: 44px;
+        display: grid; place-items: center;
+        color: var(--navy); background: var(--yellow-soft);
+        border: 1.5px solid var(--line); border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 220ms ease, border-color 220ms ease, color 220ms ease;
+      }
+      .school-filter-toggle svg { width: 20px; height: 20px; }
+      .school-filter-toggle:hover { background: var(--yellow); border-color: var(--yellow); color: var(--navy-deep); }
+      .school-filter-toggle:active { background: var(--yellow); }
+      .school-filter-toggle:focus-visible, .active-filter-seal:focus-visible,
+      .filter-panel-clear:focus-visible {
+        outline: 3px solid var(--yellow); outline-offset: 2px;
+      }
+      /* Com filtro ativo, os tracinhos ganham fundo amarelo e o
+         selo de contagem no canto do botão. */
+      .school-filter-toggle.is-active {
+        background: var(--yellow); border-color: var(--yellow); color: var(--navy-deep);
+        box-shadow: 0 6px 14px rgba(255, 212, 0, 0.4);
+      }
+      .school-filter-badge {
+        position: absolute; top: -5px; right: -3px;
+        min-width: 19px; height: 19px;
+        display: grid; place-items: center;
+        padding: 0 5px; border-radius: 999px;
+        background: var(--navy); color: #fff;
+        border: 2px solid #fff;
+        font-size: 0.66rem; font-weight: 800; line-height: 1;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+      }
+      /* Selo removível do filtro ativo, discreto junto à barra */
+      .active-filter-row { display: flex; flex-wrap: wrap; margin-top: 9px; }
+      .active-filter-seal {
+        display: inline-flex; align-items: center; gap: 7px;
+        min-height: 44px;
+        padding: 8px 10px 8px 14px;
+        font: inherit; font-size: 0.82rem; font-weight: 800;
+        color: var(--navy-deep); background: var(--yellow);
+        border: 1.5px solid var(--yellow); border-radius: 999px;
+        box-shadow: 0 8px 18px rgba(255, 212, 0, 0.3);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring);
+      }
+      .active-filter-seal:hover { transform: translateY(-2px); }
+      .active-filter-seal:active { transform: scale(0.96); transition-duration: 90ms; }
+      .active-filter-seal .seal-x {
+        display: grid; place-items: center;
+        width: 22px; height: 22px; border-radius: 50%;
+        background: var(--navy); color: #fff;
+      }
+      .active-filter-seal .seal-x svg { width: 12px; height: 12px; }
+      /* Painel de opções que abre ao tocar nos tracinhos */
+      .filter-panel {
+        margin-top: 10px;
+        padding: 14px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        animation: schools-in 420ms var(--spring) both;
+      }
+      .filter-panel-head {
+        display: flex; align-items: center; gap: 10px;
+        margin-bottom: 11px;
+      }
+      .filter-panel-title {
+        flex: 1; min-width: 0;
+        font-size: 0.9rem; font-weight: 800; color: var(--navy);
+      }
+      .filter-panel-clear {
+        flex: none;
+        min-height: 44px;
+        padding: 8px 6px;
+        font: inherit; font-size: 0.83rem; font-weight: 700;
+        color: var(--blue); background: transparent;
+        border: 0; border-radius: 999px; cursor: pointer;
+        text-decoration: underline; text-underline-offset: 3px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .filter-panel-clear:hover { color: var(--navy-deep); }
+      .school-filters, .course-filters {
+        display: flex; flex-wrap: wrap; gap: 7px;
+      }
+      .course-filters {
+        align-items: center;
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: #fffdf2;
+        border: 1.5px dashed #ecd97a;
+        border-radius: 18px;
+        animation: schools-in 420ms var(--spring) both;
+      }
+      .course-filters-label {
+        flex: none;
+        font-size: 0.78rem; font-weight: 800;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        color: #8a6400;
+      }
+      .filter-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 44px;
+        padding: 8px 12px;
+        font: inherit; font-size: 0.82rem; font-weight: 700;
+        line-height: 1.2; text-align: left;
+        color: var(--navy); background: #fff;
+        border: 1.5px solid var(--line); border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring), background 220ms ease,
+          border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+      }
+      .filter-chip:hover { transform: translateY(-2px); border-color: var(--yellow); background: var(--yellow-soft); }
+      .filter-chip:active { transform: scale(0.96); transition-duration: 90ms; }
+      .filter-chip:focus-visible, .school-results-head .school-results-clear:focus-visible {
+        outline: 3px solid var(--yellow); outline-offset: 2px;
+      }
+      .filter-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--navy)); }
+      .filter-count {
+        flex: none;
+        min-width: 23px; height: 23px;
+        display: inline-grid; place-items: center;
+        padding: 0 6px; border-radius: 999px;
+        background: var(--yellow-soft); color: var(--navy);
+        font-size: 0.74rem; font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        transition: background 220ms ease, color 220ms ease;
+      }
+      .filter-chip[aria-pressed="true"] {
+        background: var(--yellow); border-color: var(--yellow);
+        color: var(--navy-deep); font-weight: 800;
+        box-shadow: 0 8px 18px rgba(255, 212, 0, 0.35);
+      }
+      .filter-chip[aria-pressed="true"] .filter-count { background: var(--navy); color: #fff; }
+      /* Sub-chips de curso: nível abaixo, ativo em azul-marinho */
+      .course-chip { font-size: 0.82rem; padding: 9px 12px; }
+      .course-chip[aria-pressed="true"] {
+        background: var(--navy); border-color: var(--navy); color: #fff;
+        box-shadow: 0 8px 18px rgba(23, 30, 99, 0.28);
+      }
+      .course-chip[aria-pressed="true"] .filter-count { background: var(--yellow); color: var(--navy-deep); }
+      .course-chip:hover { background: var(--yellow-soft); }
+      .course-chip[aria-pressed="true"]:hover { background: var(--navy-2); }
+      /* Cabeçalho dos resultados: contagem, escopo e limpar */
+      .school-results-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+        padding: 13px 16px 11px;
+        border-bottom: 1px solid #f0eddd;
+        background: linear-gradient(180deg, #fffdf2, #fff);
+      }
+      .school-results-count { flex: 1; min-width: 170px; margin: 0; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+      .school-results-count strong { color: var(--navy); font-weight: 800; }
+      .school-results-scope { display: block; margin-top: 1px; font-size: 0.79rem; font-weight: 600; }
+      .school-results-head .school-results-clear { min-height: 44px; }
+      /* Selos resumidos de cada escola no resultado */
+      .result-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+      .result-badge {
+        display: inline-flex; align-items: center;
+        padding: 2.5px 8px; border-radius: 999px;
+        font-size: 0.68rem; font-weight: 800; line-height: 1.35;
+        border: 1px solid transparent; white-space: nowrap;
+      }
+      .result-badge--fi { background: #e7f7ee; border-color: #bfe8d2; color: #0b5c33; }
+      .result-badge--fii { background: #e6f3fd; border-color: #c2e0f7; color: #0b4f7c; }
+      .result-badge--em { background: #eceeff; border-color: #ccd4fb; color: var(--navy); }
+      .result-badge--emi { background: #f3eafd; border-color: #dfc9f8; color: #5b21b6; }
+      .result-badge--emit { background: #fff6cf; border-color: #f0dc7e; color: #6b5200; }
+      .result-badge--eja { background: #fde8f0; border-color: #f3bdd3; color: #7d0f42; }
+      .result-badge--curso { background: var(--navy); border-color: var(--navy); color: var(--yellow); }
+      .school-result.is-highlight {
+        background: var(--yellow-soft);
+        box-shadow: inset 0 0 0 2px var(--yellow);
+      }
       .school-results {
-        margin: -4px 0 16px;
+        margin: 0 0 16px;
         background: var(--card);
         border: 1.5px solid var(--line);
         border-radius: 20px;
@@ -861,7 +1045,7 @@
       .school-results-empty p strong { color: var(--navy); }
       .school-results-clear {
         flex: none;
-        min-height: 42px;
+        min-height: 44px;
         padding: 9px 17px;
         font: inherit; font-size: 0.86rem; font-weight: 700;
         color: var(--navy-deep); background: var(--yellow);
@@ -2098,14 +2282,34 @@
 
         <section class="cities" id="cities" aria-labelledby="cities-title">
           <h2 id="cities-title">Municípios e escolas</h2>
-          <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome ou toque em um município — e toque numa escola para ver endereço, telefone e etapas ofertadas.</p>
-          <div class="school-search">
-            <label class="sr-only" for="schoolSearch">Buscar escola</label>
-            <svg class="school-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="schoolSearch" type="search" placeholder="Buscar escola…" autocomplete="off" aria-controls="schoolResults" />
-            <button type="button" class="school-search-clear" id="schoolSearchClear" aria-label="Apagar texto da busca" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
+          <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome, toque nos tracinhos da barra de busca para filtrar por etapa, EJA ou curso técnico, ou toque em um município — e toque numa escola para ver endereço, telefone e etapas ofertadas.</p>
+          <div class="school-search-wrap" id="schoolSearchWrap">
+            <div class="school-search">
+              <label class="sr-only" for="schoolSearch">Buscar escola</label>
+              <svg class="school-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="schoolSearch" type="search" placeholder="Buscar escola…" autocomplete="off" aria-controls="schoolResults" />
+              <button type="button" class="school-search-clear" id="schoolSearchClear" aria-label="Apagar texto da busca" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+              <button type="button" class="school-filter-toggle" id="schoolFilterToggle" aria-label="Filtros" aria-expanded="false" aria-controls="filterPanel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8"/><path d="M18 6h2"/><circle cx="15" cy="6" r="2.2"/><path d="M4 12h2"/><path d="M12 12h8"/><circle cx="9" cy="12" r="2.2"/><path d="M4 18h10"/><path d="M20 18h0"/><circle cx="17" cy="18" r="2.2"/></svg>
+                <span class="school-filter-badge" id="schoolFilterBadge" aria-hidden="true" hidden>1</span>
+              </button>
+            </div>
+            <div class="active-filter-row" id="activeFilterRow" hidden>
+              <button type="button" class="active-filter-seal" id="activeFilterSeal">
+                <span id="activeFilterSealLabel"></span>
+                <span class="seal-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+              </button>
+            </div>
+            <div class="filter-panel" id="filterPanel" role="group" aria-label="Opções de filtros de escolas" hidden>
+              <div class="filter-panel-head">
+                <span class="filter-panel-title">Filtrar escolas</span>
+                <button type="button" class="filter-panel-clear" id="filterPanelClear">Limpar filtros</button>
+              </div>
+              <div class="school-filters" id="schoolFilters" role="group" aria-label="Filtrar escolas por etapa, EJA ou cursos técnicos"></div>
+              <div class="course-filters" id="courseFilters" role="group" aria-label="Filtrar por curso técnico" hidden></div>
+            </div>
           </div>
           <p class="sr-only" id="schoolSearchStatus" role="status" aria-live="polite"></p>
           <div id="schoolResults" hidden></div>
@@ -3439,6 +3643,13 @@
         var chips = Array.prototype.slice.call(document.querySelectorAll(".city-chip"));
         if (!panel || !chips.length) return;
         var openKey = null;
+        /* Filtro inteligente: etapa/EJA/cursos + recorte de município.
+           scopeKey só vale enquanto há filtro ativo; openKey guarda o
+           município cujo painel volta ao sair do filtro. */
+        var activeFilter = null;
+        var activeCurso = null;
+        var scopeKey = null;
+        var wasInSchool = false;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         /* Contexto para o Voltar da ficha reabrir o município da escola */
         var returnContext = null;
@@ -3455,6 +3666,7 @@
             return c.getAttribute("data-city") === openKey;
           })[0];
           openKey = null;
+          scopeKey = null;
           panel.hidden = true;
           panel.innerHTML = "";
           chips.forEach(function (c) { c.setAttribute("aria-expanded", "false"); });
@@ -3520,19 +3732,58 @@
         chips.forEach(function (chip) {
           chip.addEventListener("click", function () {
             var key = chip.getAttribute("data-city");
+            if (activeFilter) {
+              /* Com filtro ativo, o município vira recorte dos
+                 resultados (tocar de novo tira o recorte). */
+              scopeKey = scopeKey === key ? null : key;
+              openKey = scopeKey;
+              chips.forEach(function (c) {
+                c.setAttribute("aria-expanded",
+                  c.getAttribute("data-city") === scopeKey ? "true" : "false");
+              });
+              renderResults();
+              return;
+            }
             if (openKey === key) closePanel(false);
             else openPanel(key, chip);
           });
         });
 
-        /* ---------- Busca de escola ----------
-           Instantânea, ignorando acentos e maiúsculas; casa com o nome
-           da escola e com o município. Tocar num resultado abre a
-           ficha de detalhes da escola. */
+        /* ---------- Busca + filtro inteligente de escolas ----------
+           Busca instantânea (sem acentos/maiúsculas) combinada com
+           filtro por etapa, EJA ou curso técnico e, se houver, com o
+           recorte de município. Tudo sobre os dados das fichas
+           (SCHOOL_DETAILS). Tocar num resultado abre a ficha; voltar
+           preserva busca e filtro aplicados. */
         var searchInput = document.getElementById("schoolSearch");
         var searchClear = document.getElementById("schoolSearchClear");
         var searchStatus = document.getElementById("schoolSearchStatus");
         var resultsBox = document.getElementById("schoolResults");
+        var filtersBox = document.getElementById("schoolFilters");
+        var courseFiltersBox = document.getElementById("courseFilters");
+        var searchWrap = document.getElementById("schoolSearchWrap");
+        var filterToggle = document.getElementById("schoolFilterToggle");
+        var filterBadge = document.getElementById("schoolFilterBadge");
+        var filterPanel = document.getElementById("filterPanel");
+        var filterPanelClear = document.getElementById("filterPanelClear");
+        var activeFilterRow = document.getElementById("activeFilterRow");
+        var activeFilterSeal = document.getElementById("activeFilterSeal");
+        var activeFilterSealLabel = document.getElementById("activeFilterSealLabel");
+        var filterPanelOpen = false;
+
+        function openFilterPanel() {
+          if (!filterPanel || !filterToggle) return;
+          filterPanelOpen = true;
+          filterPanel.hidden = false;
+          filterToggle.setAttribute("aria-expanded", "true");
+        }
+        function closeFilterPanel(refocus) {
+          if (!filterPanel || !filterToggle) return;
+          filterPanelOpen = false;
+          filterPanel.hidden = true;
+          filterToggle.setAttribute("aria-expanded", "false");
+          if (refocus) filterToggle.focus();
+        }
         var MAX_RESULTS = 12;
 
         function normalizeText(s) {
@@ -3541,31 +3792,283 @@
             .toLowerCase();
         }
 
+        function namedCursos(detail) {
+          return (detail.cursos || []).filter(function (curso) {
+            return curso.nome.indexOf("Técnico em ") === 0;
+          });
+        }
+        function hasEtapa(detail, etapa) {
+          return detail.etapas.indexOf(etapa) !== -1;
+        }
+
+        /* Ensino Médio e Médio Integral são inclusivos: quem oferta
+           Médio Integral Técnico também é médio e tempo integral. */
+        var FILTERS = [
+          { key: "todas", label: "Todas", dot: "#171e63",
+            test: function () { return true; } },
+          { key: "fi", label: "Fundamental I", dot: "#0e7a3e",
+            desc: "com Ensino Fundamental I",
+            test: function (d) { return hasEtapa(d, "Ensino Fundamental I"); } },
+          { key: "fii", label: "Fundamental II", dot: "#1273b8",
+            desc: "com Ensino Fundamental II",
+            test: function (d) { return hasEtapa(d, "Ensino Fundamental II"); } },
+          { key: "em", label: "Ensino Médio", dot: "#1e2a8a",
+            desc: "com Ensino Médio (inclui integral e técnico)",
+            test: function (d) {
+              return d.etapas.some(function (e) { return e.indexOf("Médio") !== -1; });
+            } },
+          { key: "emi", label: "Médio Integral", dot: "#7c3aed",
+            desc: "com Ensino Médio em tempo integral (inclui o técnico)",
+            test: function (d) {
+              return d.etapas.some(function (e) { return e.indexOf("Integral") !== -1; });
+            } },
+          { key: "emit", label: "Médio Integral Técnico", dot: "#d9a800",
+            desc: "com Ensino Médio Integral Técnico",
+            test: function (d) { return hasEtapa(d, "Ensino Médio Integral Técnico"); } },
+          { key: "eja", label: "EJA", dot: "#b8125c",
+            desc: "com EJA ou EJATEC",
+            test: function (d) { return !!(d.eja && d.eja.length); } },
+          { key: "cursos", label: "Cursos técnicos", dot: "#d9a800",
+            desc: "com curso técnico confirmado",
+            test: function (d) { return namedCursos(d).length > 0; } }
+        ];
+        function filterDef(key) {
+          return FILTERS.filter(function (f) { return f.key === key; })[0] || null;
+        }
+
         var schoolIndex = [];
         Object.keys(SCHOOLS).forEach(function (key) {
           SCHOOLS[key].schools.forEach(function (school) {
+            var detail = SCHOOL_DETAILS[schoolSlug(school)] || { etapas: [] };
+            var extra = detail.etapas.concat(detail.eja || [],
+              (detail.cursos || []).map(function (c) { return c.nome; }));
             schoolIndex.push({
               key: key,
               city: SCHOOLS[key].name,
               school: school,
-              haystack: normalizeText(school + " " + SCHOOLS[key].name)
+              detail: detail,
+              haystack: normalizeText(school + " " + SCHOOLS[key].name + " " + extra.join(" "))
             });
           });
         });
 
+        /* Cursos existentes nas fichas, com a contagem de escolas */
+        var CURSOS = [];
+        schoolIndex.forEach(function (entry) {
+          /* Uma escola conta uma vez por curso, mesmo ofertando o
+             mesmo curso em duas modalidades (ex.: Jacumaúma). */
+          var seen = {};
+          namedCursos(entry.detail).forEach(function (curso) {
+            var short = curso.nome.replace("Técnico em ", "");
+            if (seen[short]) return;
+            seen[short] = true;
+            var found = CURSOS.filter(function (c) { return c.nome === short; })[0];
+            if (found) found.count += 1;
+            else CURSOS.push({ nome: short, count: 1 });
+          });
+        });
+        CURSOS.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+
+        function matchesFilter(entry) {
+          if (!activeFilter) return true;
+          var def = filterDef(activeFilter);
+          if (!def || !def.test(entry.detail)) return false;
+          if (activeFilter === "cursos" && activeCurso) {
+            return namedCursos(entry.detail).some(function (curso) {
+              return curso.nome === "Técnico em " + activeCurso;
+            });
+          }
+          return true;
+        }
+
+        var BADGE_CLASS = {
+          "Ensino Fundamental I": "fi",
+          "Ensino Fundamental II": "fii",
+          "Ensino Médio": "em",
+          "Ensino Médio Integral": "emi",
+          "Ensino Médio Integral Técnico": "emit"
+        };
+        var BADGE_LABEL = {
+          "Ensino Fundamental I": "Fundamental I",
+          "Ensino Fundamental II": "Fundamental II",
+          "Ensino Médio": "Ensino Médio",
+          "Ensino Médio Integral": "Médio Integral",
+          "Ensino Médio Integral Técnico": "Médio Integral Técnico"
+        };
+        function badgesHtml(detail) {
+          var badges = [];
+          detail.etapas.slice().sort(function (a, b) {
+            return Object.keys(BADGE_CLASS).indexOf(a) - Object.keys(BADGE_CLASS).indexOf(b);
+          }).forEach(function (etapa) {
+            if (BADGE_LABEL[etapa]) {
+              badges.push('<span class="result-badge result-badge--' + BADGE_CLASS[etapa] + '">' +
+                esc(BADGE_LABEL[etapa]) + "</span>");
+            }
+          });
+          (detail.eja || []).forEach(function (nivel) {
+            badges.push('<span class="result-badge result-badge--eja">' + esc(nivel) + "</span>");
+          });
+          var seen = {};
+          (detail.cursos || []).forEach(function (curso) {
+            if (curso.nome === "EJATEC") {
+              if ((detail.eja || []).indexOf("EJATEC") === -1 && !seen.EJATEC) {
+                seen.EJATEC = true;
+                badges.push('<span class="result-badge result-badge--eja">EJATEC</span>');
+              }
+              return;
+            }
+            var short = curso.nome.replace("Técnico em ", "");
+            if (seen[short]) return;
+            seen[short] = true;
+            badges.push('<span class="result-badge result-badge--curso" title="' +
+              esc(curso.nome) + '">' + esc(short) + "</span>");
+          });
+          return badges.length
+            ? '<span class="result-badges">' + badges.join("") + "</span>"
+            : "";
+        }
+
+        function updateFilterUI() {
+          if (filtersBox) {
+            Array.prototype.forEach.call(
+              filtersBox.querySelectorAll("[data-filter]"), function (btn) {
+                var key = btn.getAttribute("data-filter");
+                var pressed = key === "todas" ? !activeFilter : activeFilter === key;
+                btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+              });
+          }
+          if (courseFiltersBox) {
+            courseFiltersBox.hidden = activeFilter !== "cursos";
+            Array.prototype.forEach.call(
+              courseFiltersBox.querySelectorAll("[data-curso]"), function (btn) {
+                var nome = btn.getAttribute("data-curso");
+                var pressed = nome === "" ? !activeCurso : activeCurso === nome;
+                btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+              });
+          }
+          /* Indicador nos tracinhos + selo removível do filtro ativo */
+          if (filterToggle) {
+            filterToggle.classList.toggle("is-active", !!activeFilter);
+          }
+          if (filterBadge) filterBadge.hidden = !activeFilter;
+          if (activeFilterRow && activeFilterSeal && activeFilterSealLabel) {
+            var def = activeFilter ? filterDef(activeFilter) : null;
+            activeFilterRow.hidden = !def;
+            if (def) {
+              var sealLabel = activeFilter === "cursos" && activeCurso
+                ? "Técnico em " + activeCurso
+                : def.label;
+              activeFilterSealLabel.textContent = sealLabel;
+              activeFilterSeal.setAttribute("aria-label",
+                "Remover filtro: " + sealLabel);
+            }
+          }
+        }
+
+        function buildFilterChips() {
+          if (filtersBox) {
+            filtersBox.innerHTML = FILTERS.map(function (def) {
+              var count = schoolIndex.filter(function (entry) {
+                return def.test(entry.detail);
+              }).length;
+              return '<button type="button" class="filter-chip" data-filter="' + def.key +
+                '" aria-pressed="false" aria-label="Filtrar: ' + esc(def.label) +
+                " (" + count + (count === 1 ? " escola" : " escolas") + ')">' +
+                '<span class="filter-dot" style="--dot:' + def.dot + '" aria-hidden="true"></span>' +
+                esc(def.label) +
+                '<span class="filter-count" aria-hidden="true">' + count + "</span></button>";
+            }).join("");
+          }
+          if (courseFiltersBox) {
+            var total = schoolIndex.filter(function (entry) {
+              return namedCursos(entry.detail).length > 0;
+            }).length;
+            courseFiltersBox.innerHTML =
+              '<span class="course-filters-label" aria-hidden="true">Curso</span>' +
+              '<button type="button" class="filter-chip course-chip" data-curso="" aria-pressed="true">' +
+                "Todos os cursos" +
+                '<span class="filter-count" aria-hidden="true">' + total + "</span></button>" +
+              CURSOS.map(function (curso) {
+                return '<button type="button" class="filter-chip course-chip" data-curso="' +
+                  esc(curso.nome) + '" aria-pressed="false" ' +
+                  'aria-label="Filtrar pelo curso Técnico em ' + esc(curso.nome) +
+                  " (" + curso.count + (curso.count === 1 ? " escola" : " escolas") + ')">' +
+                  esc(curso.nome) +
+                  '<span class="filter-count" aria-hidden="true">' + curso.count + "</span></button>";
+              }).join("");
+          }
+          updateFilterUI();
+        }
+
+        function setFilter(key) {
+          if (key === "todas" || key === activeFilter) {
+            /* Tocar de novo (ou em Todas) sai do filtro e devolve o
+               painel do município que estava aberto/recortado. */
+            activeFilter = null;
+            activeCurso = null;
+            updateFilterUI();
+            renderResults();
+            if (scopeKey) {
+              var chip = chips.filter(function (c) {
+                return c.getAttribute("data-city") === scopeKey;
+              })[0];
+              var restoreKey = scopeKey;
+              scopeKey = null;
+              if (chip) openPanel(restoreKey, chip);
+            }
+            return;
+          }
+          if (!activeFilter && openKey) {
+            /* Município já aberto vira o recorte do filtro. */
+            scopeKey = openKey;
+            panel.hidden = true;
+          }
+          activeFilter = key;
+          if (key !== "cursos") activeCurso = null;
+          updateFilterUI();
+          renderResults();
+        }
+
+        function clearAllFilters(refocus) {
+          activeFilter = null;
+          activeCurso = null;
+          scopeKey = null;
+          openKey = null;
+          panel.hidden = true;
+          panel.innerHTML = "";
+          chips.forEach(function (c) { c.setAttribute("aria-expanded", "false"); });
+          if (searchInput) searchInput.value = "";
+          updateFilterUI();
+          renderResults();
+          if (refocus && searchInput) searchInput.focus();
+        }
+
         function clearSearch(refocus) {
           searchInput.value = "";
-          searchClear.hidden = true;
-          resultsBox.hidden = true;
-          resultsBox.innerHTML = "";
-          searchStatus.textContent = "";
+          renderResults();
           if (refocus) searchInput.focus();
         }
 
+        function scopeDescription(query) {
+          var parts = [];
+          var def = activeFilter ? filterDef(activeFilter) : null;
+          if (def && def.desc) {
+            parts.push(activeFilter === "cursos" && activeCurso
+              ? "com Técnico em " + activeCurso
+              : def.desc);
+          }
+          if (query) parts.push("para “" + query + "”");
+          parts.push(scopeKey && SCHOOLS[scopeKey]
+            ? "em " + SCHOOLS[scopeKey].name
+            : "em todos os municípios");
+          return parts.join(" · ");
+        }
+
         function renderResults() {
+          if (!searchInput || !resultsBox || !searchStatus) return;
           var query = searchInput.value.trim();
           searchClear.hidden = !query;
-          if (!query) {
+          if (!query && !activeFilter) {
             resultsBox.hidden = true;
             resultsBox.innerHTML = "";
             searchStatus.textContent = "";
@@ -3573,40 +4076,73 @@
           }
           var tokens = normalizeText(query).split(/\s+/).filter(Boolean);
           var matches = schoolIndex.filter(function (entry) {
+            if (!matchesFilter(entry)) return false;
+            if (activeFilter && scopeKey && entry.key !== scopeKey) return false;
             return tokens.every(function (token) {
               return entry.haystack.indexOf(token) !== -1;
             });
-          }).sort(function (a, b) {
-            /* Quem casa mais cedo no nome aparece primeiro */
-            return a.haystack.indexOf(tokens[0]) - b.haystack.indexOf(tokens[0]);
           });
+          if (query) {
+            /* Quem casa mais cedo no nome aparece primeiro */
+            matches.sort(function (a, b) {
+              return a.haystack.indexOf(tokens[0]) - b.haystack.indexOf(tokens[0]);
+            });
+          } else {
+            /* Sem texto: sede primeiro, depois município e nome */
+            matches.sort(function (a, b) {
+              if (a.key !== b.key) {
+                if (a.key === "parnamirim") return -1;
+                if (b.key === "parnamirim") return 1;
+                return a.city.localeCompare(b.city, "pt-BR");
+              }
+              return a.school.localeCompare(b.school, "pt-BR");
+            });
+          }
 
-          searchStatus.textContent = matches.length === 0
-            ? "Nenhuma escola encontrada."
+          var countLabel = matches.length === 0
+            ? "Nenhuma escola encontrada"
             : matches.length === 1
-              ? "1 escola encontrada."
-              : matches.length + " escolas encontradas.";
+              ? "1 escola encontrada"
+              : matches.length + " escolas encontradas";
+          searchStatus.textContent = countLabel + " " + scopeDescription(query) + ".";
+
+          var clearBtn = activeFilter
+            ? '<button type="button" class="school-results-clear" data-clear-all>Limpar filtros</button>'
+            : '<button type="button" class="school-results-clear" data-clear-search>Limpar busca</button>';
+          var head =
+            '<div class="school-results-head">' +
+              '<p class="school-results-count"><strong>' + esc(countLabel) + "</strong>" +
+                '<span class="school-results-scope">' + esc(scopeDescription(query)) + "</span></p>" +
+              clearBtn +
+            "</div>";
 
           if (!matches.length) {
             resultsBox.innerHTML =
-              '<div class="school-results"><div class="school-results-empty">' +
-                "<p>Nenhuma escola encontrada para <strong>“" + esc(query) + "”</strong>. Confira a escrita ou toque em um município abaixo.</p>" +
-                '<button type="button" class="school-results-clear" data-clear-search>Limpar busca</button>' +
-              "</div></div>";
+              '<div class="school-results">' + head +
+                '<div class="school-results-empty">' +
+                  "<p>Nenhuma escola bate com essa combinação. Tente outro município, " +
+                  "apague parte da busca ou limpe os filtros para ver as <strong>41 escolas</strong> da rede.</p>" +
+                "</div></div>";
           } else {
-            var shown = matches.slice(0, MAX_RESULTS);
+            /* Com filtro, a lista é o resultado completo; só na busca
+               livre ela é cortada para não virar uma lista gigante. */
+            var shown = activeFilter ? matches : matches.slice(0, MAX_RESULTS);
             var more = matches.length - shown.length;
             resultsBox.innerHTML =
-              '<div class="school-results"><ul class="school-results-list">' +
+              '<div class="school-results">' + head +
+                '<ul class="school-results-list">' +
                 shown.map(function (entry) {
                   return "<li>" +
                     '<a class="school-result" href="#escola/' + schoolSlug(entry.school) +
                       '" data-city="' + esc(entry.key) +
-                      '" data-school="' + esc(entry.school) + '">' +
+                      '" data-school="' + esc(entry.school) +
+                      '" aria-label="Ver detalhes de ' + esc(entry.school) +
+                      ", " + esc(entry.city) + '">' +
                       '<span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>' +
                       '<span class="school-result-text">' +
                         '<span class="school-result-name">' + esc(entry.school) + "</span>" +
-                        '<span class="school-result-city">' + esc(entry.city) + "</span>" +
+                        '<span class="school-result-city">' + esc(entry.city) + " · RN</span>" +
+                        badgesHtml(entry.detail) +
                       "</span>" +
                       '<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>' +
                     "</a></li>";
@@ -3614,11 +4150,74 @@
               "</ul>" +
               (more > 0
                 ? '<p class="school-results-more">E mais <strong>' + more + (more === 1 ? " escola" : " escolas") +
-                  "</strong> — continue digitando para refinar a busca.</p>"
+                  "</strong> — continue digitando ou use um filtro para refinar.</p>"
                 : "") +
               "</div>";
           }
           resultsBox.hidden = false;
+        }
+
+        buildFilterChips();
+
+        /* Tracinhos: abre/fecha o painel; fecha ao escolher, ao
+           tocar fora ou no botão de novo. "Cursos técnicos" mantém
+           o painel aberto para a escolha do curso; escolher o curso
+           (ou "Todos os cursos") fecha. */
+        if (filterToggle) {
+          filterToggle.addEventListener("click", function () {
+            if (filterPanelOpen) closeFilterPanel(false);
+            else openFilterPanel();
+          });
+        }
+        document.addEventListener("click", function (e) {
+          if (filterPanelOpen && searchWrap && !searchWrap.contains(e.target)) {
+            closeFilterPanel(false);
+          }
+        });
+        if (searchWrap) {
+          searchWrap.addEventListener("keydown", function (e) {
+            if (e.key !== "Escape" || !filterPanelOpen) return;
+            /* Na barra de busca, Esc continua apagando o texto */
+            if (e.target === searchInput) return;
+            e.stopPropagation();
+            closeFilterPanel(true);
+          });
+        }
+        if (filterPanelClear) {
+          filterPanelClear.addEventListener("click", function () {
+            clearAllFilters(false);
+            closeFilterPanel(true);
+          });
+        }
+        if (activeFilterSeal) {
+          activeFilterSeal.addEventListener("click", function () {
+            /* Tocar no selo tira o filtro (busca e município voltam
+               ao comportamento de tocar no chip ativo de novo) */
+            if (activeFilter) setFilter(activeFilter);
+            closeFilterPanel(false);
+          });
+        }
+
+        if (filtersBox) {
+          filtersBox.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-filter]");
+            if (!btn) return;
+            var key = btn.getAttribute("data-filter");
+            var wasActive = activeFilter === key;
+            setFilter(key);
+            if (!(key === "cursos" && !wasActive)) closeFilterPanel(false);
+          });
+        }
+        if (courseFiltersBox) {
+          courseFiltersBox.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-curso]");
+            if (!btn) return;
+            var nome = btn.getAttribute("data-curso");
+            activeCurso = nome === "" || nome === activeCurso ? null : nome;
+            updateFilterUI();
+            renderResults();
+            closeFilterPanel(false);
+          });
         }
 
         if (searchInput && searchClear && resultsBox && searchStatus) {
@@ -3634,21 +4233,25 @@
             }
           });
           resultsBox.addEventListener("click", function (e) {
+            if (e.target.closest("[data-clear-all]")) {
+              clearAllFilters(true);
+              closeFilterPanel(false);
+              return;
+            }
             if (e.target.closest("[data-clear-search]")) {
               clearSearch(true);
               return;
             }
             var btn = e.target.closest(".school-result");
             if (!btn) return;
-            /* Guarda o município para o Voltar da ficha reabrir o
-               painel dele com a escola destacada; a navegação para
-               #escola/<slug> acontece pelo próprio link. */
+            closeFilterPanel(false);
+            /* Busca e filtro ficam como estão: ao voltar da ficha, a
+               lista de resultados reaparece do mesmo jeito. */
             returnContext = {
               key: btn.getAttribute("data-city"),
               school: btn.getAttribute("data-school")
             };
             cameFromHome = true;
-            clearSearch(false);
           });
           resultsBox.addEventListener("keydown", function (e) {
             if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -3977,29 +4580,75 @@
           cameFromHome = true;
         });
 
+        /* Voltou da ficha com busca/filtro ativos: a lista de
+           resultados reaparece como estava, com a escola destacada. */
+        function restoreResults(school) {
+          renderResults();
+          var target = null;
+          if (resultsBox && school) {
+            Array.prototype.forEach.call(
+              resultsBox.querySelectorAll(".school-result"), function (item) {
+                if (item.getAttribute("data-school") === school) target = item;
+              });
+          }
+          if (target) {
+            target.classList.add("is-highlight");
+            target.focus({ preventScroll: true });
+            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+          } else {
+            var cities = document.getElementById("cities");
+            if (cities) cities.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          }
+        }
+        function hasSearchOrFilter() {
+          return !!activeFilter ||
+            !!(searchInput && searchInput.value.trim());
+        }
+
         window.addEventListener("hashchange", function () {
           var hash = location.hash || "";
           if (hash.indexOf("#escola/") === 0) {
+            wasInSchool = true;
             renderSchool(decodeURIComponent(hash.slice("#escola/".length)));
-          } else if (pendingReturn && (hash === "" || hash === "#")) {
-            /* Voltou da ficha: reabre o município com a escola destacada */
+          } else if (hash === "" || hash === "#") {
             var ctx = pendingReturn;
             pendingReturn = null;
-            cameFromHome = false;
-            var chip = chips.filter(function (c) {
-              return c.getAttribute("data-city") === ctx.key;
-            })[0];
-            if (chip) openPanel(ctx.key, chip, ctx.school, true);
+            if (ctx) {
+              /* Voltou pelo botão Voltar da ficha */
+              cameFromHome = false;
+              wasInSchool = false;
+              if (hasSearchOrFilter()) {
+                restoreResults(ctx.school);
+              } else {
+                var chip = chips.filter(function (c) {
+                  return c.getAttribute("data-city") === ctx.key;
+                })[0];
+                if (chip) openPanel(ctx.key, chip, ctx.school, true);
+              }
+            } else if (wasInSchool) {
+              /* Voltou pelo botão voltar do navegador */
+              wasInSchool = false;
+              cameFromHome = false;
+              if (hasSearchOrFilter()) {
+                restoreResults(returnContext ? returnContext.school : null);
+              } else if (returnContext) {
+                var backChip = chips.filter(function (c) {
+                  return c.getAttribute("data-city") === returnContext.key;
+                })[0];
+                if (backChip) openPanel(returnContext.key, backChip, returnContext.school, true);
+              }
+            }
           }
         });
 
         /* Deep-link direto para a ficha de uma escola */
         if ((location.hash || "").indexOf("#escola/") === 0) {
+          wasInSchool = true;
           renderSchool(decodeURIComponent(location.hash.slice("#escola/".length)));
         }
 
         document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && openKey) closePanel(true);
+          if (e.key === "Escape" && openKey && !panel.hidden) closePanel(true);
         });
       })();
     </script>

@@ -688,16 +688,40 @@
       .schools-close:active { transform: scale(0.94); transition-duration: 90ms; }
       .school-list { margin: 0; padding: 8px 10px 12px; list-style: none; counter-reset: school; }
       .school-list li {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 11px 8px;
         border-radius: 14px;
         animation: school-in 480ms var(--spring) both;
         animation-delay: calc(var(--i, 0) * 45ms);
         transition: background 200ms ease;
       }
       .school-list li:hover { background: var(--yellow-soft); }
+      /* Cada escola da lista abre a ficha de detalhes dela */
+      .school-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 54px;
+        padding: 11px 8px;
+        border-radius: 14px;
+        color: var(--ink);
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 200ms var(--spring);
+      }
+      .school-item:active { transform: scale(0.985); }
+      .school-item:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+      .school-chevron {
+        flex: none;
+        width: 28px; height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--paper);
+        color: var(--navy);
+        transition: transform 280ms var(--spring), background 220ms ease;
+      }
+      .school-chevron svg { width: 14px; height: 14px; }
+      .school-item:hover .school-chevron { transform: translateX(3px); background: var(--yellow-soft); }
+      .school-highlight .school-chevron { background: var(--yellow); color: var(--navy-deep); }
       .school-list li + li { border-top: 1px solid #f0eddd; }
       @keyframes school-in {
         from { opacity: 0; transform: translateX(-14px); }
@@ -715,7 +739,7 @@
         font-weight: 800;
         font-variant-numeric: tabular-nums;
       }
-      .school-name { font-size: 0.92rem; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+      .school-name { flex: 1; min-width: 0; font-size: 0.92rem; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
       /* Escola encontrada pela busca, destacada no painel do município */
       .school-list li.school-highlight {
         background: var(--yellow-soft);
@@ -803,6 +827,7 @@
         padding: 9px 10px;
         font: inherit;
         text-align: left;
+        text-decoration: none;
         color: var(--ink);
         background: transparent;
         border: 0;
@@ -1515,6 +1540,315 @@
       }
 
 
+      /* ---------- Ficha da escola (página de detalhes) ---------- */
+      .school-hero {
+        position: relative;
+        color: #fff;
+        padding: 20px 20px 26px;
+        background: linear-gradient(165deg, var(--navy-2), var(--navy) 58%, var(--navy-deep));
+        border-radius: 0 0 34px 34px;
+        overflow: hidden;
+      }
+      .school-hero .hero-aurora { inset: -40%; }
+      .school-hero .hero-gear { width: 250px; height: 250px; top: -125px; right: -95px; left: auto; }
+      .school-topbar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .school-share-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 42px;
+        padding: 9px 16px;
+        font: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border: 1.5px solid var(--yellow);
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(255, 212, 0, 0.3);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring);
+      }
+      .school-share-btn svg { width: 16px; height: 16px; }
+      .school-share-btn:hover { transform: translateY(-2px) scale(1.03); }
+      .school-share-btn:active { transform: scale(0.96); transition-duration: 90ms; }
+      .school-share-btn:focus-visible, .school-action:focus-visible,
+      .school-info-link:focus-visible, .school-back-home:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      .school-hero-main { position: relative; margin-top: 18px; }
+      .school-hero-tile {
+        width: 56px; height: 56px;
+        border-radius: 17px;
+        display: grid;
+        place-items: center;
+        background: var(--yellow);
+        color: var(--navy-deep);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+        animation: hero-pop 640ms var(--spring) both;
+      }
+      .school-hero-tile svg { width: 28px; height: 28px; }
+      .school-city-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 13px;
+        padding: 6px 13px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border-radius: 999px;
+        animation: hero-rise 620ms var(--spring) 90ms both;
+      }
+      .school-city-chip svg { width: 12px; height: 12px; flex: none; }
+      .school-hero h2 {
+        margin: 10px 0 0;
+        font-size: clamp(1.65rem, 7.4vw, 2.15rem);
+        font-weight: 800;
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+        animation: hero-rise 620ms var(--spring) 170ms both;
+      }
+      /* Título recebe foco programático ao abrir a ficha (leitor de
+         tela), sem desenhar a caixa de foco de um controle */
+      .school-hero h2:focus { outline: none; }
+      .school-hero-sub {
+        margin: 9px 0 0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: #c3c9f2;
+        animation: hero-rise 620ms var(--ease-out) 250ms both;
+      }
+      .school-body { padding: 20px 20px 8px; }
+      .school-card {
+        padding: 18px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--card-shadow);
+        animation: post-in 620ms var(--spring) both;
+        animation-delay: var(--d, 0ms);
+      }
+      .school-card + .school-card { margin-top: 12px; }
+      .school-card h3 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 14px;
+        font-size: 0.92rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .school-card h3::after {
+        content: "";
+        flex: 1;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--yellow), transparent);
+      }
+      .school-card h3 svg { width: 18px; height: 18px; flex: none; color: #b98a00; }
+      .etapa-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+      .etapa {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 10px 14px 10px 11px;
+        border-radius: 16px;
+        border: 1.5px solid transparent;
+      }
+      .etapa-tile {
+        flex: none;
+        width: 38px; height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: #fff;
+      }
+      .etapa-tile svg { width: 19px; height: 19px; }
+      .etapa-text { flex: 1; min-width: 0; }
+      .etapa-name { display: block; font-size: 0.94rem; font-weight: 800; line-height: 1.3; }
+      .etapa-sub { display: block; margin-top: 1px; font-size: 0.79rem; font-weight: 600; line-height: 1.35; opacity: 0.82; }
+      .etapa-check { flex: none; width: 20px; height: 20px; }
+      .etapa--fi  { background: #e7f7ee; border-color: #bfe8d2; color: #0b5c33; }
+      .etapa--fi .etapa-tile { background: #0e7a3e; }
+      .etapa--fii { background: #e6f3fd; border-color: #c2e0f7; color: #0b4f7c; }
+      .etapa--fii .etapa-tile { background: #1273b8; }
+      .etapa--em  { background: #eceeff; border-color: #ccd4fb; color: var(--navy); }
+      .etapa--em .etapa-tile { background: var(--navy-2); }
+      .etapa--emi { background: #f3eafd; border-color: #dfc9f8; color: #5b21b6; }
+      .etapa--emi .etapa-tile { background: #7c3aed; }
+      .etapa--emit { background: #fff6cf; border-color: #f0dc7e; color: #6b5200; }
+      .etapa--emit .etapa-tile { background: #d9a800; color: var(--navy-deep); }
+      /* Cursos técnicos: mesma linguagem visual do selo técnico
+         (amarelo), em lista compacta com ícone por área */
+      .curso-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+      .curso {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 9px 14px 9px 11px;
+        border-radius: 16px;
+        border: 1.5px solid #f0dc7e;
+        background: #fff6cf;
+        color: #6b5200;
+      }
+      .curso-tile {
+        flex: none;
+        width: 38px; height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--navy);
+        color: var(--yellow);
+      }
+      .curso-tile svg { width: 19px; height: 19px; }
+      .curso-text { flex: 1; min-width: 0; }
+      .curso-name {
+        display: block;
+        font-size: 0.94rem;
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--navy-deep);
+        overflow-wrap: anywhere;
+      }
+      .curso-tag {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 4px;
+        padding: 2px 9px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--yellow);
+        background: var(--navy);
+        border-radius: 999px;
+      }
+      .school-info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+      }
+      .school-info-row + .school-info-row {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #f0eddd;
+      }
+      .school-info-tile {
+        flex: none;
+        width: 44px; height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--yellow-soft);
+        color: var(--navy);
+      }
+      .school-info-tile svg { width: 21px; height: 21px; }
+      .school-info-text { flex: 1; min-width: 0; padding-top: 2px; }
+      .school-info-label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8a6400;
+      }
+      .school-info-value {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.97rem;
+        font-weight: 700;
+        line-height: 1.5;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      .school-info-value--phone { font-size: 1.14rem; font-weight: 800; letter-spacing: 0.01em; }
+      .school-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+        animation: post-in 620ms var(--spring) both;
+        animation-delay: var(--d, 0ms);
+      }
+      .school-actions--single { grid-template-columns: minmax(0, 1fr); }
+      .school-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 54px;
+        padding: 13px 10px;
+        font: inherit;
+        font-size: 0.94rem;
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring), background 220ms ease, color 220ms ease;
+      }
+      .school-action svg { width: 18px; height: 18px; flex: none; }
+      .school-action:hover { transform: translateY(-2px) scale(1.02); }
+      .school-action:active { transform: scale(0.97); transition-duration: 90ms; }
+      .school-action--maps {
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border: 1.5px solid var(--yellow);
+        box-shadow: 0 10px 24px rgba(255, 212, 0, 0.35);
+      }
+      .school-action--call {
+        color: #fff;
+        background: linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border: 1.5px solid var(--navy);
+        box-shadow: 0 10px 24px rgba(23, 30, 99, 0.3);
+      }
+      address.school-info-value { font-style: normal; }
+      .school-back-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        margin-top: 18px;
+        padding: 12px 20px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border: 1.5px solid var(--yellow);
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring);
+      }
+      .school-back-home:hover { transform: translateY(-2px) scale(1.02); }
+      .school-back-home:active { transform: scale(0.96); transition-duration: 90ms; }
+      @media (max-width: 380px) {
+        .school-hero { padding: 20px 16px 26px; }
+        .school-body { padding: 20px 16px 8px; }
+        .school-card { padding: 16px 14px; }
+        .school-action { font-size: 0.88rem; padding: 12px 6px; }
+        .school-share-btn { padding: 9px 13px; }
+      }
+
       /* ---------- Toast do botão Ligar (desktop sem discador) ---------- */
       .call-toast {
         position: fixed;
@@ -1761,7 +2095,7 @@
 
         <section class="cities" id="cities" aria-labelledby="cities-title">
           <h2 id="cities-title">Municípios e escolas</h2>
-          <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome da escola ou toque em um município para ver as escolas dele.</p>
+          <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome ou toque em um município — e toque numa escola para ver endereço, telefone e etapas ofertadas.</p>
           <div class="school-search">
             <label class="sr-only" for="schoolSearch">Buscar escola</label>
             <svg class="school-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1777,9 +2111,9 @@
             <li><button type="button" class="city-chip" data-city="arez" aria-expanded="false" aria-controls="schoolsPanel">Arez <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
             <li><button type="button" class="city-chip" data-city="baia-formosa" aria-expanded="false" aria-controls="schoolsPanel">Baía Formosa <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
             <li><button type="button" class="city-chip" data-city="canguaretama" aria-expanded="false" aria-controls="schoolsPanel">Canguaretama <span class="city-count" aria-label="5 escolas">5</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="goianinha" aria-expanded="false" aria-controls="schoolsPanel">Goianinha <span class="city-count" aria-label="3 escolas">3</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="goianinha" aria-expanded="false" aria-controls="schoolsPanel">Goianinha <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
             <li><button type="button" class="city-chip" data-city="monte-alegre" aria-expanded="false" aria-controls="schoolsPanel">Monte Alegre <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="nisia-floresta" aria-expanded="false" aria-controls="schoolsPanel">Nísia Floresta <span class="city-count" aria-label="3 escolas">3</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            <li><button type="button" class="city-chip" data-city="nisia-floresta" aria-expanded="false" aria-controls="schoolsPanel">Nísia Floresta <span class="city-count" aria-label="4 escolas">4</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
             <li><button type="button" class="city-chip" data-city="sao-jose-de-mipibu" aria-expanded="false" aria-controls="schoolsPanel">São José de Mipibu <span class="city-count" aria-label="7 escolas">7</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
             <li><button type="button" class="city-chip" data-city="senador-georgino-avelino" aria-expanded="false" aria-controls="schoolsPanel">Senador Georgino Avelino <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
             <li><button type="button" class="city-chip" data-city="tibau-do-sul" aria-expanded="false" aria-controls="schoolsPanel">Tibau do Sul <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
@@ -1885,6 +2219,15 @@
         </div>
       </div>
       <article class="article-body" id="articleBody"></article>
+      <footer>
+        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
+        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+      </footer>
+     </section>
+
+     <!-- ===== Ficha de detalhes de uma escola ===== -->
+     <section id="viewSchool" hidden aria-labelledby="schoolTitle">
+      <div id="schoolDetail"></div>
       <footer>
         <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
         <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
@@ -2348,6 +2691,7 @@
         var viewHome = document.getElementById("viewHome");
         var viewNews = document.getElementById("viewNews");
         var viewArticle = document.getElementById("viewArticle");
+        var viewSchool = document.getElementById("viewSchool");
         var postArea = document.getElementById("postArea");
         var chipsEl = document.getElementById("filterChips");
         var searchEl = document.getElementById("postSearch");
@@ -2682,16 +3026,22 @@
             currentRoute = { name: "article", id: decodeURIComponent(hash.slice("#noticias/".length)) };
           } else if (hash === "#noticias") {
             currentRoute = { name: "news", id: null };
+          } else if (hash.indexOf("#escola/") === 0) {
+            /* A ficha da escola é renderizada pelo script das escolas */
+            currentRoute = { name: "school", id: decodeURIComponent(hash.slice("#escola/".length)) };
           } else {
             currentRoute = { name: "home", id: null };
           }
           viewHome.hidden = currentRoute.name !== "home";
           viewNews.hidden = currentRoute.name !== "news";
           viewArticle.hidden = currentRoute.name !== "article";
+          if (viewSchool) viewSchool.hidden = currentRoute.name !== "school";
           document.title = currentRoute.name === "home"
             ? "2ª DIREC · Links oficiais"
-            : "Notícias e avisos · 2ª DIREC";
-          if (currentRoute.name !== "home") {
+            : currentRoute.name === "school"
+              ? "Escola · 2ª DIREC"
+              : "Notícias e avisos · 2ª DIREC";
+          if (currentRoute.name === "news" || currentRoute.name === "article") {
             loadPosts(false);
             renderAll();
           }
@@ -2955,8 +3305,7 @@
             name: "Goianinha",
             schools: [
               "Escola Estadual João Tibúrcio",
-              "Escola Estadual Moreira Brandão",
-              "Escola Estadual Celita Freire Barbosa"
+              "Escola Estadual Moreira Brandão"
             ]
           },
           "monte-alegre": {
@@ -2966,6 +3315,7 @@
           "nisia-floresta": {
             name: "Nísia Floresta",
             schools: [
+              "Escola Estadual Celita Freire Barbosa",
               "Escola Estadual Francisco Camilo de Souza",
               "Escola Estadual Nísia Floresta",
               "Escola Estadual Zildevar Ferreira"
@@ -2997,7 +3347,7 @@
               "Escola Estadual Laranjeiras do Abdias",
               "Escola Estadual Professor Francisco Barbosa",
               "Escola Estadual Professor Rafael Garcia",
-              "Escola Indígena Zita Freire",
+              "Escola Isolada Zita Freire",
               "Escola Estadual Hilton Gurgel de Castro",
               "Escola Estadual Professora Terceira Rocha"
             ]
@@ -3026,11 +3376,71 @@
           }
         };
 
+        /* Ficha de cada escola (endereço, telefone, etapas e busca no
+           Google Maps), levantada e conferida em fontes públicas
+           (INEP/Censo, QEdu, SEEC/RN e canais oficiais das escolas).
+           Telefone null = sem número confiável: a ficha não mostra
+           telefone nem botão Ligar. */
+        function schoolSlug(name) {
+          return String(name).normalize("NFD")
+            .replace(/[̀-ͯ]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        }
+        var SCHOOL_DETAILS = {
+          "ceep-professora-lourdinha-guerra": { nome: "CEEP Professora Lourdinha Guerra", municipio: "Parnamirim", endereco: "Rua Antônio Lopes Chaves, 2-90, Nova Parnamirim, Parnamirim/RN, CEP 59150-570", telefone: "(84) 3608-2669", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Informática" }, { nome: "Técnico em Redes de Computadores" }], maps: "-5.874117,-35.21752" },
+          "escola-estadual-de-emaus": { nome: "Escola Estadual de Emaús", municipio: "Parnamirim", endereco: "Rua Rio Largo, 107, Emaús, Parnamirim/RN, CEP 59148-683", telefone: null, etapas: ["Ensino Médio"], maps: "Escola Estadual de Emaús, Rua Rio Largo, 107, Emaús, Parnamirim/RN" },
+          "escola-estadual-dom-nivaldo-monte": { nome: "Escola Estadual Dom Nivaldo Monte", municipio: "Parnamirim", endereco: "Rua Rio Largo, 107, Emaús, Parnamirim/RN, CEP 59148-683", telefone: "(84) 3644-6416", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Informática" }], maps: "-5.881383,-35.238131" },
+          "escola-estadual-doutor-antonio-de-souza": { nome: "Escola Estadual Doutor Antônio de Souza", municipio: "Parnamirim", endereco: "Rua Edson Luis Rodrigues Siqueira, s/n, Cohabinal, Parnamirim/RN, CEP 59140-680", telefone: "(84) 3644-6413", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Administração" }, { nome: "Técnico em Logística" }], maps: "Escola Estadual Doutor Antonio de Souza, Rua Edson Luis Rodrigues Siqueira, s/n, Cohabinal, Parnamirim/RN" },
+          "escola-estadual-maria-cristina": { nome: "Escola Estadual Maria Cristina", municipio: "Parnamirim", endereco: "Rua Manoel Costa, 455, Boa Esperança, Parnamirim/RN, CEP 59140-480", telefone: "(84) 3644-3222", etapas: ["Ensino Fundamental II"], maps: "-5.926419,-35.260513" },
+          "escola-estadual-presidente-roosevelt": { nome: "Escola Estadual Presidente Roosevelt", municipio: "Parnamirim", endereco: "Rua Edgar Dantas, 7, Centro, Parnamirim/RN, CEP 59140-290", telefone: "(84) 3644-6432", etapas: ["Ensino Médio"], maps: "Escola Estadual Presidente Roosevelt, Rua Edgar Dantas, 7, Centro, Parnamirim/RN" },
+          "escola-estadual-professora-maria-araujo": { nome: "Escola Estadual Professora Maria Araújo", municipio: "Parnamirim", endereco: "Rua Santa Luzia, s/n, Pium, Parnamirim/RN, CEP 59161-052", telefone: "(84) 3237-2140", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-5.949218,-35.15943" },
+          "escola-estadual-professor-antonio-basilio-filho": { nome: "Escola Estadual Professor Antônio Basílio Filho", municipio: "Parnamirim", endereco: "Rua Edson Luis Rodrigues Siqueira, s/n, Cohabinal, Parnamirim/RN, CEP 59140-680", telefone: "(84) 3272-8423", etapas: ["Ensino Médio"], maps: "-5.923831,-35.266374" },
+          "escola-estadual-professor-apolinario-barbosa": { nome: "Escola Estadual Professor Apolinário Barbosa", municipio: "Parnamirim", endereco: "Avenida São Sebastião, s/n, Pirangi do Norte, Parnamirim/RN, CEP 59161-585", telefone: "(84) 3238-1043", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Administração" }], maps: "-5.972347,-35.129561" },
+          "escola-estadual-professor-arnaldo-arsenio-de-azevedo": { nome: "Escola Estadual Professor Arnaldo Arsênio de Azevedo", municipio: "Parnamirim", endereco: "Rua Cândido Martins dos Santos, 551, Rosa dos Ventos, Parnamirim/RN, CEP 59141-730", telefone: "(84) 3644-6417", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-5.92187,-35.279299" },
+          "escola-estadual-professor-eliah-maia-do-rego": { nome: "Escola Estadual Professor Eliah Maia do Rêgo", municipio: "Parnamirim", endereco: "Avenida Brigadeiro Souto, 51, Boa Esperança, Parnamirim/RN, CEP 59140-590", telefone: "(84) 3644-3224", etapas: ["Ensino Médio"], maps: "-5.92357,-35.260029" },
+          "escola-estadual-roberto-rodrigues-krause": { nome: "Escola Estadual Roberto Rodrigues Krause", municipio: "Parnamirim", endereco: "Rua Capitão Martinho Machado, 47, Santos Reis, Parnamirim/RN, CEP 59145-720", telefone: "(84) 3644-6415", etapas: ["Ensino Médio"], maps: "-5.915506,-35.274983" },
+          "escola-estadual-santos-dumont": { nome: "Escola Estadual Santos Dumont", municipio: "Parnamirim", endereco: "Avenida Felizardo Moura, s/n, Jardim Planalto, Parnamirim/RN, CEP 59155-360", telefone: "(84) 3644-6434", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-5.92023,-35.257425" },
+          "escola-estadual-barao-de-mipibu": { nome: "Escola Estadual Barão de Mipibu", municipio: "São José de Mipibu", endereco: "Praça Capitão José da Penha, 56, Centro, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-2250", etapas: ["Ensino Fundamental I"], maps: "-6.073551,-35.236756" },
+          "escola-estadual-laranjeiras-do-abdias": { nome: "Escola Estadual Laranjeiras do Abdias", municipio: "São José de Mipibu", endereco: "Rua São José, 406, Povoado de Laranjeiras do Abdias, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3633-9125", etapas: ["Ensino Médio"], maps: "-6.157111,-35.320322" },
+          "escola-estadual-professor-francisco-barbosa": { nome: "Escola Estadual Professor Francisco Barbosa", municipio: "São José de Mipibu", endereco: "Avenida Moizaniel de Carvalho, s/n, Centro, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-2349", etapas: ["Ensino Médio"], cursos: [{ nome: "Técnico em Administração" }], maps: "-6.071311,-35.241174" },
+          "escola-estadual-professor-rafael-garcia": { nome: "Escola Estadual Professor Rafael Garcia", municipio: "São José de Mipibu", endereco: "Rua Governador Rafael Fernandes, 660, Bairro Novo, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-3878", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.059015,-35.24045" },
+          "escola-isolada-zita-freire": { nome: "Escola Isolada Zita Freire", municipio: "São José de Mipibu", endereco: "RN-315, s/n, Arena (Sítio Arena), São José de Mipibu/RN, CEP 59162-000", telefone: null, etapas: ["Ensino Fundamental I"], maps: "-6.034662,-35.351155" },
+          "escola-estadual-hilton-gurgel-de-castro": { nome: "Escola Estadual Hilton Gurgel de Castro", municipio: "São José de Mipibu", endereco: "Avenida Senador João Câmara, s/n, Tancredo Neves, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-4473", etapas: ["Ensino Fundamental II", "Ensino Médio Integral Técnico"], maps: "-6.067568,-35.250011" },
+          "escola-estadual-professora-terceira-rocha": { nome: "Escola Estadual Professora Terceira Rocha", municipio: "São José de Mipibu", endereco: "Rua das Campinas, s/n, Zona Rural, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3633-7095", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.06841,-35.293275" },
+          "escola-estadual-matias-maciel": { nome: "Escola Estadual Matias Maciel", municipio: "Canguaretama", endereco: "Rua José Benedito Ferreira, s/n, Barra do Cunhaú, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-4303", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.313531,-35.042577" },
+          "escola-estadual-4-de-marco": { nome: "Escola Estadual 4 de Março", municipio: "Canguaretama", endereco: "Rua Joaquim Manoel, 47, Lagoa de São João, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-3031", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.390361,-35.133234" },
+          "escola-estadual-em-tempo-integral-felipe-ferreira": { nome: "Escola Estadual em Tempo Integral Felipe Ferreira", municipio: "Canguaretama", endereco: "Rua Osório Chaves, s/n, Piquiri, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-7090", etapas: ["Ensino Médio Integral"], maps: "-6.414007,-35.179881" },
+          "escola-estadual-fabricio-maranhao": { nome: "Escola Estadual Fabrício Maranhão", municipio: "Canguaretama", endereco: "Rua Doutor Pedro Velho, s/n, Centro, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-2727", etapas: ["Ensino Fundamental II"], maps: "-6.380442,-35.127401" },
+          "escola-estadual-guiomar-vasconcelos": { nome: "Escola Estadual Guiomar Vasconcelos", municipio: "Canguaretama", endereco: "Avenida João Gomes de Torres, 403, Sertãozinho, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-1996", etapas: ["Ensino Médio"], cursos: [{ nome: "Técnico em Segurança do Trabalho" }], maps: "-6.376786,-35.13631" },
+          "escola-estadual-joao-tiburcio": { nome: "Escola Estadual João Tibúrcio", municipio: "Goianinha", endereco: "Rua João Tibúrcio, 360, Estação, Goianinha/RN, CEP 59173-000", telefone: "(84) 3243-2538", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Segurança do Trabalho" }, { nome: "Técnico em Administração", tag: "EJATEC · noturno" }], maps: "Escola Estadual João Tibúrcio, Rua João Tibúrcio, 360, Estação, Goianinha/RN, 59173-000" },
+          "escola-estadual-moreira-brandao": { nome: "Escola Estadual Moreira Brandão", municipio: "Goianinha", endereco: "Rua Dr. João Primênio, 119, Centro, Goianinha/RN, CEP 59173-000", telefone: "(84) 3243-2452", etapas: ["Ensino Fundamental II"], maps: "-6.266211,-35.209277" },
+          "escola-estadual-celita-freire-barbosa": { nome: "Escola Estadual Celita Freire Barbosa", municipio: "Nísia Floresta", endereco: "Rua do Comércio, s/n, Pirangi do Sul, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3230-6084", etapas: ["Ensino Fundamental I"], maps: "Escola Estadual Celita Freire Barbosa, Rua do Comércio, s/n, Pirangi do Sul, Nísia Floresta/RN, 59164-000" },
+          "escola-estadual-francisco-camilo-de-souza": { nome: "Escola Estadual Francisco Camilo de Souza", municipio: "Nísia Floresta", endereco: "Avenida São Francisco, 7878, Colônia do Pium, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3237-2347", etapas: ["Ensino Fundamental I", "Ensino Fundamental II"], maps: "-5.960138,-35.16303" },
+          "escola-estadual-nisia-floresta": { nome: "Escola Estadual Nísia Floresta", municipio: "Nísia Floresta", endereco: "Rua Padre José Hermínio, 60, Centro, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3277-3876", etapas: ["Ensino Médio"], maps: "-6.089897,-35.207714" },
+          "escola-estadual-zildevar-ferreira": { nome: "Escola Estadual Zildevar Ferreira", municipio: "Nísia Floresta", endereco: "Rua Principal, s/n, Povoado Genipapeiro, Zona Rural, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3277-6139", etapas: ["Ensino Fundamental I"], maps: "Escola Estadual Zildevar Ferreira, Rua Principal, s/n, Genipapeiro, Nísia Floresta/RN, 59164-000" },
+          "escola-estadual-aguida-sucupira": { nome: "Escola Estadual Águida Sucupira", municipio: "Baía Formosa", endereco: "Rua Adauto Dornelas Câmara, s/n, Centro, Baía Formosa/RN, CEP 59194-000", telefone: "(84) 99893-5082", etapas: ["Ensino Fundamental II"], maps: "-6.369132,-35.007487" },
+          "escola-estadual-professor-paulo-freire": { nome: "Escola Estadual Professor Paulo Freire", municipio: "Baía Formosa", endereco: "Rua José Severino Marques, 1, Centro, Baía Formosa/RN, CEP 59194-000", telefone: "(84) 3244-2359", etapas: ["Ensino Médio"], maps: "Escola Estadual Professor Paulo Freire, Rua José Severino Marques, 1, Centro, Baía Formosa/RN, 59194-000" },
+          "escola-estadual-meiroz-grilo": { nome: "Escola Estadual Meiroz Grilo", municipio: "Tibau do Sul", endereco: "Sítio São Luiz, 206, Umari, Zona Rural, Tibau do Sul/RN, CEP 59178-000", telefone: "(84) 3243-7110", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.234027,-35.152311" },
+          "escola-estadual-professor-jose-mamede": { nome: "Escola Estadual Professor José Mamede", municipio: "Tibau do Sul", endereco: "Rua Presidente Juscelino Kubitschek, 173, Centro, Tibau do Sul/RN, CEP 59178-000", telefone: "(84) 3246-4991", etapas: ["Ensino Médio"], maps: "-6.187702,-35.090048" },
+          "escola-estadual-monsenhor-paiva": { nome: "Escola Estadual Monsenhor Paiva", municipio: "Vera Cruz", endereco: "Praça 31 de Março, 111, Centro, Vera Cruz/RN, CEP 59184-000", telefone: "(84) 3275-0351", etapas: ["Ensino Médio"], maps: "Escola Estadual Monsenhor Paiva, Praça 31 de Março, 111, Centro, Vera Cruz/RN, CEP 59184-000" },
+          "escola-estadual-santa-luzia": { nome: "Escola Estadual Santa Luzia", municipio: "Vera Cruz", endereco: "Rua Cicero Alves de Oliveira, 78, Conjunto, Zona Rural (Cobé), Vera Cruz/RN, CEP 59184-000", telefone: "(84) 3275-5114", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "Escola Estadual Santa Luzia, Rua Cicero Alves de Oliveira, 78, Cobé, Vera Cruz/RN, CEP 59184-000" },
+          "escola-estadual-jacumauma": { nome: "Escola Estadual Jacumaúma", municipio: "Arez", endereco: "Rua Leonidas de Paula, 251, Centro, Arez/RN, CEP 59170-000", telefone: "(84) 3242-3582", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Administração", tag: "Integral" }, { nome: "Técnico em Administração", tag: "EJATEC" }], maps: "Escola Estadual Jacumaúma, Rua Leonidas de Paula, 251, Centro, Arez/RN, CEP 59170-000" },
+          "escola-estadual-professor-gaspar": { nome: "Escola Estadual Professor Gaspar", municipio: "Monte Alegre", endereco: "Praça Vereador Pedro Alves, s/n, Centro, Monte Alegre/RN, CEP 59182-000", telefone: "(84) 3276-3698", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], maps: "Escola Estadual Professor Gaspar, Praça Vereador Pedro Alves, s/n, Centro, Monte Alegre/RN, CEP 59182-000" },
+          "escola-estadual-jose-alves-aciole": { nome: "Escola Estadual José Alves Aciole", municipio: "Senador Georgino Avelino", endereco: "Rua Santa Luzia, 355, Carnauba, Senador Georgino Avelino/RN, CEP 59168-000", telefone: "(84) 3248-0139", etapas: ["Ensino Médio"], maps: "Escola Estadual José Alves Aciole, Rua Santa Luzia, 355, Carnauba, Senador Georgino Avelino/RN, CEP 59168-000" },
+          "escola-estadual-presidente-tancredo-neves": { nome: "Escola Estadual Presidente Tancredo Neves", municipio: "Vila Flor", endereco: "Rua João Felipe de Oliveira, s/n, Centro, Vila Flor/RN, CEP 59192-000", telefone: "(84) 99116-7291", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "Escola Estadual Presidente Tancredo Neves, Rua João Felipe de Oliveira, s/n, Centro, Vila Flor/RN, CEP 59192-000" },
+        };
+
         var panel = document.getElementById("schoolsPanel");
         var chips = Array.prototype.slice.call(document.querySelectorAll(".city-chip"));
         if (!panel || !chips.length) return;
         var openKey = null;
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        /* Contexto para o Voltar da ficha reabrir o município da escola */
+        var returnContext = null;
+        var pendingReturn = null;
+        var cameFromHome = false;
 
         function esc(s) {
           return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -3048,7 +3458,7 @@
           if (refocus && current) current.focus();
         }
 
-        function openPanel(key, chip, highlightSchool) {
+        function openPanel(key, chip, highlightSchool, instant) {
           var data = SCHOOLS[key];
           if (!data) return;
           openKey = key;
@@ -3076,8 +3486,13 @@
                   var highlighted = school === highlightSchool;
                   return '<li style="--i:' + i + '"' +
                     (highlighted ? ' class="school-highlight" tabindex="-1" aria-current="true"' : "") + ">" +
-                    '<span class="school-num" aria-hidden="true">' + (i + 1) + "</span>" +
-                    '<span class="school-name">' + esc(school) + "</span></li>";
+                    '<a class="school-item" href="#escola/' + schoolSlug(school) + '"' +
+                      ' data-city="' + esc(key) + '" data-school="' + esc(school) + '"' +
+                      ' aria-label="Ver detalhes de ' + esc(school) + '">' +
+                      '<span class="school-num" aria-hidden="true">' + (i + 1) + "</span>" +
+                      '<span class="school-name">' + esc(school) + "</span>" +
+                      '<span class="school-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>' +
+                    "</a></li>";
                 }).join("") +
               "</ol>" +
             "</div>";
@@ -3090,7 +3505,7 @@
           var highlightedEl = panel.querySelector(".school-highlight");
           if (highlightedEl) {
             highlightedEl.focus({ preventScroll: true });
-            highlightedEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+            highlightedEl.scrollIntoView({ behavior: (reduced || instant) ? "auto" : "smooth", block: "center" });
           } else {
             var rect = panel.getBoundingClientRect();
             if (rect.bottom > window.innerHeight && rect.top > 0) {
@@ -3109,8 +3524,8 @@
 
         /* ---------- Busca de escola ----------
            Instantânea, ignorando acentos e maiúsculas; casa com o nome
-           da escola e com o município. Tocar num resultado abre o
-           painel do município com a escola destacada. */
+           da escola e com o município. Tocar num resultado abre a
+           ficha de detalhes da escola. */
         var searchInput = document.getElementById("schoolSearch");
         var searchClear = document.getElementById("schoolSearchClear");
         var searchStatus = document.getElementById("schoolSearchStatus");
@@ -3182,7 +3597,8 @@
               '<div class="school-results"><ul class="school-results-list">' +
                 shown.map(function (entry) {
                   return "<li>" +
-                    '<button type="button" class="school-result" data-city="' + esc(entry.key) +
+                    '<a class="school-result" href="#escola/' + schoolSlug(entry.school) +
+                      '" data-city="' + esc(entry.key) +
                       '" data-school="' + esc(entry.school) + '">' +
                       '<span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>' +
                       '<span class="school-result-text">' +
@@ -3190,7 +3606,7 @@
                         '<span class="school-result-city">' + esc(entry.city) + "</span>" +
                       "</span>" +
                       '<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>' +
-                    "</button></li>";
+                    "</a></li>";
                 }).join("") +
               "</ul>" +
               (more > 0
@@ -3221,12 +3637,15 @@
             }
             var btn = e.target.closest(".school-result");
             if (!btn) return;
-            var key = btn.getAttribute("data-city");
-            var chip = chips.filter(function (c) {
-              return c.getAttribute("data-city") === key;
-            })[0];
+            /* Guarda o município para o Voltar da ficha reabrir o
+               painel dele com a escola destacada; a navegação para
+               #escola/<slug> acontece pelo próprio link. */
+            returnContext = {
+              key: btn.getAttribute("data-city"),
+              school: btn.getAttribute("data-school")
+            };
+            cameFromHome = true;
             clearSearch(false);
-            openPanel(key, chip, btn.getAttribute("data-school"));
           });
           resultsBox.addEventListener("keydown", function (e) {
             if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -3241,6 +3660,318 @@
               else searchInput.focus();
             }
           });
+        }
+
+        /* ---------- Ficha de detalhes da escola (#escola/<slug>) ---------- */
+        var schoolDetail = document.getElementById("schoolDetail");
+
+        var SCHOOL_LOCATION = {};
+        Object.keys(SCHOOLS).forEach(function (key) {
+          SCHOOLS[key].schools.forEach(function (school) {
+            SCHOOL_LOCATION[schoolSlug(school)] = { key: key, city: SCHOOLS[key].name };
+          });
+        });
+
+        var ETAPA_INFO = {
+          "Ensino Fundamental I": { cls: "fi", sub: "1º ao 5º ano",
+            icon: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/>' },
+          "Ensino Fundamental II": { cls: "fii", sub: "6º ao 9º ano",
+            icon: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>' },
+          "Ensino Médio": { cls: "em", sub: "1ª à 3ª série",
+            icon: '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>' },
+          "Ensino Médio Integral": { cls: "emi", sub: "Tempo integral",
+            icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.3 17.7-1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/>' },
+          "Ensino Médio Integral Técnico": { cls: "emit", sub: "Tempo integral com formação técnica",
+            icon: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/>' }
+        };
+        var ETAPA_ORDER = Object.keys(ETAPA_INFO);
+
+        function iconSvg(paths, width) {
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
+            (width || 2.1) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            paths + "</svg>";
+        }
+        var ICON_BACK = iconSvg('<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>', 2.4);
+        var ICON_SHARE = iconSvg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>', 2.2);
+        var ICON_PIN = iconSvg('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
+        var ICON_PHONE = iconSvg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>');
+        var ICON_SCHOOL = iconSvg('<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>');
+        var ICON_NAV = iconSvg('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>', 2.2);
+        var ICON_CHECK = '<svg class="etapa-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+        /* Ícone de cada curso técnico, pela área */
+        function cursoIcon(nome) {
+          if (/Redes/.test(nome)) return iconSvg('<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4"/><path d="M12 11.5 6 16.8"/><path d="m12 11.5 6 5.3"/>');
+          if (/Informática/.test(nome)) return iconSvg('<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>');
+          if (/Logística/.test(nome)) return iconSvg('<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>');
+          if (/Segurança/.test(nome)) return iconSvg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>');
+          if (/Administração/.test(nome)) return iconSvg('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>');
+          return iconSvg(ETAPA_INFO["Ensino Médio Integral Técnico"].icon);
+        }
+
+        var toastTimer = null;
+        function showToast(msg) {
+          var toast = document.getElementById("callToast");
+          var text = document.getElementById("callToastText");
+          if (!toast || !text) return;
+          text.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
+        }
+        function copyText(text, doneMsg, failMsg) {
+          function fallback() {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = document.execCommand("copy");
+              document.body.removeChild(ta);
+              showToast(ok ? doneMsg : failMsg);
+            } catch (err) {
+              showToast(failMsg);
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              function () { showToast(doneMsg); },
+              fallback
+            );
+          } else {
+            fallback();
+          }
+        }
+
+        function goBackFromSchool(slug, detail) {
+          var ctx = returnContext;
+          if (!ctx && detail && SCHOOL_LOCATION[slug]) {
+            ctx = { key: SCHOOL_LOCATION[slug].key, school: detail.nome };
+          }
+          pendingReturn = ctx;
+          if (cameFromHome && window.history.length > 1) {
+            window.history.back();
+          } else {
+            location.hash = "";
+          }
+        }
+
+        function renderSchool(slug) {
+          if (!schoolDetail) return;
+          var detail = SCHOOL_DETAILS[slug];
+          if (!detail) {
+            document.title = "Escola não encontrada · 2ª DIREC";
+            schoolDetail.innerHTML =
+              '<div class="school-hero">' +
+                '<div class="hero-aurora" aria-hidden="true"></div>' +
+                '<svg class="hero-gear" aria-hidden="true"><use href="#gear" /></svg>' +
+                '<div class="school-topbar">' +
+                  '<button type="button" class="back-btn" id="schoolBackBtn">' + ICON_BACK + "Voltar</button>" +
+                "</div>" +
+                '<div class="school-hero-main">' +
+                  '<span class="school-hero-tile">' + ICON_SCHOOL + "</span>" +
+                  '<h2 id="schoolTitle" tabindex="-1">Escola não encontrada</h2>' +
+                  '<p class="school-hero-sub">Este endereço não corresponde a nenhuma escola da rede. Confira o link ou escolha uma escola na lista de municípios.</p>' +
+                "</div>" +
+              "</div>" +
+              '<div class="school-body">' +
+                '<button type="button" class="school-back-home" id="schoolHomeBtn">Ver municípios e escolas</button>' +
+              "</div>";
+            document.getElementById("schoolBackBtn").addEventListener("click", function () {
+              pendingReturn = null;
+              cameFromHome = false;
+              location.hash = "";
+            });
+            document.getElementById("schoolHomeBtn").addEventListener("click", function () {
+              pendingReturn = null;
+              cameFromHome = false;
+              location.hash = "";
+              setTimeout(function () {
+                var cities = document.getElementById("cities");
+                if (cities) cities.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+              }, 60);
+            });
+            var nfTitle = document.getElementById("schoolTitle");
+            if (nfTitle) nfTitle.focus({ preventScroll: true });
+            return;
+          }
+
+          document.title = detail.nome + " · 2ª DIREC";
+          var etapas = detail.etapas.slice().sort(function (a, b) {
+            return ETAPA_ORDER.indexOf(a) - ETAPA_ORDER.indexOf(b);
+          });
+          var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(detail.maps);
+          var telHref = detail.telefone
+            ? "tel:+55" + detail.telefone.replace(/\D/g, "")
+            : null;
+          var cursos = detail.cursos || [];
+          var cursosHtml = cursos.length
+            ? '<section class="school-card" style="--d:130ms" aria-labelledby="schoolCursosTitle">' +
+                '<h3 id="schoolCursosTitle">' +
+                  iconSvg(ETAPA_INFO["Ensino Médio Integral Técnico"].icon) +
+                  "Cursos técnicos</h3>" +
+                '<ul class="curso-list">' +
+                  cursos.map(function (curso) {
+                    return '<li class="curso">' +
+                      '<span class="curso-tile">' + cursoIcon(curso.nome) + "</span>" +
+                      '<span class="curso-text">' +
+                        '<span class="curso-name">' + esc(curso.nome) + "</span>" +
+                        (curso.tag
+                          ? '<span class="curso-tag">' + esc(curso.tag) + "</span>"
+                          : "") +
+                      "</span></li>";
+                  }).join("") +
+                "</ul>" +
+              "</section>"
+            : "";
+
+          schoolDetail.innerHTML =
+            '<div class="school-hero">' +
+              '<div class="hero-aurora" aria-hidden="true"></div>' +
+              '<svg class="hero-gear" aria-hidden="true"><use href="#gear" /></svg>' +
+              '<div class="school-topbar">' +
+                '<button type="button" class="back-btn" id="schoolBackBtn" aria-label="Voltar para a lista de escolas">' +
+                  ICON_BACK + "Voltar</button>" +
+                '<button type="button" class="school-share-btn" id="schoolShareBtn" aria-label="Compartilhar a ficha de ' + esc(detail.nome) + '">' +
+                  ICON_SHARE + "Compartilhar</button>" +
+              "</div>" +
+              '<div class="school-hero-main">' +
+                '<span class="school-hero-tile">' + ICON_SCHOOL + "</span>" +
+                '<span class="school-city-chip">' + ICON_PIN + esc(detail.municipio) + " · RN</span>" +
+                '<h2 id="schoolTitle" tabindex="-1">' + esc(detail.nome) + "</h2>" +
+                '<p class="school-hero-sub">Escola da rede estadual atendida pela 2ª DIREC, em ' +
+                  esc(detail.municipio) + "/RN.</p>" +
+              "</div>" +
+            "</div>" +
+            '<div class="school-body">' +
+              '<section class="school-card" style="--d:60ms" aria-labelledby="schoolEtapasTitle">' +
+                '<h3 id="schoolEtapasTitle">' + iconSvg(ETAPA_INFO["Ensino Médio"].icon) + "Etapas ofertadas</h3>" +
+                '<ul class="etapa-list">' +
+                  etapas.map(function (etapa) {
+                    var info = ETAPA_INFO[etapa];
+                    if (!info) return "";
+                    return '<li class="etapa etapa--' + info.cls + '">' +
+                      '<span class="etapa-tile">' + iconSvg(info.icon) + "</span>" +
+                      '<span class="etapa-text">' +
+                        '<span class="etapa-name">' + esc(etapa) + "</span>" +
+                        '<span class="etapa-sub">' + esc(info.sub) + "</span>" +
+                      "</span>" + ICON_CHECK + "</li>";
+                  }).join("") +
+                "</ul>" +
+              "</section>" +
+              cursosHtml +
+              '<section class="school-card" style="--d:' + (cursos.length ? "210ms" : "150ms") + '" aria-labelledby="schoolContactTitle">' +
+                '<h3 id="schoolContactTitle">' + ICON_PIN +
+                  (detail.telefone ? "Endereço e contato" : "Endereço") + "</h3>" +
+                '<div class="school-info-row">' +
+                  '<span class="school-info-tile">' + ICON_PIN + "</span>" +
+                  '<span class="school-info-text">' +
+                    '<span class="school-info-label">Endereço completo</span>' +
+                    '<address class="school-info-value">' + esc(detail.endereco) + "</address>" +
+                  "</span>" +
+                "</div>" +
+                (detail.telefone
+                  ? '<div class="school-info-row">' +
+                      '<span class="school-info-tile">' + ICON_PHONE + "</span>" +
+                      '<span class="school-info-text">' +
+                        '<span class="school-info-label">Telefone</span>' +
+                        '<span class="school-info-value school-info-value--phone">' + esc(detail.telefone) + "</span>" +
+                      "</span>" +
+                    "</div>"
+                  : "") +
+              "</section>" +
+              '<div class="school-actions' + (detail.telefone ? "" : " school-actions--single") + '" style="--d:' + (cursos.length ? "300ms" : "240ms") + '">' +
+                '<a class="school-action school-action--maps" href="' + esc(mapsUrl) + '" target="_blank" rel="noopener" ' +
+                  'aria-label="Como chegar em ' + esc(detail.nome) + ' (abre o Google Maps em nova aba)">' +
+                  ICON_NAV + "Como chegar</a>" +
+                (detail.telefone
+                  ? '<a class="school-action school-action--call" id="schoolCallBtn" href="' + telHref + '" ' +
+                      'aria-label="Ligar para ' + esc(detail.nome) + ": " + esc(detail.telefone) + '">' +
+                      ICON_PHONE + "Ligar</a>"
+                  : "") +
+              "</div>" +
+            "</div>";
+
+          document.getElementById("schoolBackBtn").addEventListener("click", function () {
+            goBackFromSchool(slug, detail);
+          });
+
+          document.getElementById("schoolShareBtn").addEventListener("click", function () {
+            var lines = [
+              detail.nome,
+              detail.municipio + "/RN · rede estadual da 2ª DIREC",
+              "Etapas: " + etapas.join(", "),
+              "Endereço: " + detail.endereco
+            ];
+            if (detail.telefone) lines.push("Telefone: " + detail.telefone);
+            lines.push("— 2ª DIREC (@2direc_rn)");
+            var data = { title: detail.nome + " · 2ª DIREC", text: lines.join("\n") };
+            if (navigator.share) {
+              navigator.share(data).catch(function (err) {
+                if (err && err.name !== "AbortError") {
+                  copyText(data.title + "\n" + data.text,
+                    "Ficha da escola copiada! É só colar e enviar.",
+                    "Não consegui copiar a ficha automaticamente.");
+                }
+              });
+            } else {
+              copyText(data.title + "\n" + data.text,
+                "Ficha da escola copiada! É só colar e enviar.",
+                "Não consegui copiar a ficha automaticamente.");
+            }
+          });
+
+          var callBtn = document.getElementById("schoolCallBtn");
+          if (callBtn && detail.telefone) {
+            callBtn.addEventListener("click", function (e) {
+              /* Celular: mantém o tel: e abre o discador. Computador
+                 com mouse, sem discador: copia o número. */
+              var desktopLike = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+              if (!desktopLike) return;
+              e.preventDefault();
+              copyText(detail.telefone,
+                "Número copiado: " + detail.telefone,
+                "Telefone da escola: " + detail.telefone);
+            });
+          }
+
+          var title = document.getElementById("schoolTitle");
+          if (title) title.focus({ preventScroll: true });
+        }
+
+        /* Tocar numa escola da lista do município abre a ficha dela */
+        panel.addEventListener("click", function (e) {
+          var item = e.target.closest(".school-item");
+          if (!item) return;
+          returnContext = {
+            key: item.getAttribute("data-city"),
+            school: item.getAttribute("data-school")
+          };
+          cameFromHome = true;
+        });
+
+        window.addEventListener("hashchange", function () {
+          var hash = location.hash || "";
+          if (hash.indexOf("#escola/") === 0) {
+            renderSchool(decodeURIComponent(hash.slice("#escola/".length)));
+          } else if (pendingReturn && (hash === "" || hash === "#")) {
+            /* Voltou da ficha: reabre o município com a escola destacada */
+            var ctx = pendingReturn;
+            pendingReturn = null;
+            cameFromHome = false;
+            var chip = chips.filter(function (c) {
+              return c.getAttribute("data-city") === ctx.key;
+            })[0];
+            if (chip) openPanel(ctx.key, chip, ctx.school, true);
+          }
+        });
+
+        /* Deep-link direto para a ficha de uma escola */
+        if ((location.hash || "").indexOf("#escola/") === 0) {
+          renderSchool(decodeURIComponent(location.hash.slice("#escola/".length)));
         }
 
         document.addEventListener("keydown", function (e) {

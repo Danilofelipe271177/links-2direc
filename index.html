@@ -1649,81 +1649,7 @@
       }
       .btn-outline svg { width: 16px; height: 16px; flex: none; }
 
-      /* Portão de senha do Publicar (barreira visual pedida pela equipe;
-         a proteção real é o login de editor da planilha no Google). */
-      .password-head { display: flex; align-items: flex-start; gap: 14px; }
-      .password-head .tile {
-        width: 48px; height: 48px; border-radius: 15px;
-        background: var(--yellow); color: var(--navy-deep);
-      }
-      .password-head .tile svg { width: 24px; height: 24px; }
-      .password-head-text { flex: 1; min-width: 0; }
-      .password-form { margin-top: 20px; }
-      .password-label {
-        display: block;
-        margin: 0 0 8px;
-        font-size: 0.84rem; font-weight: 800; color: var(--navy);
-      }
-      .password-field { position: relative; }
-      .password-field > svg {
-        position: absolute; left: 16px; top: 50%;
-        width: 19px; height: 19px;
-        transform: translateY(-50%);
-        color: var(--muted);
-        pointer-events: none;
-      }
-      .password-field input {
-        width: 100%;
-        min-height: 54px;
-        padding: 13px 52px 13px 46px;
-        font: inherit;
-        font-size: 1rem;
-        color: var(--ink);
-        background: #fff;
-        border: 1.5px solid var(--line);
-        border-radius: 16px;
-        box-shadow: var(--card-shadow);
-        transition: border-color 220ms ease, box-shadow 220ms ease;
-      }
-      .password-field input::placeholder { color: #7a81a8; }
-      .password-field input:focus {
-        border-color: var(--navy-2);
-        box-shadow: 0 10px 24px rgba(23, 30, 99, 0.14);
-        outline: none;
-      }
-      .password-field input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-      .password-field input[aria-invalid="true"] { border-color: #c81e1e; }
-      .password-toggle {
-        position: absolute; right: 7px; top: 50%;
-        transform: translateY(-50%);
-        width: 40px; height: 40px;
-        display: grid; place-items: center;
-        color: var(--muted); background: transparent;
-        border: 0; border-radius: 50%; cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: color 200ms ease, background 200ms ease;
-      }
-      .password-toggle svg { width: 20px; height: 20px; }
-      .password-toggle:hover { color: var(--navy-deep); background: var(--yellow-soft); }
-      .password-toggle:focus-visible, .btn-outline:focus-visible {
-        outline: 3px solid var(--yellow); outline-offset: 2px;
-      }
-      .password-error {
-        margin: 10px 2px 0;
-        font-size: 0.86rem; font-weight: 700; line-height: 1.45;
-        color: #b91c1c;
-      }
-      .password-actions { display: flex; gap: 10px; margin-top: 20px; }
-      .password-actions .state-btn { flex: 1; margin-top: 0; justify-content: center; }
-      .modal-card.shake { animation: modal-shake 420ms ease both; }
-      @keyframes modal-shake {
-        0%, 100% { transform: translateX(0); }
-        18% { transform: translateX(-9px); }
-        38% { transform: translateX(8px); }
-        58% { transform: translateX(-6px); }
-        78% { transform: translateX(4px); }
-      }
-
+      .btn-outline:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
       /* ---------- Ficha da escola (página de detalhes) ---------- */
       .school-hero {
@@ -2622,6 +2548,308 @@
         background: linear-gradient(90deg, var(--yellow), transparent);
       }
       .map-all .map-list { margin-top: 8px; }
+
+      /* ---------- Fale com a 2ª DIREC (#fale-conosco) ----------
+         Um assunto por botão: todos abrem o mesmo WhatsApp da
+         diretoria, com o tema no começo da mensagem já pronta.
+         Refinamento contido nesta página: hierarquia, profundidade
+         em camadas e micro-interação de toque, sem mudar a identidade. */
+      #viewContact .news-hero {
+        padding: 22px 22px 30px;
+        background:
+          radial-gradient(300px 190px at 92% -12%, rgba(255, 212, 0, 0.22), transparent 66%),
+          radial-gradient(320px 240px at -8% 112%, rgba(64, 120, 255, 0.34), transparent 66%),
+          linear-gradient(162deg, #27359e 0%, var(--navy) 54%, var(--navy-deep) 100%);
+        box-shadow: inset 0 -1px 0 rgba(255, 212, 0, 0.35);
+      }
+      /* Pontilhado discreto, desvanecendo para a esquerda */
+      #viewContact .news-hero::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.1px, transparent 1.2px);
+        background-size: 22px 22px;
+        -webkit-mask-image: linear-gradient(100deg, transparent 42%, #000 96%);
+        mask-image: linear-gradient(100deg, transparent 42%, #000 96%);
+        pointer-events: none;
+      }
+      #viewContact .news-head { gap: 15px; margin-top: 24px; }
+      #viewContact .news-avatar {
+        width: 66px; height: 66px;
+        box-shadow: 0 12px 26px rgba(4, 6, 36, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.16);
+      }
+      #viewContact .news-head h2 {
+        font-size: clamp(1.82rem, 8.4vw, 2.2rem);
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      /* Quebra deliberada: "Fale com a" sobre "2ª DIREC" */
+      #viewContact .news-head h2 .accent { display: block; }
+      #viewContact .news-head p {
+        margin-top: 8px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: #dde2ff;
+      }
+      #viewContact .news-body { padding: 24px 20px 10px; }
+
+      .contact-lead { margin: 0 0 18px; }
+      .contact-intro {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.62;
+        color: var(--muted);
+      }
+      .contact-intro strong { color: var(--navy); font-weight: 800; }
+      /* Selo do número oficial: destaque contido, sem virar botão */
+      .contact-phone-seal {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin: 13px 0 0; padding: 7px 13px 7px 11px;
+        background: linear-gradient(140deg, var(--navy-2), var(--navy-deep));
+        border: 1px solid rgba(255, 212, 0, 0.45);
+        border-radius: 999px;
+        box-shadow: 0 8px 18px -8px rgba(23, 30, 99, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        color: #d3d9ff;
+        font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .contact-phone-seal::before {
+        content: ""; flex: none;
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--yellow);
+        box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.22);
+      }
+      .contact-phone-seal strong {
+        color: #fff; font-size: 0.86rem; font-weight: 800;
+        letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
+      }
+
+      .contact-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+      .contact-card {
+        gap: 13px;
+        min-height: 74px;
+        padding: 13px 14px;
+        background: linear-gradient(180deg, #ffffff 0%, #fffdf6 100%);
+        border: 1px solid rgba(23, 30, 99, 0.1);
+        border-radius: 20px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 1px 2px rgba(23, 30, 99, 0.05),
+          0 12px 26px -14px rgba(23, 30, 99, 0.28);
+        transition: transform 220ms var(--ease-out), box-shadow 220ms ease, border-color 220ms ease;
+      }
+      .contact-card::after {
+        background: linear-gradient(105deg, transparent 34%, rgba(255, 212, 0, 0.13) 50%, transparent 66%);
+      }
+      .contact-card .link-title {
+        font-size: 1rem; font-weight: 800;
+        letter-spacing: -0.015em; line-height: 1.22; color: var(--navy-deep);
+      }
+      .contact-card .link-sub { margin-top: 4px; font-size: 0.83rem; line-height: 1.42; }
+      .contact-card .arrow {
+        width: 36px; height: 36px;
+        background: #f6f2e2;
+        border: 1px solid rgba(23, 30, 99, 0.07);
+        transition: transform 240ms var(--ease-out), background 200ms ease, color 200ms ease;
+      }
+      .contact-card:active {
+        transform: translateY(1px) scale(0.986);
+        border-color: rgba(23, 30, 99, 0.2);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 1px 2px rgba(23, 30, 99, 0.06),
+          0 6px 16px -10px rgba(23, 30, 99, 0.3);
+        transition-duration: 90ms;
+      }
+      .contact-card:active .arrow { transform: translateX(3px); background: var(--yellow); color: var(--navy-deep); }
+      .contact-card:active .tile { transform: scale(0.95); }
+      @media (hover: hover) and (pointer: fine) {
+        .contact-card:hover {
+          transform: translateY(-2px);
+          border-color: rgba(30, 42, 138, 0.32);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 2px 4px rgba(23, 30, 99, 0.05),
+            0 18px 34px -16px rgba(23, 30, 99, 0.38);
+        }
+        .contact-card:hover .tile { transform: translateY(-1px) scale(1.05); }
+        .contact-card:hover .tile svg { transform: none; }
+        .contact-card:hover .arrow { transform: translateX(4px); background: var(--yellow); color: var(--navy-deep); }
+      }
+
+      /* Ícones em squircle com gradiente contido por tema */
+      .contact-card .tile {
+        width: 47px; height: 47px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #2c3aa8 0%, var(--navy) 58%, var(--navy-deep) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          inset 0 -8px 14px rgba(4, 6, 36, 0.22),
+          0 9px 16px -8px rgba(23, 30, 99, 0.65);
+        transition: transform 240ms var(--ease-out);
+      }
+      .contact-card .tile svg { width: 22px; height: 22px; }
+      .contact-card .tile--contact-bus {
+        background: linear-gradient(145deg, #4a6ef0 0%, var(--blue) 55%, #1c379e 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -8px 14px rgba(10, 20, 80, 0.25),
+          0 9px 16px -8px rgba(43, 74, 203, 0.7);
+      }
+      .contact-card .tile--contact-doc {
+        background: linear-gradient(145deg, #fff8d6 0%, var(--yellow-soft) 55%, #ffe37a 100%);
+        color: var(--navy);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.85),
+          inset 0 -8px 14px rgba(217, 168, 0, 0.18),
+          0 9px 16px -9px rgba(217, 168, 0, 0.65);
+      }
+      .contact-card .tile--contact-life {
+        background: linear-gradient(145deg, #3a57d8 0%, var(--navy-2) 58%, var(--navy) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          inset 0 -8px 14px rgba(4, 6, 36, 0.22),
+          0 9px 16px -8px rgba(30, 42, 138, 0.65);
+      }
+      .contact-card .tile--contact-ombuds {
+        background: linear-gradient(145deg, #ffe65c 0%, var(--yellow) 55%, #f0bd00 100%);
+        color: var(--navy-deep);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          inset 0 -8px 14px rgba(180, 130, 0, 0.22),
+          0 9px 16px -9px rgba(217, 168, 0, 0.7);
+      }
+      .contact-card .tile--contact-other {
+        background: linear-gradient(145deg, #f4f6ff 0%, #e7ebff 58%, #d6defc 100%);
+        color: var(--navy);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -8px 14px rgba(43, 74, 203, 0.12),
+          0 9px 16px -10px rgba(43, 74, 203, 0.45);
+      }
+
+      .contact-alt-title {
+        display: flex; align-items: center; gap: 12px;
+        margin: 30px 0 13px;
+        font-size: 0.98rem; font-weight: 800;
+        letter-spacing: -0.015em; color: var(--navy-deep);
+      }
+      .contact-alt-title::after {
+        content: ""; flex: 1; height: 3px; border-radius: 3px;
+        background: linear-gradient(90deg, var(--yellow), rgba(255, 212, 0, 0));
+      }
+      .contact-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin: 0; padding: 0; list-style: none;
+      }
+      .contact-actions > li { display: flex; min-width: 0; }
+      .contact-action {
+        flex: 1; min-width: 0;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+        min-height: 110px;
+        padding: 15px;
+        background: linear-gradient(180deg, #ffffff 0%, #fffdf6 100%);
+        border: 1px solid rgba(23, 30, 99, 0.1);
+        border-radius: 20px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 1px 2px rgba(23, 30, 99, 0.05),
+          0 12px 26px -14px rgba(23, 30, 99, 0.28);
+        text-decoration: none; color: var(--ink);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease;
+      }
+      .contact-action:active {
+        transform: translateY(1px) scale(0.985);
+        border-color: rgba(23, 30, 99, 0.2);
+        transition-duration: 90ms;
+      }
+      .contact-action:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .contact-action .tile {
+        width: 42px; height: 42px; border-radius: 14px;
+        transition: transform 240ms var(--ease-out);
+      }
+      .contact-action .tile--soft {
+        background: linear-gradient(145deg, #fff8d6 0%, var(--yellow-soft) 58%, #ffe37a 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.85),
+          0 8px 15px -9px rgba(217, 168, 0, 0.65);
+      }
+      .contact-action .tile--yellow {
+        background: linear-gradient(145deg, #ffe65c 0%, var(--yellow) 55%, #f0bd00 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 8px 15px -9px rgba(217, 168, 0, 0.7);
+      }
+      .contact-action .tile svg { width: 20px; height: 20px; }
+      .contact-action-name {
+        margin-top: 2px;
+        font-size: 0.95rem; font-weight: 800;
+        letter-spacing: -0.01em; line-height: 1.25; color: var(--navy-deep);
+      }
+      .contact-action-sub {
+        font-size: 0.8rem; font-weight: 600; line-height: 1.42;
+        color: var(--muted); overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .contact-action:hover {
+          transform: translateY(-2px);
+          border-color: rgba(30, 42, 138, 0.32);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 2px 4px rgba(23, 30, 99, 0.05),
+            0 18px 34px -16px rgba(23, 30, 99, 0.38);
+        }
+        .contact-action:hover .tile { transform: translateY(-1px) scale(1.05); }
+      }
+
+      /* Entrada em cascata discreta ao abrir a página */
+      @media (prefers-reduced-motion: no-preference) {
+        #viewContact .contact-lead,
+        #viewContact .contact-list > li,
+        #viewContact .contact-alt-title,
+        #viewContact .contact-actions > li {
+          animation: contact-rise 430ms var(--ease-out) both;
+        }
+        #viewContact .contact-list > li:nth-child(1) { animation-delay: 30ms; }
+        #viewContact .contact-list > li:nth-child(2) { animation-delay: 65ms; }
+        #viewContact .contact-list > li:nth-child(3) { animation-delay: 100ms; }
+        #viewContact .contact-list > li:nth-child(4) { animation-delay: 135ms; }
+        #viewContact .contact-list > li:nth-child(5) { animation-delay: 170ms; }
+        #viewContact .contact-list > li:nth-child(6) { animation-delay: 205ms; }
+        #viewContact .contact-alt-title { animation-delay: 240ms; }
+        #viewContact .contact-actions > li:nth-child(1) { animation-delay: 275ms; }
+        #viewContact .contact-actions > li:nth-child(2) { animation-delay: 310ms; }
+        @keyframes contact-rise {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .contact-card, .contact-action,
+        .contact-card .tile, .contact-action .tile, .contact-card .arrow { transition: none; }
+        .contact-card:hover, .contact-action:hover,
+        .contact-card:hover .tile, .contact-action:hover .tile,
+        .contact-card:hover .arrow { transform: none; }
+      }
+
+      /* Telas estreitas: compacto, sem rolagem horizontal */
+      @media (max-width: 380px) {
+        #viewContact .news-hero { padding: 20px 18px 26px; }
+        #viewContact .news-head { gap: 13px; margin-top: 20px; }
+        #viewContact .news-avatar { width: 58px; height: 58px; }
+        #viewContact .news-head h2 { font-size: 1.72rem; }
+        #viewContact .news-head p { font-size: 0.85rem; }
+        #viewContact .news-body { padding: 21px 16px 10px; }
+        .contact-intro { font-size: 0.91rem; }
+        .contact-card { gap: 11px; min-height: 70px; padding: 12px; }
+        .contact-card .tile { width: 44px; height: 44px; border-radius: 15px; }
+        .contact-card .link-title { font-size: 0.95rem; }
+        .contact-card .link-sub { font-size: 0.8rem; }
+        .contact-card .arrow { width: 32px; height: 32px; }
+        .contact-action { min-height: 104px; padding: 13px; }
+      }
     </style>
   </head>
   <body>
@@ -2715,14 +2943,14 @@
             </a>
           </li>
           <li class="rise">
-            <a class="link-card" href="https://wa.me/558436446418?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20links%20da%202%C2%AA%20DIREC%20e%20gostaria%20de%20uma%20informa%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <a class="link-card" href="#fale-conosco" aria-label="WhatsApp da 2ª DIREC — escolha o assunto e a mensagem já vai pronta">
               <span class="tile tile--whats">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
                 <span class="pulse-dot" aria-hidden="true"></span>
               </span>
               <span class="link-text">
                 <span class="link-title">WhatsApp da 2ª DIREC</span>
-                <span class="link-sub">(84) 3644-6418 · fale com a diretoria</span>
+                <span class="link-sub">Escolha o assunto · (84) 3644-6418</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
@@ -3103,6 +3331,124 @@
         <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
       </footer>
      </section>
+
+     <!-- ===== Fale com a 2ª DIREC: WhatsApp por assunto ===== -->
+     <section id="viewContact" hidden aria-labelledby="contactTitle">
+      <div class="news-hero">
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <svg class="hero-gear" aria-hidden="true"><use href="#gear" /></svg>
+        <div class="news-topbar">
+          <a class="back-btn" href="#" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            Voltar
+          </a>
+          <button class="cal-share-btn" id="contactShareBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
+            Compartilhar
+          </button>
+        </div>
+        <div class="news-head">
+          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
+          <div>
+            <h2 id="contactTitle" tabindex="-1">Fale com a <span class="accent">2ª DIREC</span></h2>
+            <p>Escolha o assunto — a conversa abre com a mensagem pronta</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-body">
+        <div class="contact-lead">
+          <p class="contact-intro">O assunto vai no começo da mensagem, para a sua dúvida chegar ao setor certo. Toque no tema, complete os campos e envie.</p>
+          <p class="contact-phone-seal">WhatsApp oficial <strong>(84) 3644-6418</strong></p>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20MATR%C3%8DCULA%2FTRANSFER%C3%8ANCIA.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Matrícula e transferência — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
+              <span class="link-text">
+                <span class="link-title">Matrícula e transferência</span>
+                <span class="link-sub">Renovação, vaga nova ou mudança de escola</span>
+              </span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20TRANSPORTE%20ESCOLAR.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0ARota%2Fponto%20%28se%20souber%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Transporte escolar — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+              <span class="tile tile--contact-bus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 11h16"/><path d="M8 18v2"/><path d="M16 18v2"/><circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" stroke="none"/></svg></span>
+              <span class="link-text">
+                <span class="link-title">Transporte escolar</span>
+                <span class="link-sub">Rota, ponto e ônibus escolar</span>
+              </span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20DOCUMENTOS.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0ADocumento%20que%20preciso%20%28declara%C3%A7%C3%A3o%2C%20hist%C3%B3rico%20ou%20outro%29%3A%20___%0APara%20qu%C3%AA%20%2F%20prazo%3A%20___" target="_blank" rel="noopener" aria-label="Documentos — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+              <span class="tile tile--contact-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
+              <span class="link-text">
+                <span class="link-title">Documentos</span>
+                <span class="link-sub">Declaração, histórico escolar e comprovantes</span>
+              </span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20VIDA%20ESCOLAR%20DO%20ALUNO.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0ATurma%2Fano%20%28se%20souber%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Vida escolar do aluno — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+              <span class="tile tile--contact-life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span>
+              <span class="link-text">
+                <span class="link-title">Vida escolar do aluno</span>
+                <span class="link-sub">Frequência, rendimento e rotina do estudante</span>
+              </span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20OUVIDORIA.%0ANome%20%28se%20quiser%20se%20identificar%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0AO%20que%20aconteceu%3A%20___" target="_blank" rel="noopener" aria-label="Ouvidoria e reclamações — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+              <span class="tile tile--contact-ombuds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+              <span class="link-text">
+                <span class="link-title">Ouvidoria e reclamações</span>
+                <span class="link-sub">Elogio, reclamação, denúncia ou sugestão</span>
+              </span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20OUTRO.%0ANome%3A%20___%0AEscola%2Fmunic%C3%ADpio%20%28se%20tiver%20rela%C3%A7%C3%A3o%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Outro assunto — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+              <span class="tile tile--contact-other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
+              <span class="link-text">
+                <span class="link-title">Outro assunto</span>
+                <span class="link-sub">Não achou o seu tema? Fale mesmo assim</span>
+              </span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        </ul>
+
+        <h3 class="contact-alt-title">Prefere ligar ou ir até a sede?</h3>
+        <ul class="contact-actions">
+          <li>
+            <a class="contact-action" href="tel:+558436446418" aria-label="Ligar para a 2ª DIREC: (84) 3644-6418">
+              <span class="tile tile--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+              <span class="contact-action-name">Ligar</span>
+              <span class="contact-action-sub">(84) 3644-6418</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-action" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Tenente%20Os%C3%B3rio%2C%20115%2C%20Santos%20Reis%2C%20Parnamirim%2FRN%2C%2059141-025" target="_blank" rel="noopener" aria-label="Como chegar à sede da 2ª DIREC — Rua Tenente Osório, 115, Santos Reis, Parnamirim/RN (abre em nova aba)">
+              <span class="tile tile--yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span class="contact-action-name">Como chegar</span>
+              <span class="contact-action-sub">Rua Tenente Osório, 115 · Santos Reis, Parnamirim/RN</span>
+            </a>
+          </li>
+        </ul>
+        <p class="cal-share-feedback" id="contactShareFeedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <footer>
+        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
+        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+      </footer>
+     </section>
     </div>
 
     <!-- ===== Painel: como publicar ===== -->
@@ -3130,51 +3476,10 @@
         </a>
         <p style="margin:10px 0 0;text-align:center;font-size:0.8rem;color:var(--muted)">Abre em nova aba e pede login de editor.</p>
         <div class="publish-actions">
-          <button class="state-btn btn-outline" id="lockPublishBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            Bloquear
-          </button>
           <button class="state-btn" id="publishOkBtn" type="button">Entendi</button>
         </div>
       </div>
     </div>
-
-    <!-- ===== Portão de senha do Publicar ===== -->
-    <div class="modal-overlay" id="passwordModal" hidden role="dialog" aria-modal="true" aria-labelledby="passwordTitle" aria-describedby="passwordDesc">
-      <div class="modal-card" id="passwordCard">
-        <div class="modal-head">
-          <div class="password-head">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
-            </span>
-            <div class="password-head-text">
-              <h3 id="passwordTitle">Senha para publicar</h3>
-              <p id="passwordDesc">Digite a senha da equipe para abrir as instruções de publicação.</p>
-            </div>
-          </div>
-          <button class="modal-close" id="closePasswordBtn" type="button" aria-label="Fechar e cancelar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-        <form class="password-form" id="passwordForm" novalidate>
-          <label class="password-label" for="passwordInput">Senha</label>
-          <div class="password-field">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <input id="passwordInput" type="password" placeholder="Digite a senha" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="passwordError" />
-            <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
-              <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <svg id="eyeClosedIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>
-            </button>
-          </div>
-          <p class="password-error" id="passwordError" role="alert" hidden></p>
-          <div class="password-actions">
-            <button class="state-btn btn-outline" id="cancelPasswordBtn" type="button">Cancelar</button>
-            <button class="state-btn" id="confirmPasswordBtn" type="submit">Entrar</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
 
     <script>
       (function () {
@@ -3564,6 +3869,7 @@
         var viewSchool = document.getElementById("viewSchool");
         var viewCalendar = document.getElementById("viewCalendar");
         var viewMap = document.getElementById("viewMap");
+        var viewContact = document.getElementById("viewContact");
         var postArea = document.getElementById("postArea");
         var chipsEl = document.getElementById("filterChips");
         var searchEl = document.getElementById("postSearch");
@@ -3906,6 +4212,8 @@
           } else if (hash === "#calendario") {
             /* O calendário é renderizado pelo script do calendário */
             currentRoute = { name: "calendar", id: null };
+          } else if (hash === "#fale-conosco") {
+            currentRoute = { name: "contact", id: null };
           } else if (hash.indexOf("#escola/") === 0) {
             /* A ficha da escola é renderizada pelo script das escolas */
             currentRoute = { name: "school", id: decodeURIComponent(hash.slice("#escola/".length)) };
@@ -3923,6 +4231,7 @@
           if (viewSchool) viewSchool.hidden = currentRoute.name !== "school";
           if (viewCalendar) viewCalendar.hidden = currentRoute.name !== "calendar";
           if (viewMap) viewMap.hidden = currentRoute.name !== "map";
+          if (viewContact) viewContact.hidden = currentRoute.name !== "contact";
           document.title = currentRoute.name === "home"
             ? "2ª DIREC · Links oficiais"
             : currentRoute.name === "school"
@@ -3931,12 +4240,14 @@
                 ? "Calendário e prazos · 2ª DIREC"
                 : currentRoute.name === "map"
                   ? "Mapa das escolas · 2ª DIREC"
+                  : currentRoute.name === "contact"
+                    ? "Fale com a 2ª DIREC · WhatsApp por assunto"
                 : "Notícias e avisos · 2ª DIREC";
           if (currentRoute.name === "news" || currentRoute.name === "article") {
             loadPosts(false);
             renderAll();
           }
-          if (currentRoute.name === "home" && (previousRoute === "calendar" || previousRoute === "map")) {
+          if (currentRoute.name === "home" && (previousRoute === "calendar" || previousRoute === "map" || previousRoute === "contact")) {
             window.scrollTo(0, homeScrollY);
           } else {
             window.scrollTo(0, 0);
@@ -3954,204 +4265,31 @@
           renderList();
         });
 
-        /* ---------- Painel Publicar + portão de senha ---------- */
-        /* Portão pedido expressamente pela equipe como barreira visual:
-           guarda só o SHA-256 da senha (nunca a senha em texto) e
-           desbloqueia apenas nesta sessão. A proteção real de publicar
-           continua sendo o login de editor da planilha no Google —
-           só a equipe autorizada consegue editar e publicar. */
-        var PUBLISH_PASSWORD_SHA256 = "a1641e2dd1855d4215f9b9a72e445f9ca99eb4729fa70ecccc43091f942a2651";
-        var UNLOCK_KEY = "direc2PublishUnlocked";
-        var unlockedInMemory = false;
-
-        /* SHA-256 síncrono (funciona também sem contexto seguro,
-           onde crypto.subtle não está disponível). */
-        function sha256Hex(text) {
-          var bytes;
-          if (window.TextEncoder) {
-            bytes = Array.prototype.slice.call(new TextEncoder().encode(text));
-          } else {
-            var utf8 = unescape(encodeURIComponent(text));
-            bytes = [];
-            for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
-          }
-          var primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311];
-          function frac32(x) { return Math.floor((x - Math.floor(x)) * 4294967296) >>> 0; }
-          var H = primes.slice(0, 8).map(function (p) { return frac32(Math.sqrt(p)); });
-          var K = primes.map(function (p) { return frac32(Math.cbrt(p)); });
-          var bitLength = bytes.length * 8;
-          bytes.push(0x80);
-          while (bytes.length % 64 !== 56) bytes.push(0);
-          bytes.push(0, 0, 0, 0,
-            (bitLength >>> 24) & 255, (bitLength >>> 16) & 255,
-            (bitLength >>> 8) & 255, bitLength & 255);
-          function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
-          var w = new Array(64);
-          for (var block = 0; block < bytes.length; block += 64) {
-            var t;
-            for (t = 0; t < 16; t++) {
-              var j = block + t * 4;
-              w[t] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
-            }
-            for (t = 16; t < 64; t++) {
-              var s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) >>> 0;
-              var s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) >>> 0;
-              w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
-            }
-            var a = H[0], b = H[1], c = H[2], d = H[3];
-            var e = H[4], f = H[5], g = H[6], h = H[7];
-            for (t = 0; t < 64; t++) {
-              var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
-              var ch = ((e & f) ^ (~e & g)) >>> 0;
-              var temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
-              var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
-              var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
-              var temp2 = (S0 + maj) >>> 0;
-              h = g; g = f; f = e;
-              e = (d + temp1) >>> 0;
-              d = c; c = b; b = a;
-              a = (temp1 + temp2) >>> 0;
-            }
-            H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
-            H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-            H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
-            H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-          }
-          return H.map(function (x) {
-            return ("00000000" + x.toString(16)).slice(-8);
-          }).join("");
-        }
-
-        function isUnlocked() {
-          if (unlockedInMemory) return true;
-          try { return window.sessionStorage.getItem(UNLOCK_KEY) === "1"; }
-          catch (err) { return false; }
-        }
-        function setUnlocked(value) {
-          unlockedInMemory = value;
-          try {
-            if (value) window.sessionStorage.setItem(UNLOCK_KEY, "1");
-            else window.sessionStorage.removeItem(UNLOCK_KEY);
-          } catch (err) { /* sessão em memória continua valendo */ }
-        }
-
+        /* ---------- Painel Publicar ----------
+           Sem senha no cliente: a proteção real de publicar é o
+           login de editor da planilha no Google — só a equipe
+           autorizada consegue editar e publicar. */
         var modal = document.getElementById("publishModal");
-        var passwordModal = document.getElementById("passwordModal");
-        var passwordCard = document.getElementById("passwordCard");
-        var passwordForm = document.getElementById("passwordForm");
-        var passwordInput = document.getElementById("passwordInput");
-        var passwordError = document.getElementById("passwordError");
-        var passwordToggle = document.getElementById("passwordToggle");
-        var eyeOpenIcon = document.getElementById("eyeOpenIcon");
-        var eyeClosedIcon = document.getElementById("eyeClosedIcon");
         var lastFocus = null;
-
-        function setIconHidden(icon, hidden) {
-          if (hidden) icon.setAttribute("hidden", "");
-          else icon.removeAttribute("hidden");
-        }
-        function resetPasswordField() {
-          passwordInput.value = "";
-          passwordInput.type = "password";
-          passwordInput.removeAttribute("aria-invalid");
-          passwordError.textContent = "";
-          passwordError.hidden = true;
-          passwordToggle.setAttribute("aria-label", "Mostrar senha");
-          passwordToggle.setAttribute("aria-pressed", "false");
-          setIconHidden(eyeOpenIcon, false);
-          setIconHidden(eyeClosedIcon, true);
-          passwordCard.classList.remove("shake");
-        }
-        function openPublishPanel() {
+        function openPublishPanel(event) {
+          lastFocus = (event && event.currentTarget) || document.activeElement;
           modal.hidden = false;
           document.getElementById("closePublishBtn").focus();
-        }
-        function openPassword() {
-          resetPasswordField();
-          passwordModal.hidden = false;
-          window.setTimeout(function () { passwordInput.focus(); }, 60);
-        }
-        function requestPublish(event) {
-          lastFocus = (event && event.currentTarget) || document.activeElement;
-          if (isUnlocked()) openPublishPanel();
-          else openPassword();
-        }
-        function closePassword(returnFocus) {
-          passwordModal.hidden = true;
-          resetPasswordField();
-          if (returnFocus && lastFocus && lastFocus.focus) lastFocus.focus();
         }
         function closeModal() {
           modal.hidden = true;
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
-        function showPasswordError(message) {
-          passwordError.textContent = message;
-          passwordError.hidden = false;
-          passwordInput.setAttribute("aria-invalid", "true");
-          passwordCard.classList.remove("shake");
-          void passwordCard.offsetWidth;
-          passwordCard.classList.add("shake");
-          passwordInput.focus();
-          passwordInput.select();
-        }
-
-        document.getElementById("openPublishBtn").addEventListener("click", requestPublish);
-        document.getElementById("openPublishBtn2").addEventListener("click", requestPublish);
+        document.getElementById("openPublishBtn").addEventListener("click", openPublishPanel);
+        document.getElementById("openPublishBtn2").addEventListener("click", openPublishPanel);
         document.getElementById("closePublishBtn").addEventListener("click", closeModal);
         document.getElementById("publishOkBtn").addEventListener("click", closeModal);
-        document.getElementById("lockPublishBtn").addEventListener("click", function () {
-          setUnlocked(false);
-          closeModal();
-        });
-        document.getElementById("closePasswordBtn").addEventListener("click", function () { closePassword(true); });
-        document.getElementById("cancelPasswordBtn").addEventListener("click", function () { closePassword(true); });
         modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-        passwordModal.addEventListener("click", function (e) { if (e.target === passwordModal) closePassword(true); });
-        passwordCard.addEventListener("animationend", function () {
-          passwordCard.classList.remove("shake");
-        });
-        passwordToggle.addEventListener("click", function () {
-          var show = passwordInput.type === "password";
-          passwordInput.type = show ? "text" : "password";
-          passwordToggle.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
-          passwordToggle.setAttribute("aria-pressed", show ? "true" : "false");
-          setIconHidden(eyeOpenIcon, show);
-          setIconHidden(eyeClosedIcon, !show);
-          passwordInput.focus();
-        });
-        passwordInput.addEventListener("input", function () {
-          if (!passwordError.hidden) {
-            passwordError.textContent = "";
-            passwordError.hidden = true;
-            passwordInput.removeAttribute("aria-invalid");
-          }
-        });
-        passwordForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var value = passwordInput.value;
-          if (!value) {
-            showPasswordError("Digite a senha para continuar.");
-            return;
-          }
-          if (sha256Hex(value) === PUBLISH_PASSWORD_SHA256) {
-            setUnlocked(true);
-            closePassword(false);
-            openPublishPanel();
-          } else {
-            showPasswordError("Senha incorreta. Tente novamente.");
-          }
-        });
         document.addEventListener("keydown", function (e) {
-          var open = !passwordModal.hidden ? passwordModal : (!modal.hidden ? modal : null);
-          if (!open) return;
-          if (e.key === "Escape") {
-            if (open === passwordModal) closePassword(true);
-            else closeModal();
-            return;
-          }
+          if (modal.hidden) return;
+          if (e.key === "Escape") { closeModal(); return; }
           if (e.key === "Tab") {
-            var focusable = open.querySelectorAll("a[href], button:not([disabled]), input:not([disabled])");
+            var focusable = modal.querySelectorAll("a[href], button:not([disabled])");
             if (!focusable.length) return;
             var first = focusable[0];
             var last = focusable[focusable.length - 1];
@@ -6203,6 +6341,49 @@
                 );
               } else {
                 sayShare("Calendário: " + CALENDAR_URL);
+              }
+            }
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        /* ---------- Compartilhar o Fale com a 2ª DIREC ---------- */
+        var CONTACT_URL = "https://danilofelipe271177.github.io/links-2direc/#fale-conosco";
+        var shareBtn = document.getElementById("contactShareBtn");
+        var shareFeedback = document.getElementById("contactShareFeedback");
+        var shareTimer = null;
+        function sayShare(msg) {
+          if (!shareFeedback) return;
+          shareFeedback.textContent = msg;
+          shareFeedback.classList.add("show");
+          clearTimeout(shareTimer);
+          shareTimer = setTimeout(function () { shareFeedback.classList.remove("show"); }, 3200);
+        }
+        if (shareBtn) {
+          shareBtn.addEventListener("click", function () {
+            var data = {
+              title: "Fale com a 2ª DIREC",
+              text: "Fale com a 2ª DIREC pelo WhatsApp: escolha o assunto — matrícula, transporte, documentos, vida escolar ou ouvidoria — e a mensagem já vai pronta.",
+              url: CONTACT_URL
+            };
+            if (navigator.share) {
+              navigator.share(data).catch(function (err) {
+                if (err && err.name !== "AbortError") copyContactLink();
+              });
+            } else {
+              copyContactLink();
+            }
+            function copyContactLink() {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(CONTACT_URL).then(
+                  function () { sayShare("Link copiado! É só colar e enviar."); },
+                  function () { sayShare("Fale com a 2ª DIREC: " + CONTACT_URL); }
+                );
+              } else {
+                sayShare("Fale com a 2ª DIREC: " + CONTACT_URL);
               }
             }
           });

@@ -1693,6 +1693,9 @@
       .etapa--emi .etapa-tile { background: #7c3aed; }
       .etapa--emit { background: #fff6cf; border-color: #f0dc7e; color: #6b5200; }
       .etapa--emit .etapa-tile { background: #d9a800; color: var(--navy-deep); }
+      /* EJA/EJATEC: rosa, para se distinguir das etapas regulares */
+      .etapa--eja { background: #fde8f0; border-color: #f3bdd3; color: #7d0f42; }
+      .etapa--eja .etapa-tile { background: #b8125c; }
       /* Cursos técnicos: mesma linguagem visual do selo técnico
          (amarelo), em lista compacta com ícone por área */
       .curso-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
@@ -3393,40 +3396,40 @@
           "escola-estadual-de-emaus": { nome: "Escola Estadual de Emaús", municipio: "Parnamirim", endereco: "Rua Rio Largo, 107, Emaús, Parnamirim/RN, CEP 59148-683", telefone: null, etapas: ["Ensino Médio"], maps: "Escola Estadual de Emaús, Rua Rio Largo, 107, Emaús, Parnamirim/RN" },
           "escola-estadual-dom-nivaldo-monte": { nome: "Escola Estadual Dom Nivaldo Monte", municipio: "Parnamirim", endereco: "Rua Rio Largo, 107, Emaús, Parnamirim/RN, CEP 59148-683", telefone: "(84) 3644-6416", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Informática" }], maps: "-5.881383,-35.238131" },
           "escola-estadual-doutor-antonio-de-souza": { nome: "Escola Estadual Doutor Antônio de Souza", municipio: "Parnamirim", endereco: "Rua Edson Luis Rodrigues Siqueira, s/n, Cohabinal, Parnamirim/RN, CEP 59140-680", telefone: "(84) 3644-6413", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Administração" }, { nome: "Técnico em Logística" }], maps: "Escola Estadual Doutor Antonio de Souza, Rua Edson Luis Rodrigues Siqueira, s/n, Cohabinal, Parnamirim/RN" },
-          "escola-estadual-maria-cristina": { nome: "Escola Estadual Maria Cristina", municipio: "Parnamirim", endereco: "Rua Manoel Costa, 455, Boa Esperança, Parnamirim/RN, CEP 59140-480", telefone: "(84) 3644-3222", etapas: ["Ensino Fundamental II"], maps: "-5.926419,-35.260513" },
+          "escola-estadual-maria-cristina": { nome: "Escola Estadual Maria Cristina", municipio: "Parnamirim", endereco: "Rua Manoel Costa, 455, Boa Esperança, Parnamirim/RN, CEP 59140-480", telefone: "(84) 3644-3222", etapas: ["Ensino Fundamental II"], eja: ["EJA Fundamental"], maps: "-5.926419,-35.260513" },
           "escola-estadual-presidente-roosevelt": { nome: "Escola Estadual Presidente Roosevelt", municipio: "Parnamirim", endereco: "Rua Edgar Dantas, 7, Centro, Parnamirim/RN, CEP 59140-290", telefone: "(84) 3644-6432", etapas: ["Ensino Médio"], maps: "Escola Estadual Presidente Roosevelt, Rua Edgar Dantas, 7, Centro, Parnamirim/RN" },
           "escola-estadual-professora-maria-araujo": { nome: "Escola Estadual Professora Maria Araújo", municipio: "Parnamirim", endereco: "Rua Santa Luzia, s/n, Pium, Parnamirim/RN, CEP 59161-052", telefone: "(84) 3237-2140", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-5.949218,-35.15943" },
           "escola-estadual-professor-antonio-basilio-filho": { nome: "Escola Estadual Professor Antônio Basílio Filho", municipio: "Parnamirim", endereco: "Rua Edson Luis Rodrigues Siqueira, s/n, Cohabinal, Parnamirim/RN, CEP 59140-680", telefone: "(84) 3272-8423", etapas: ["Ensino Médio"], maps: "-5.923831,-35.266374" },
           "escola-estadual-professor-apolinario-barbosa": { nome: "Escola Estadual Professor Apolinário Barbosa", municipio: "Parnamirim", endereco: "Avenida São Sebastião, s/n, Pirangi do Norte, Parnamirim/RN, CEP 59161-585", telefone: "(84) 3238-1043", etapas: ["Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Administração" }], maps: "-5.972347,-35.129561" },
-          "escola-estadual-professor-arnaldo-arsenio-de-azevedo": { nome: "Escola Estadual Professor Arnaldo Arsênio de Azevedo", municipio: "Parnamirim", endereco: "Rua Cândido Martins dos Santos, 551, Rosa dos Ventos, Parnamirim/RN, CEP 59141-730", telefone: "(84) 3644-6417", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-5.92187,-35.279299" },
-          "escola-estadual-professor-eliah-maia-do-rego": { nome: "Escola Estadual Professor Eliah Maia do Rêgo", municipio: "Parnamirim", endereco: "Avenida Brigadeiro Souto, 51, Boa Esperança, Parnamirim/RN, CEP 59140-590", telefone: "(84) 3644-3224", etapas: ["Ensino Médio"], maps: "-5.92357,-35.260029" },
-          "escola-estadual-roberto-rodrigues-krause": { nome: "Escola Estadual Roberto Rodrigues Krause", municipio: "Parnamirim", endereco: "Rua Capitão Martinho Machado, 47, Santos Reis, Parnamirim/RN, CEP 59145-720", telefone: "(84) 3644-6415", etapas: ["Ensino Médio"], maps: "-5.915506,-35.274983" },
-          "escola-estadual-santos-dumont": { nome: "Escola Estadual Santos Dumont", municipio: "Parnamirim", endereco: "Avenida Felizardo Moura, s/n, Jardim Planalto, Parnamirim/RN, CEP 59155-360", telefone: "(84) 3644-6434", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-5.92023,-35.257425" },
+          "escola-estadual-professor-arnaldo-arsenio-de-azevedo": { nome: "Escola Estadual Professor Arnaldo Arsênio de Azevedo", municipio: "Parnamirim", endereco: "Rua Cândido Martins dos Santos, 551, Rosa dos Ventos, Parnamirim/RN, CEP 59141-730", telefone: "(84) 3644-6417", etapas: ["Ensino Fundamental II", "Ensino Médio"], eja: ["EJA Fundamental", "EJA Médio"], maps: "-5.92187,-35.279299" },
+          "escola-estadual-professor-eliah-maia-do-rego": { nome: "Escola Estadual Professor Eliah Maia do Rêgo", municipio: "Parnamirim", endereco: "Avenida Brigadeiro Souto, 51, Boa Esperança, Parnamirim/RN, CEP 59140-590", telefone: "(84) 3644-3224", etapas: ["Ensino Médio"], eja: ["EJA Médio"], maps: "-5.92357,-35.260029" },
+          "escola-estadual-roberto-rodrigues-krause": { nome: "Escola Estadual Roberto Rodrigues Krause", municipio: "Parnamirim", endereco: "Rua Capitão Martinho Machado, 47, Santos Reis, Parnamirim/RN, CEP 59145-720", telefone: "(84) 3644-6415", etapas: ["Ensino Médio"], eja: ["EJA Médio"], maps: "-5.915506,-35.274983" },
+          "escola-estadual-santos-dumont": { nome: "Escola Estadual Santos Dumont", municipio: "Parnamirim", endereco: "Avenida Felizardo Moura, s/n, Jardim Planalto, Parnamirim/RN, CEP 59155-360", telefone: "(84) 3644-6434", etapas: ["Ensino Fundamental II", "Ensino Médio", "Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Meio Ambiente" }, { nome: "Técnico em Administração" }], maps: "-5.92023,-35.257425" },
           "escola-estadual-barao-de-mipibu": { nome: "Escola Estadual Barão de Mipibu", municipio: "São José de Mipibu", endereco: "Praça Capitão José da Penha, 56, Centro, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-2250", etapas: ["Ensino Fundamental I"], maps: "-6.073551,-35.236756" },
           "escola-estadual-laranjeiras-do-abdias": { nome: "Escola Estadual Laranjeiras do Abdias", municipio: "São José de Mipibu", endereco: "Rua São José, 406, Povoado de Laranjeiras do Abdias, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3633-9125", etapas: ["Ensino Médio"], maps: "-6.157111,-35.320322" },
           "escola-estadual-professor-francisco-barbosa": { nome: "Escola Estadual Professor Francisco Barbosa", municipio: "São José de Mipibu", endereco: "Avenida Moizaniel de Carvalho, s/n, Centro, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-2349", etapas: ["Ensino Médio"], cursos: [{ nome: "Técnico em Administração" }], maps: "-6.071311,-35.241174" },
           "escola-estadual-professor-rafael-garcia": { nome: "Escola Estadual Professor Rafael Garcia", municipio: "São José de Mipibu", endereco: "Rua Governador Rafael Fernandes, 660, Bairro Novo, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-3878", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.059015,-35.24045" },
           "escola-isolada-zita-freire": { nome: "Escola Isolada Zita Freire", municipio: "São José de Mipibu", endereco: "RN-315, s/n, Arena (Sítio Arena), São José de Mipibu/RN, CEP 59162-000", telefone: null, etapas: ["Ensino Fundamental I"], maps: "-6.034662,-35.351155" },
-          "escola-estadual-hilton-gurgel-de-castro": { nome: "Escola Estadual Hilton Gurgel de Castro", municipio: "São José de Mipibu", endereco: "Avenida Senador João Câmara, s/n, Tancredo Neves, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-4473", etapas: ["Ensino Fundamental II", "Ensino Médio Integral Técnico"], maps: "-6.067568,-35.250011" },
-          "escola-estadual-professora-terceira-rocha": { nome: "Escola Estadual Professora Terceira Rocha", municipio: "São José de Mipibu", endereco: "Rua das Campinas, s/n, Zona Rural, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3633-7095", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.06841,-35.293275" },
-          "escola-estadual-matias-maciel": { nome: "Escola Estadual Matias Maciel", municipio: "Canguaretama", endereco: "Rua José Benedito Ferreira, s/n, Barra do Cunhaú, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-4303", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.313531,-35.042577" },
-          "escola-estadual-4-de-marco": { nome: "Escola Estadual 4 de Março", municipio: "Canguaretama", endereco: "Rua Joaquim Manoel, 47, Lagoa de São João, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-3031", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.390361,-35.133234" },
-          "escola-estadual-em-tempo-integral-felipe-ferreira": { nome: "Escola Estadual em Tempo Integral Felipe Ferreira", municipio: "Canguaretama", endereco: "Rua Osório Chaves, s/n, Piquiri, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-7090", etapas: ["Ensino Médio Integral"], maps: "-6.414007,-35.179881" },
-          "escola-estadual-fabricio-maranhao": { nome: "Escola Estadual Fabrício Maranhão", municipio: "Canguaretama", endereco: "Rua Doutor Pedro Velho, s/n, Centro, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-2727", etapas: ["Ensino Fundamental II"], maps: "-6.380442,-35.127401" },
+          "escola-estadual-hilton-gurgel-de-castro": { nome: "Escola Estadual Hilton Gurgel de Castro", municipio: "São José de Mipibu", endereco: "Avenida Senador João Câmara, s/n, Tancredo Neves, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3273-4473", etapas: ["Ensino Fundamental II", "Ensino Médio Integral Técnico"], eja: ["EJA Médio"], maps: "-6.067568,-35.250011" },
+          "escola-estadual-professora-terceira-rocha": { nome: "Escola Estadual Professora Terceira Rocha", municipio: "São José de Mipibu", endereco: "Rua das Campinas, s/n, Zona Rural, São José de Mipibu/RN, CEP 59162-000", telefone: "(84) 3633-7095", etapas: ["Ensino Fundamental II", "Ensino Médio"], eja: ["EJA"], maps: "-6.06841,-35.293275" },
+          "escola-estadual-matias-maciel": { nome: "Escola Estadual Matias Maciel", municipio: "Canguaretama", endereco: "Rua José Benedito Ferreira, s/n, Barra do Cunhaú, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-4303", etapas: ["Ensino Fundamental II", "Ensino Médio"], eja: ["EJA Médio"], maps: "-6.313531,-35.042577" },
+          "escola-estadual-4-de-marco": { nome: "Escola Estadual 4 de Março", municipio: "Canguaretama", endereco: "Rua Joaquim Manoel, 47, Lagoa de São João, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-3031", etapas: ["Ensino Fundamental II", "Ensino Médio"], eja: ["EJA Fundamental", "EJA Médio"], maps: "-6.390361,-35.133234" },
+          "escola-estadual-em-tempo-integral-felipe-ferreira": { nome: "Escola Estadual em Tempo Integral Felipe Ferreira", municipio: "Canguaretama", endereco: "Rua Osório Chaves, s/n, Piquiri, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-7090", etapas: ["Ensino Médio Integral"], eja: ["EJA Médio"], maps: "-6.414007,-35.179881" },
+          "escola-estadual-fabricio-maranhao": { nome: "Escola Estadual Fabrício Maranhão", municipio: "Canguaretama", endereco: "Rua Doutor Pedro Velho, s/n, Centro, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-2727", etapas: ["Ensino Fundamental II"], eja: ["EJA Médio"], maps: "-6.380442,-35.127401" },
           "escola-estadual-guiomar-vasconcelos": { nome: "Escola Estadual Guiomar Vasconcelos", municipio: "Canguaretama", endereco: "Avenida João Gomes de Torres, 403, Sertãozinho, Canguaretama/RN, CEP 59190-000", telefone: "(84) 3241-1996", etapas: ["Ensino Médio"], cursos: [{ nome: "Técnico em Segurança do Trabalho" }], maps: "-6.376786,-35.13631" },
-          "escola-estadual-joao-tiburcio": { nome: "Escola Estadual João Tibúrcio", municipio: "Goianinha", endereco: "Rua João Tibúrcio, 360, Estação, Goianinha/RN, CEP 59173-000", telefone: "(84) 3243-2538", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Segurança do Trabalho" }, { nome: "Técnico em Administração", tag: "EJATEC · noturno" }], maps: "Escola Estadual João Tibúrcio, Rua João Tibúrcio, 360, Estação, Goianinha/RN, 59173-000" },
+          "escola-estadual-joao-tiburcio": { nome: "Escola Estadual João Tibúrcio", municipio: "Goianinha", endereco: "Rua João Tibúrcio, 360, Estação, Goianinha/RN, CEP 59173-000", telefone: "(84) 3243-2538", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], eja: ["EJATEC"], cursos: [{ nome: "Técnico em Segurança do Trabalho" }, { nome: "Técnico em Administração", tag: "EJATEC · noturno" }], maps: "Escola Estadual João Tibúrcio, Rua João Tibúrcio, 360, Estação, Goianinha/RN, 59173-000" },
           "escola-estadual-moreira-brandao": { nome: "Escola Estadual Moreira Brandão", municipio: "Goianinha", endereco: "Rua Dr. João Primênio, 119, Centro, Goianinha/RN, CEP 59173-000", telefone: "(84) 3243-2452", etapas: ["Ensino Fundamental II"], maps: "-6.266211,-35.209277" },
           "escola-estadual-celita-freire-barbosa": { nome: "Escola Estadual Celita Freire Barbosa", municipio: "Nísia Floresta", endereco: "Rua do Comércio, s/n, Pirangi do Sul, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3230-6084", etapas: ["Ensino Fundamental I"], maps: "Escola Estadual Celita Freire Barbosa, Rua do Comércio, s/n, Pirangi do Sul, Nísia Floresta/RN, 59164-000" },
           "escola-estadual-francisco-camilo-de-souza": { nome: "Escola Estadual Francisco Camilo de Souza", municipio: "Nísia Floresta", endereco: "Avenida São Francisco, 7878, Colônia do Pium, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3237-2347", etapas: ["Ensino Fundamental I", "Ensino Fundamental II"], maps: "-5.960138,-35.16303" },
-          "escola-estadual-nisia-floresta": { nome: "Escola Estadual Nísia Floresta", municipio: "Nísia Floresta", endereco: "Rua Padre José Hermínio, 60, Centro, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3277-3876", etapas: ["Ensino Médio"], maps: "-6.089897,-35.207714" },
+          "escola-estadual-nisia-floresta": { nome: "Escola Estadual Nísia Floresta", municipio: "Nísia Floresta", endereco: "Rua Padre José Hermínio, 60, Centro, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3277-3876", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], eja: ["EJA Médio"], cursos: [{ nome: "Técnico em Informática" }, { nome: "EJATEC", tag: "EJATEC · noturno" }], maps: "-6.089897,-35.207714" },
           "escola-estadual-zildevar-ferreira": { nome: "Escola Estadual Zildevar Ferreira", municipio: "Nísia Floresta", endereco: "Rua Principal, s/n, Povoado Genipapeiro, Zona Rural, Nísia Floresta/RN, CEP 59164-000", telefone: "(84) 3277-6139", etapas: ["Ensino Fundamental I"], maps: "Escola Estadual Zildevar Ferreira, Rua Principal, s/n, Genipapeiro, Nísia Floresta/RN, 59164-000" },
           "escola-estadual-aguida-sucupira": { nome: "Escola Estadual Águida Sucupira", municipio: "Baía Formosa", endereco: "Rua Adauto Dornelas Câmara, s/n, Centro, Baía Formosa/RN, CEP 59194-000", telefone: "(84) 99893-5082", etapas: ["Ensino Fundamental II"], maps: "-6.369132,-35.007487" },
           "escola-estadual-professor-paulo-freire": { nome: "Escola Estadual Professor Paulo Freire", municipio: "Baía Formosa", endereco: "Rua José Severino Marques, 1, Centro, Baía Formosa/RN, CEP 59194-000", telefone: "(84) 3244-2359", etapas: ["Ensino Médio"], maps: "Escola Estadual Professor Paulo Freire, Rua José Severino Marques, 1, Centro, Baía Formosa/RN, 59194-000" },
           "escola-estadual-meiroz-grilo": { nome: "Escola Estadual Meiroz Grilo", municipio: "Tibau do Sul", endereco: "Sítio São Luiz, 206, Umari, Zona Rural, Tibau do Sul/RN, CEP 59178-000", telefone: "(84) 3243-7110", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.234027,-35.152311" },
           "escola-estadual-professor-jose-mamede": { nome: "Escola Estadual Professor José Mamede", municipio: "Tibau do Sul", endereco: "Rua Presidente Juscelino Kubitschek, 173, Centro, Tibau do Sul/RN, CEP 59178-000", telefone: "(84) 3246-4991", etapas: ["Ensino Médio"], maps: "-6.187702,-35.090048" },
-          "escola-estadual-monsenhor-paiva": { nome: "Escola Estadual Monsenhor Paiva", municipio: "Vera Cruz", endereco: "Praça 31 de Março, 111, Centro, Vera Cruz/RN, CEP 59184-000", telefone: "(84) 3275-0351", etapas: ["Ensino Médio"], maps: "Escola Estadual Monsenhor Paiva, Praça 31 de Março, 111, Centro, Vera Cruz/RN, CEP 59184-000" },
+          "escola-estadual-monsenhor-paiva": { nome: "Escola Estadual Monsenhor Paiva", municipio: "Vera Cruz", endereco: "Praça 31 de Março, 111, Centro, Vera Cruz/RN, CEP 59184-000", telefone: "(84) 3275-0351", etapas: ["Ensino Médio"], eja: ["EJA"], maps: "Escola Estadual Monsenhor Paiva, Praça 31 de Março, 111, Centro, Vera Cruz/RN, CEP 59184-000" },
           "escola-estadual-santa-luzia": { nome: "Escola Estadual Santa Luzia", municipio: "Vera Cruz", endereco: "Rua Cicero Alves de Oliveira, 78, Conjunto, Zona Rural (Cobé), Vera Cruz/RN, CEP 59184-000", telefone: "(84) 3275-5114", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "Escola Estadual Santa Luzia, Rua Cicero Alves de Oliveira, 78, Cobé, Vera Cruz/RN, CEP 59184-000" },
-          "escola-estadual-jacumauma": { nome: "Escola Estadual Jacumaúma", municipio: "Arez", endereco: "Rua Leonidas de Paula, 251, Centro, Arez/RN, CEP 59170-000", telefone: "(84) 3242-3582", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], cursos: [{ nome: "Técnico em Administração", tag: "Integral" }, { nome: "Técnico em Administração", tag: "EJATEC" }], maps: "Escola Estadual Jacumaúma, Rua Leonidas de Paula, 251, Centro, Arez/RN, CEP 59170-000" },
+          "escola-estadual-jacumauma": { nome: "Escola Estadual Jacumaúma", municipio: "Arez", endereco: "Rua Leonidas de Paula, 251, Centro, Arez/RN, CEP 59170-000", telefone: "(84) 3242-3582", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], eja: ["EJATEC"], cursos: [{ nome: "Técnico em Administração", tag: "Integral" }, { nome: "Técnico em Administração", tag: "EJATEC" }], maps: "Escola Estadual Jacumaúma, Rua Leonidas de Paula, 251, Centro, Arez/RN, CEP 59170-000" },
           "escola-estadual-professor-gaspar": { nome: "Escola Estadual Professor Gaspar", municipio: "Monte Alegre", endereco: "Praça Vereador Pedro Alves, s/n, Centro, Monte Alegre/RN, CEP 59182-000", telefone: "(84) 3276-3698", etapas: ["Ensino Médio", "Ensino Médio Integral Técnico"], maps: "Escola Estadual Professor Gaspar, Praça Vereador Pedro Alves, s/n, Centro, Monte Alegre/RN, CEP 59182-000" },
           "escola-estadual-jose-alves-aciole": { nome: "Escola Estadual José Alves Aciole", municipio: "Senador Georgino Avelino", endereco: "Rua Santa Luzia, 355, Carnauba, Senador Georgino Avelino/RN, CEP 59168-000", telefone: "(84) 3248-0139", etapas: ["Ensino Médio"], maps: "Escola Estadual José Alves Aciole, Rua Santa Luzia, 355, Carnauba, Senador Georgino Avelino/RN, CEP 59168-000" },
           "escola-estadual-presidente-tancredo-neves": { nome: "Escola Estadual Presidente Tancredo Neves", municipio: "Vila Flor", endereco: "Rua João Felipe de Oliveira, s/n, Centro, Vila Flor/RN, CEP 59192-000", telefone: "(84) 99116-7291", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "Escola Estadual Presidente Tancredo Neves, Rua João Felipe de Oliveira, s/n, Centro, Vila Flor/RN, CEP 59192-000" },
@@ -3686,6 +3689,16 @@
         };
         var ETAPA_ORDER = Object.keys(ETAPA_INFO);
 
+        /* EJA/EJATEC: selo próprio, junto dos selos de etapas,
+           só nas escolas que ofertam a modalidade */
+        var EJA_ICON = '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>';
+        var EJA_INFO = {
+          "EJA Fundamental": "Educação de Jovens e Adultos · Fundamental",
+          "EJA Médio": "Educação de Jovens e Adultos · Médio",
+          "EJA": "Educação de Jovens e Adultos",
+          "EJATEC": "EJA integrada à educação profissional"
+        };
+
         function iconSvg(paths, width) {
           return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
             (width || 2.1) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -3705,6 +3718,7 @@
           if (/Logística/.test(nome)) return iconSvg('<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>');
           if (/Segurança/.test(nome)) return iconSvg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>');
           if (/Administração/.test(nome)) return iconSvg('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>');
+          if (/Meio Ambiente/.test(nome)) return iconSvg('<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>');
           return iconSvg(ETAPA_INFO["Ensino Médio Integral Técnico"].icon);
         }
 
@@ -3802,6 +3816,7 @@
           var etapas = detail.etapas.slice().sort(function (a, b) {
             return ETAPA_ORDER.indexOf(a) - ETAPA_ORDER.indexOf(b);
           });
+          var eja = detail.eja || [];
           var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" +
             encodeURIComponent(detail.maps);
           var telHref = detail.telefone
@@ -3860,6 +3875,15 @@
                         '<span class="etapa-sub">' + esc(info.sub) + "</span>" +
                       "</span>" + ICON_CHECK + "</li>";
                   }).join("") +
+                  eja.map(function (nivel) {
+                    if (!EJA_INFO[nivel]) return "";
+                    return '<li class="etapa etapa--eja">' +
+                      '<span class="etapa-tile">' + iconSvg(EJA_ICON) + "</span>" +
+                      '<span class="etapa-text">' +
+                        '<span class="etapa-name">' + esc(nivel) + "</span>" +
+                        '<span class="etapa-sub">' + esc(EJA_INFO[nivel]) + "</span>" +
+                      "</span>" + ICON_CHECK + "</li>";
+                  }).join("") +
                 "</ul>" +
               "</section>" +
               cursosHtml +
@@ -3903,7 +3927,7 @@
             var lines = [
               detail.nome,
               detail.municipio + "/RN · rede estadual da 2ª DIREC",
-              "Etapas: " + etapas.join(", "),
+              "Etapas: " + etapas.concat(eja).join(", "),
               "Endereço: " + detail.endereco
             ];
             if (detail.telefone) lines.push("Telefone: " + detail.telefone);

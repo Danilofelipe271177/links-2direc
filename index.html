@@ -2432,6 +2432,285 @@
         .cal-next { padding: 14px 13px; gap: 11px; }
       }
 
+      /* ---------- Calendário interno: acabamento premium + rolagem ----------
+         Só #viewCalendar. Banner na mesma família do card amarelo da
+         principal; linha do tempo que se desenha conforme rola
+         (--cal-p, 0..1, via JS) e cards em cascata ao entrar na tela.
+         Sem JS / sem IntersectionObserver / movimento reduzido:
+         tudo nasce visível e a linha nasce completa (--cal-p: 1). */
+      #viewCalendar .news-hero { padding-bottom: 30px; }
+      #viewCalendar .news-hero::before {
+        content: ""; position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+        background-size: 24px 24px;
+        mask-image: linear-gradient(115deg, transparent 34%, #000 88%);
+        -webkit-mask-image: linear-gradient(115deg, transparent 34%, #000 88%);
+        pointer-events: none;
+      }
+      #viewCalendar .news-body { padding-top: 24px; }
+
+      /* Banner do próximo prazo: amarelo premium, grade de dias e
+         contagem em caixa azul-marinho, como o card da principal. */
+      #viewCalendar .cal-next {
+        position: relative; overflow: hidden;
+        gap: 16px; padding: 19px 18px;
+        border-radius: 24px;
+        color: var(--navy-deep);
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.38), transparent 58%),
+          radial-gradient(230px 140px at 90% -25%, rgba(255, 255, 255, 0.55), transparent 65%),
+          radial-gradient(260px 180px at 6% 118%, rgba(240, 180, 0, 0.45), transparent 65%),
+          linear-gradient(135deg, #ffe45c 0%, var(--yellow) 52%, #f0c400 100%);
+        border: 1.5px solid rgba(16, 21, 74, 0.38);
+        box-shadow: 0 18px 38px rgba(214, 164, 0, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      }
+      #viewCalendar .cal-next::before {
+        content: ""; position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(23, 30, 99, 0.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 30, 99, 0.09) 1px, transparent 1px);
+        background-size: 22px 22px;
+        mask-image: linear-gradient(100deg, transparent 42%, #000 92%);
+        -webkit-mask-image: linear-gradient(100deg, transparent 42%, #000 92%);
+        pointer-events: none;
+      }
+      #viewCalendar .cal-next-text,
+      #viewCalendar .cal-next .cal-count { position: relative; z-index: 1; }
+      #viewCalendar .cal-next .cal-eyebrow {
+        display: inline-flex; align-items: center;
+        margin-bottom: 7px; padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--navy); color: var(--yellow);
+        font-size: 0.62rem; letter-spacing: 0.11em;
+        box-shadow: 0 6px 14px rgba(23, 30, 99, 0.3);
+      }
+      #viewCalendar .cal-next-title {
+        font-size: 1.14rem; letter-spacing: -0.015em; line-height: 1.25;
+      }
+      #viewCalendar .cal-next-sub { margin-top: 4px; color: #343a6e; font-weight: 600; }
+      #viewCalendar .cal-next .cal-count {
+        width: 76px; padding: 11px 6px 9px;
+        border-radius: 18px;
+        background: linear-gradient(160deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border: 1.5px solid rgba(16, 21, 74, 0.6);
+        box-shadow: 0 12px 24px rgba(23, 30, 99, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      #viewCalendar .cal-next .cal-count strong { font-size: 1.72rem; color: var(--yellow); }
+      #viewCalendar .cal-next .cal-count span { color: #e8eaff; font-size: 0.6rem; }
+      #viewCalendar .cal-next .cal-count--today strong { font-size: 1.12rem; }
+
+      /* Cabeçalhos de categoria mais fortes */
+      #viewCalendar .cal-group { margin-top: 34px; }
+      #viewCalendar .cal-group:first-of-type { margin-top: 28px; }
+      #viewCalendar .cal-group h3 {
+        gap: 11px; margin-bottom: 16px;
+        font-size: 1.06rem; letter-spacing: -0.015em;
+      }
+      #viewCalendar .cal-group h3::after {
+        min-width: 22px; height: 4px; border-radius: 4px;
+        background: linear-gradient(90deg, var(--yellow), rgba(255, 212, 0, 0));
+        transform-origin: left center;
+      }
+      #viewCalendar .cal-group-icon {
+        width: 39px; height: 39px; border-radius: 13px;
+        background: linear-gradient(150deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        color: var(--yellow);
+        box-shadow: 0 9px 20px rgba(23, 30, 99, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      #viewCalendar .cal-group-icon svg { width: 19px; height: 19px; }
+      .cal-group-count {
+        flex: none;
+        padding: 3px 9px; border-radius: 999px;
+        background: #fff; border: 1.5px solid var(--line);
+        color: var(--muted);
+        font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+
+      /* Linha do tempo: trilho pálido + preenchimento amarelo que
+         se desenha com a rolagem, com brilho na ponta. */
+      #viewCalendar .cal-timeline { gap: 14px; --cal-p: 1; }
+      #viewCalendar .cal-timeline::before {
+        background: #eadfc0;
+      }
+      #viewCalendar .cal-timeline::after {
+        content: "";
+        position: absolute;
+        left: 6px; top: 10px; bottom: 10px;
+        width: 3px; border-radius: 3px;
+        background: linear-gradient(180deg, #f0b400, var(--yellow));
+        box-shadow: 0 3px 12px rgba(240, 180, 0, 0.55);
+        transform: scaleY(var(--cal-p, 1));
+        transform-origin: top center;
+        pointer-events: none;
+      }
+      #viewCalendar.cal-motion .cal-timeline::after {
+        transition: transform 110ms linear;
+        will-change: transform;
+      }
+      #viewCalendar .cal-item::before {
+        z-index: 1;
+        transition: background 320ms ease, border-color 320ms ease,
+          transform 520ms var(--spring);
+      }
+      #viewCalendar .cal-item.is-passed::before {
+        background: var(--yellow); border-color: var(--navy);
+      }
+      #viewCalendar .cal-item--now::before {
+        background: var(--yellow); border-color: var(--navy);
+        box-shadow: 0 0 0 5px rgba(255, 212, 0, 0.35);
+      }
+
+      /* Cards, selos e ações */
+      #viewCalendar .cal-card {
+        padding: 17px 17px 16px;
+        border-color: #eee3c2; border-radius: 21px;
+        box-shadow: 0 2px 0 rgba(23, 30, 99, 0.05),
+          0 14px 30px rgba(23, 30, 99, 0.09);
+        transition: transform 320ms var(--ease-out),
+          box-shadow 320ms ease, border-color 320ms ease;
+      }
+      @media (hover: hover) {
+        #viewCalendar .cal-card:hover {
+          transform: translateY(-3px);
+          border-color: #e3cf8a;
+          box-shadow: 0 4px 0 rgba(23, 30, 99, 0.05),
+            0 20px 38px rgba(23, 30, 99, 0.14);
+        }
+      }
+      #viewCalendar .cal-item--now .cal-card {
+        background: linear-gradient(160deg, #fffdf2, #fff6cf);
+        border-color: #d9a800;
+        box-shadow: 0 2px 0 rgba(217, 168, 0, 0.18),
+          0 16px 34px rgba(214, 164, 0, 0.22);
+      }
+      #viewCalendar .cal-meta { gap: 7px 8px; margin-bottom: 9px; }
+      #viewCalendar .cal-date {
+        padding: 5px 11px;
+        background: linear-gradient(150deg, #fff8d6, var(--yellow-soft));
+        border: 1px solid rgba(217, 168, 0, 0.45);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        font-size: 0.79rem;
+      }
+      #viewCalendar .cal-when {
+        padding: 4px 9px; border-radius: 999px;
+        background: #fff; border: 1.5px solid var(--line);
+        color: var(--navy-2); font-size: 0.72rem;
+        font-variant-numeric: tabular-nums;
+      }
+      #viewCalendar .cal-now-badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 10px;
+        background: var(--navy); color: var(--yellow);
+        box-shadow: 0 6px 14px rgba(23, 30, 99, 0.3);
+      }
+      #viewCalendar .cal-now-badge::before {
+        content: ""; width: 6px; height: 6px; border-radius: 50%;
+        background: var(--yellow);
+        animation: cal-now-pulse 1.8s ease-in-out infinite;
+      }
+      @keyframes cal-now-pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.72); }
+      }
+      #viewCalendar .cal-card h4 { font-size: 1rem; letter-spacing: -0.01em; }
+      #viewCalendar .cal-card p {
+        margin-top: 7px; font-size: 0.88rem; line-height: 1.6; color: #3f4670;
+      }
+      #viewCalendar .cal-link {
+        position: relative; overflow: hidden;
+        min-height: 44px; margin-top: 14px; padding: 11px 18px;
+        background: linear-gradient(150deg, #ffe45c, var(--yellow) 58%, #f0c400);
+        border: 1.5px solid rgba(16, 21, 74, 0.22);
+        box-shadow: 0 10px 22px rgba(214, 164, 0, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        transition: transform 260ms var(--spring), box-shadow 260ms ease;
+      }
+      #viewCalendar .cal-link::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(105deg, transparent 32%,
+          rgba(255, 255, 255, 0.55) 50%, transparent 68%);
+        transform: translateX(-130%);
+        transition: transform 620ms var(--ease-out);
+        pointer-events: none;
+      }
+      #viewCalendar .cal-link svg { transition: transform 300ms var(--spring); }
+      @media (hover: hover) {
+        #viewCalendar .cal-link:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 14px 28px rgba(214, 164, 0, 0.42),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+        #viewCalendar .cal-link:hover::after { transform: translateX(130%); }
+        #viewCalendar .cal-link:hover svg { transform: translate(2px, -2px); }
+      }
+      #viewCalendar .cal-link:active { transform: scale(0.96); transition-duration: 90ms; }
+      #viewCalendar .cal-link:focus-visible {
+        outline: 3px solid var(--navy); outline-offset: 3px;
+      }
+      #viewCalendar .cal-source-note {
+        margin-top: 32px; padding: 15px 16px;
+        background: #fff; border: 1.5px solid var(--line);
+        border-radius: 18px; text-align: left;
+        box-shadow: var(--card-shadow);
+      }
+      #viewCalendar .cal-source-note a { color: var(--navy-2); font-weight: 800; }
+
+      /* Cascata de entrada: só existe com .cal-motion (JS + observer
+         + sem movimento reduzido). O estado padrão é visível. */
+      #viewCalendar.cal-motion .cal-next,
+      #viewCalendar.cal-motion .cal-group h3,
+      #viewCalendar.cal-motion .cal-item {
+        transition: opacity 640ms var(--ease-out),
+          transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #viewCalendar.cal-motion .cal-pending { opacity: 0; will-change: opacity, transform; }
+      #viewCalendar.cal-motion .cal-next.cal-pending { transform: translateY(22px) scale(0.985); }
+      #viewCalendar.cal-motion .cal-group h3.cal-pending { transform: translateX(-16px); }
+      #viewCalendar.cal-motion .cal-group h3.cal-pending::after { transform: scaleX(0); }
+      #viewCalendar.cal-motion .cal-group h3::after {
+        transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+      }
+      #viewCalendar.cal-motion .cal-item.cal-pending {
+        transform: translateY(28px) scale(0.985);
+      }
+      #viewCalendar.cal-motion .cal-item.cal-pending::before { transform: scale(0); }
+      #viewCalendar.cal-motion .cal-in { opacity: 1; transform: none; }
+      #viewCalendar.cal-motion .cal-next.cal-in .cal-count {
+        animation: cal-count-pop 620ms var(--spring) 220ms both;
+      }
+      @keyframes cal-count-pop {
+        from { transform: scale(0.8); }
+        to { transform: scale(1); }
+      }
+      @media (max-width: 380px) {
+        #viewCalendar .cal-next { gap: 12px; padding: 16px 14px; border-radius: 21px; }
+        #viewCalendar .cal-next-title { font-size: 1.04rem; }
+        #viewCalendar .cal-next .cal-count { width: 66px; padding: 9px 5px 8px; }
+        #viewCalendar .cal-next .cal-count strong { font-size: 1.45rem; }
+        #viewCalendar .cal-group h3 { font-size: 1rem; gap: 9px; }
+        #viewCalendar .cal-group-icon { width: 36px; height: 36px; border-radius: 12px; }
+        #viewCalendar .cal-card { padding: 15px 14px 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #viewCalendar .cal-pending {
+          opacity: 1 !important; transform: none !important;
+        }
+        #viewCalendar .cal-timeline { --cal-p: 1 !important; }
+        #viewCalendar .cal-now-badge::before { animation: none; }
+        #viewCalendar .cal-card:hover,
+        #viewCalendar .cal-link:hover { transform: none; }
+      }
+      @media print {
+        #viewCalendar .cal-pending { opacity: 1 !important; transform: none !important; }
+        #viewCalendar .cal-timeline { --cal-p: 1 !important; }
+      }
+
       /* ---------- Toast do botão Ligar (desktop sem discador) ---------- */
       .call-toast {
         position: fixed;
@@ -6434,6 +6713,100 @@
         var lastRenderedDay = null;
         var currentNext = null;
 
+        /* Animação de rolagem do calendário interno. Só liga com
+           IntersectionObserver e sem prefers-reduced-motion; sem
+           isso, nenhum elemento ganha estado oculto e a linha do
+           tempo fica completa (padrão do CSS). */
+        var calView = document.getElementById("viewCalendar");
+        var calReduced = !!(window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        var calObserver = null;
+        var calTimelines = [];
+        var calItems = [];
+        var calScrollQueued = false;
+        var calScrollBound = false;
+
+        function setupCalendarMotion() {
+          if (!calView || calReduced || !("IntersectionObserver" in window)) return;
+          try {
+            calView.classList.add("cal-motion");
+            if (calObserver) calObserver.disconnect();
+            calTimelines = Array.prototype.slice.call(
+              calView.querySelectorAll(".cal-timeline"));
+            calItems = Array.prototype.slice.call(
+              calView.querySelectorAll(".cal-item"));
+            calObserver = new IntersectionObserver(function (entries) {
+              /* Abrir o calendário não gera scroll: sem isto, a linha
+                 ficaria completa até a primeira rolagem. */
+              queueCalProgress();
+              var batch = 0;
+              entries.forEach(function (entry) {
+                var past = entry.boundingClientRect.top < 0;
+                if (!entry.isIntersecting && !past) return;
+                var el = entry.target;
+                /* Cascata suave só para quem entra pela rolagem;
+                   quem já ficou acima aparece de imediato. */
+                el.style.transitionDelay = past
+                  ? "0ms"
+                  : Math.min(batch * 70, 280) + "ms";
+                batch++;
+                el.classList.remove("cal-pending");
+                el.classList.add("cal-in");
+                calObserver.unobserve(el);
+                setTimeout(function () { el.style.transitionDelay = ""; }, 1200);
+              });
+            }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+            Array.prototype.forEach.call(
+              calView.querySelectorAll(".cal-next, .cal-group h3, .cal-item"),
+              function (el) {
+                el.classList.add("cal-pending");
+                calObserver.observe(el);
+              });
+            if (!calScrollBound) {
+              calScrollBound = true;
+              window.addEventListener("scroll", queueCalProgress, { passive: true });
+              window.addEventListener("resize", queueCalProgress);
+              /* Teclado: focar um link dentro de card pendente o revela. */
+              calView.addEventListener("focusin", function (e) {
+                var el = e.target && e.target.closest
+                  ? e.target.closest(".cal-pending") : null;
+                if (el) {
+                  el.classList.remove("cal-pending");
+                  el.classList.add("cal-in");
+                }
+              });
+            }
+            queueCalProgress();
+          } catch (err) {
+            calView.classList.remove("cal-motion");
+          }
+        }
+
+        function queueCalProgress() {
+          if (calScrollQueued) return;
+          calScrollQueued = true;
+          requestAnimationFrame(updateCalProgress);
+        }
+
+        /* Desenha a linha amarela até a altura de leitura (62% da
+           tela) e acende os nós já passados. Só transform/classes. */
+        function updateCalProgress() {
+          calScrollQueued = false;
+          if (!calView || calView.hidden) return;
+          var trigger = window.innerHeight * 0.62;
+          calTimelines.forEach(function (tl) {
+            var rect = tl.getBoundingClientRect();
+            if (rect.height <= 0) return;
+            var p = (trigger - rect.top) / rect.height;
+            p = Math.max(0, Math.min(1, p));
+            tl.style.setProperty("--cal-p", p.toFixed(4));
+          });
+          calItems.forEach(function (item) {
+            var rect = item.getBoundingClientRect();
+            item.classList.toggle("is-passed", rect.top + 24 <= trigger);
+          });
+        }
+
         function render() {
           var todayNum = dayNumber(todayLocal());
           lastRenderedDay = todayNum;
@@ -6504,6 +6877,8 @@
                   '<span class="cal-group-icon" aria-hidden="true">' +
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + group.icon + "</svg>" +
                   "</span>" + esc(group.label) +
+                  '<span class="cal-group-count">' + items.length +
+                    (items.length === 1 ? " item" : " itens") + "</span>" +
                 "</h3>" +
                 '<ul class="cal-timeline">';
               items.forEach(function (item) {
@@ -6536,6 +6911,8 @@
             });
             groupsBox.innerHTML = html;
           }
+
+          setupCalendarMotion();
         }
 
         render();

@@ -416,40 +416,135 @@
       .arrow svg { width: 17px; height: 17px; }
       .link-card:hover .arrow { transform: translateX(4px); background: var(--yellow-soft); }
 
-      /* Destaque principal: borda gradiente animada */
-      .link-card--featured {
+      /* ---------- Cards premium (Site e Calendário) ----------
+         Mesma família visual do card "Ver no mapa": o Site fica no
+         gradiente azul-marinho rico com peças amarelas; o Calendário
+         usa esta base e depois inverte para o amarelo premium (ver
+         bloco "Calendário amarelo premium" mais abaixo). Textura
+         temática discreta à direita, ícone grande em squircle, selo
+         pill e seta em círculo. O véu à esquerda garante que o
+         texto nunca compita com a arte. */
+      .link-card--featured,
+      .link-card--calendar {
+        gap: 12px;
+        min-height: 92px;
+        padding: 16px;
         background:
-          linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep)) padding-box,
-          conic-gradient(from var(--angle, 0deg), var(--yellow), #2b4acb, #fff2a8, var(--yellow)) border-box;
-        border: 2px solid transparent;
+          linear-gradient(90deg, rgba(16, 21, 74, 0.55), transparent 62%),
+          radial-gradient(220px 130px at 88% -20%, rgba(255, 212, 0, 0.28), transparent 65%),
+          radial-gradient(260px 180px at 8% 115%, rgba(64, 120, 255, 0.4), transparent 65%),
+          linear-gradient(135deg, #27359e 0%, var(--navy) 52%, var(--navy-deep) 100%);
+        border: 1.5px solid rgba(255, 212, 0, 0.65);
+        border-radius: 22px;
+        box-shadow: 0 16px 34px rgba(23, 30, 99, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
         color: #fff;
-        min-height: 84px;
-        box-shadow: 0 14px 30px rgba(23, 30, 99, 0.32);
-        animation: border-spin 6s linear infinite;
       }
-      @property --angle {
-        syntax: "<angle>";
-        initial-value: 0deg;
-        inherits: false;
+      .link-card--featured:hover,
+      .link-card--calendar:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 212, 0, 0.85);
+        box-shadow: 0 20px 40px rgba(23, 30, 99, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
       }
-      @keyframes border-spin { to { --angle: 360deg; } }
-      .link-card--featured .link-sub { color: #c9cff5; }
-      .link-card--featured .arrow { background: rgba(255, 255, 255, 0.14); color: var(--yellow); }
-      .link-card--featured:hover .arrow { background: var(--yellow); color: var(--navy-deep); }
-      .badge {
-        font-size: 0.62rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        background: var(--yellow);
+      /* Textura temática sutil, concentrada à direita */
+      .link-card--featured::before,
+      .link-card--calendar::before {
+        content: "";
+        position: absolute; inset: 0;
+        mask-image: linear-gradient(100deg, transparent 34%, #000 80%);
+        -webkit-mask-image: linear-gradient(100deg, transparent 34%, #000 80%);
+        pointer-events: none;
+      }
+      /* Site: pontilhado de rede/orbe */
+      .link-card--featured::before {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.3px);
+        background-size: 18px 18px;
+      }
+      /* Calendário: grade de dias */
+      .link-card--calendar::before {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      /* Arte decorativa temática (engrenagem da marca / dias) */
+      .premium-art {
+        position: absolute; right: -6px; top: 50%;
+        width: 168px; height: 112px;
+        transform: translateY(-50%);
+        opacity: 0.9; pointer-events: none;
+        mask-image: linear-gradient(90deg, transparent, #000 42%);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%);
+      }
+      .premium-art--calendar { height: 148px; }
+      .link-card--featured .tile,
+      .link-card--calendar .tile {
+        z-index: 1;
+        width: 54px; height: 54px; border-radius: 17px;
+        background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400);
         color: var(--navy-deep);
-        padding: 3px 8px;
-        border-radius: 999px;
-        animation: badge-pulse 3s ease-in-out infinite;
+        box-shadow: 0 10px 22px rgba(255, 212, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
       }
-      @keyframes badge-pulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.07); }
+      .link-card--featured .tile svg,
+      .link-card--calendar .tile svg { width: 28px; height: 28px; }
+      /* Anel discreto ao redor do squircle (sem pulso: brilho contido) */
+      .link-card--featured .tile::after,
+      .link-card--calendar .tile::after {
+        content: ""; position: absolute; inset: -5px;
+        border-radius: 21px;
+        border: 2px solid rgba(255, 212, 0, 0.45);
+        pointer-events: none;
+        transition: inset 280ms var(--spring), border-color 220ms ease;
+      }
+      .link-card--featured:hover .tile,
+      .link-card--calendar:hover .tile { transform: rotate(-3deg) scale(1.05); }
+      .link-card--featured:hover .tile::after,
+      .link-card--calendar:hover .tile::after { inset: -7px; border-color: rgba(255, 212, 0, 0.75); }
+      .link-card--featured .link-text,
+      .link-card--calendar .link-text { position: relative; z-index: 1; }
+      .link-card--featured .link-title,
+      .link-card--calendar .link-title {
+        flex-wrap: wrap; row-gap: 5px; column-gap: 7px;
+        font-size: clamp(0.94rem, 4.2vw, 1.05rem);
+        font-weight: 800; letter-spacing: -0.01em;
+      }
+      .link-card--featured .link-sub,
+      .link-card--calendar .link-sub { color: #d6dbff; }
+      .link-card--featured .arrow,
+      .link-card--calendar .arrow {
+        position: relative; z-index: 1;
+        width: 36px; height: 36px;
+        background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400);
+        color: var(--navy-deep);
+        box-shadow: 0 8px 18px rgba(255, 212, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+      .link-card--featured:hover .arrow,
+      .link-card--calendar:hover .arrow {
+        background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400);
+        color: var(--navy-deep);
+      }
+      /* Selo pill no mesmo estilo do "41 escolas • 12 municípios" */
+      .badge,
+      .cal-state-pill {
+        display: inline-flex; align-items: center;
+        padding: 3px 9px; border-radius: 999px;
+        background: rgba(255, 212, 0, 0.16);
+        border: 1px solid rgba(255, 212, 0, 0.55);
+        color: var(--yellow);
+        font-size: 0.64rem; font-weight: 800;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        line-height: 1.35; white-space: nowrap;
+      }
+      @media (max-width: 380px) {
+        .link-card--featured { gap: 11px; padding: 14px; min-height: 86px; }
+        .link-card--featured .tile { width: 50px; height: 50px; border-radius: 16px; }
+        .link-card--featured .tile svg { width: 26px; height: 26px; }
+        .link-card--featured .arrow { width: 33px; height: 33px; }
+        .premium-art { width: 140px; opacity: 0.7; }
+        .badge, .cal-state-pill { font-size: 0.6rem; padding: 2px 8px; }
       }
 
       /* ---------- Links rápidos do professor ---------- */
@@ -1446,7 +1541,13 @@
         margin-bottom: 14px;
         background: var(--yellow-soft);
       }
-      /* Fixada em destaque */
+      /* Fixada em destaque: borda gradiente animada */
+      @property --angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+      @keyframes border-spin { to { --angle: 360deg; } }
       .post-card--pinned {
         background:
           linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep)) padding-box,
@@ -1963,16 +2064,135 @@
         .school-share-btn { padding: 9px 13px; }
       }
 
-      /* ---------- Calendário e prazos ---------- */
+      /* ---------- Calendário e prazos ----------
+         Card premium AMARELO (decisão do usuário): mesmo acabamento
+         da família "Ver no mapa"/Site, invertido — fundo amarelo
+         rico, texto e peças em azul-marinho. Ícone + texto à
+         esquerda; à direita, a contagem regressiva em caixa
+         azul-marinho e, abaixo dela, a seta em círculo
+         azul-marinho. A grade organiza as duas fileiras sem
+         espremer o título nem a data. */
       .link-card--calendar {
-        background: linear-gradient(140deg, #fffdf4, #fff6d8);
-        border-color: #ecd97a;
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) 62px;
+        grid-template-rows: auto auto;
+        gap: 10px 12px;
+        align-items: center;
+        padding: 15px 16px;
       }
-      .link-card--calendar:hover { border-color: #d9a800; }
-      /* A caixa de contagem faz o papel da seta neste card */
-      .link-card--calendar .arrow { display: none; }
-      .link-card--calendar { gap: 12px; }
-      .link-card--calendar .cal-eyebrow { letter-spacing: 0.09em; }
+      .link-card--calendar .tile {
+        grid-column: 1; grid-row: 1 / span 2;
+        justify-self: center;
+        width: 52px; height: 52px; border-radius: 16px;
+      }
+      .link-card--calendar .tile svg { width: 27px; height: 27px; }
+      .link-card--calendar .link-text { grid-column: 2; grid-row: 1 / span 2; }
+      .link-card--calendar .link-title { line-height: 1.22; }
+      .link-card--calendar .link-sub { margin-top: 2px; font-size: 0.83rem; line-height: 1.38; }
+      .cal-eyebrow-row {
+        display: flex; flex-wrap: wrap; align-items: center;
+        gap: 5px 7px; margin-bottom: 5px;
+      }
+      .link-card--calendar .cal-eyebrow {
+        margin-bottom: 0;
+        color: var(--yellow);
+        letter-spacing: 0.1em;
+        line-height: 1.2;
+      }
+      .link-card--calendar .cal-count {
+        grid-column: 3; grid-row: 1;
+        position: relative; z-index: 1;
+        width: auto; padding: 8px 4px 7px;
+        background: rgba(255, 212, 0, 0.14);
+        border: 1.5px solid rgba(255, 212, 0, 0.55);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      .link-card--calendar .cal-count strong { font-size: 1.55rem; }
+      .link-card--calendar .cal-count span { color: #ffe9a8; font-size: 0.56rem; letter-spacing: 0.05em; }
+      .link-card--calendar .cal-count--today strong { font-size: 1.05rem; }
+      .link-card--calendar .arrow {
+        grid-column: 3; grid-row: 2;
+        justify-self: center;
+        width: 34px; height: 34px;
+      }
+      @media (max-width: 380px) {
+        .link-card--calendar {
+          grid-template-columns: 46px minmax(0, 1fr) 58px;
+          gap: 9px 10px; padding: 14px;
+        }
+        .link-card--calendar .tile { width: 46px; height: 46px; border-radius: 15px; }
+        .link-card--calendar .tile svg { width: 24px; height: 24px; }
+        .link-card--calendar .link-sub { font-size: 0.8rem; }
+        .link-card--calendar .cal-eyebrow { font-size: 0.58rem; letter-spacing: 0.08em; }
+        .link-card--calendar .cal-count strong { font-size: 1.35rem; }
+        .link-card--calendar .arrow { width: 32px; height: 32px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .link-card--featured:hover,
+        .link-card--calendar:hover { transform: none; }
+        .link-card--featured .tile::after,
+        .link-card--calendar .tile::after { transition: none; }
+      }
+      /* Calendário amarelo premium: sobrescreve a base azul-marinho
+         compartilhada com o card do Site (que fica intacto).
+         Contraste sobre o amarelo: título/ícone azul-marinho
+         profundo (>10:1), subtítulo #343a6e (>6,4:1), eyebrow
+         #5c4a00 (>5,2:1); número amarelo sobre caixa azul-marinho
+         (>10:1). */
+      .link-card--calendar {
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.38), transparent 58%),
+          radial-gradient(220px 130px at 88% -20%, rgba(255, 255, 255, 0.55), transparent 65%),
+          radial-gradient(260px 180px at 8% 115%, rgba(240, 180, 0, 0.45), transparent 65%),
+          linear-gradient(135deg, #ffe45c 0%, var(--yellow) 52%, #f0c400 100%);
+        border-color: rgba(16, 21, 74, 0.38);
+        box-shadow: 0 16px 34px rgba(214, 164, 0, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        color: var(--navy-deep);
+      }
+      .link-card--calendar:hover {
+        border-color: rgba(16, 21, 74, 0.55);
+        box-shadow: 0 20px 40px rgba(214, 164, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      }
+      .link-card--calendar:focus-visible { outline-color: var(--navy); }
+      /* Grade de dias em azul-marinho translúcido sobre o amarelo */
+      .link-card--calendar::before {
+        background-image:
+          linear-gradient(rgba(23, 30, 99, 0.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 30, 99, 0.09) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .link-card--calendar .tile {
+        background: linear-gradient(150deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        color: var(--yellow);
+        box-shadow: 0 10px 22px rgba(23, 30, 99, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      .link-card--calendar .tile::after { border-color: rgba(23, 30, 99, 0.35); }
+      .link-card--calendar:hover .tile::after { border-color: rgba(23, 30, 99, 0.6); }
+      .link-card--calendar .link-sub { color: #343a6e; }
+      .link-card--calendar .cal-eyebrow { color: #5c4a00; }
+      .link-card--calendar .cal-state-pill {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--yellow);
+      }
+      .link-card--calendar .cal-count {
+        background: linear-gradient(160deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border: 1.5px solid rgba(16, 21, 74, 0.6);
+        box-shadow: 0 10px 22px rgba(23, 30, 99, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+      .link-card--calendar .cal-count strong { color: var(--yellow); }
+      .link-card--calendar .cal-count span { color: #e8eaff; }
+      .link-card--calendar .arrow,
+      .link-card--calendar:hover .arrow {
+        background: linear-gradient(150deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        color: var(--yellow);
+        box-shadow: 0 8px 18px rgba(23, 30, 99, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
       .cal-eyebrow {
         display: block;
         font-size: 0.64rem;
@@ -2915,6 +3135,14 @@
         <ul class="links">
           <li class="rise">
             <a class="link-card link-card--featured" href="#noticias" aria-label="Site da 2ª DIREC — abrir notícias, avisos e informações oficiais">
+              <svg class="premium-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
+                <circle cx="130" cy="56" r="44" stroke="rgba(255,255,255,0.14)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+                <use href="#gear" x="92" y="-14" width="112" height="112" color="rgba(255,212,0,0.15)"/>
+                <g fill="rgba(255,255,255,0.5)">
+                  <circle cx="52" cy="26" r="2.2"/><circle cx="74" cy="88" r="2"/><circle cx="38" cy="64" r="1.8"/>
+                </g>
+                <circle cx="82" cy="18" r="3" fill="rgba(255,212,0,0.85)"/>
+              </svg>
               <span class="tile tile--yellow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
               </span>
@@ -2927,11 +3155,25 @@
           </li>
           <li class="rise">
             <a class="link-card link-card--calendar" id="calHomeCard" href="#calendario" aria-label="Calendário e prazos — matrícula, transferência, ano letivo e recessos">
+              <svg class="premium-art premium-art--calendar" viewBox="0 0 168 148" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="calDayDots" width="17" height="17" patternUnits="userSpaceOnUse">
+                    <circle cx="2.5" cy="2.5" r="1.7" fill="rgba(23,30,99,0.2)"/>
+                  </pattern>
+                </defs>
+                <rect x="58" y="6" width="110" height="136" fill="url(#calDayDots)"/>
+                <circle cx="66" cy="118" r="12" stroke="rgba(23,30,99,0.45)" stroke-width="2"/>
+                <circle cx="66" cy="118" r="3.2" fill="rgba(23,30,99,0.75)"/>
+                <circle cx="127" cy="108" r="10" stroke="rgba(23,30,99,0.3)" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>
+              </svg>
               <span class="tile tile--yellow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 16 2 2 4-4"/></svg>
               </span>
               <span class="link-text">
-                <span class="cal-eyebrow">Calendário e prazos</span>
+                <span class="cal-eyebrow-row">
+                  <span class="cal-eyebrow">Calendário e prazos</span>
+                  <span class="cal-state-pill" id="calHomeState" hidden>Próximo prazo</span>
+                </span>
                 <span class="link-title" id="calHomeTitle">Matrícula, transferência e ano letivo</span>
                 <span class="link-sub" id="calHomeSub">Veja as datas oficiais da rede estadual</span>
               </span>
@@ -6199,13 +6441,14 @@
           currentNext = next;
 
           /* Card da página principal */
+          var statePill = document.getElementById("calHomeState");
           if (next && homeTitle) {
             var count = countHtml(next, todayNum);
-            var eyebrow = homeCard.querySelector(".cal-eyebrow");
-            if (eyebrow) {
-              eyebrow.textContent = next.state === "andamento"
-                ? "Calendário e prazos · em andamento"
-                : "Calendário e prazos · próximo prazo";
+            if (statePill) {
+              statePill.textContent = next.state === "andamento"
+                ? "Em andamento"
+                : "Próximo prazo";
+              statePill.hidden = false;
             }
             homeTitle.textContent = next.item.curto || next.item.titulo;
             homeSub.textContent = nextSub(next);
@@ -6219,6 +6462,7 @@
               (count.today ? ", " + count.label : ", faltam " + count.num + " " + count.label));
           } else if (homeCount) {
             homeCount.hidden = true;
+            if (statePill) statePill.hidden = true;
           }
 
           /* Banner do próximo prazo na página interna */

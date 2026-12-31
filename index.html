@@ -517,16 +517,35 @@
       }
       .link-card--featured .link-sub,
       .link-card--calendar .link-sub { color: #d6dbff; }
-      /* Título longo do card de notícias: selo OFICIAL em linha
-         própria acima (como o eyebrow do calendário) e título em
-         duas linhas equilibradas, sem órfã, em 390px e 360px. */
-      .featured-badge-row { display: flex; margin-bottom: 6px; }
+      /* Card de notícias (opção A): título maior em duas linhas
+         limpas, subtítulo curto embaixo e selo OFICIAL pequeno no
+         canto superior direito — sem linha própria empurrando o
+         título. A seta desce para o canto inferior direito, na
+         mesma coluna do selo, e o card fica mais baixo. */
+      .link-card--featured { padding: 14px 16px; min-height: 88px; }
       .link-card--featured .link-title {
         display: block;
-        font-size: clamp(0.94rem, 4.35vw, 1.06rem);
-        line-height: 1.27;
-        text-wrap: balance;
+        font-size: clamp(1rem, 4.55vw, 1.13rem);
+        line-height: 1.22;
+        letter-spacing: -0.015em;
       }
+      .featured-title-line { display: block; }
+      .link-card--featured .link-sub {
+        margin-top: 4px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #c9cff5;
+      }
+      .link-card--featured .featured-badge {
+        position: absolute;
+        top: 9px; right: 14px;
+        z-index: 2;
+        padding: 2px 8px;
+        background: rgba(16, 21, 74, 0.72);
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+      }
+      .link-card--featured .arrow { align-self: flex-end; }
       .link-card--featured .arrow,
       .link-card--calendar .arrow {
         position: relative; z-index: 1;
@@ -554,7 +573,8 @@
         line-height: 1.35; white-space: nowrap;
       }
       @media (max-width: 380px) {
-        .link-card--featured { gap: 11px; padding: 14px; min-height: 86px; }
+        .link-card--featured { gap: 11px; padding: 13px 14px; min-height: 84px; }
+        .link-card--featured .featured-badge { top: 8px; right: 12px; font-size: 0.56rem; padding: 2px 7px; }
         .link-card--featured .tile { width: 50px; height: 50px; border-radius: 16px; }
         .link-card--featured .tile svg { width: 26px; height: 26px; }
         .link-card--featured .arrow { width: 33px; height: 33px; }
@@ -3441,9 +3461,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
               </span>
               <span class="link-text">
-                <span class="featured-badge-row"><span class="badge">Oficial</span></span>
-                <span class="link-title">Notícias, avisos e informações oficiais</span>
+                <span class="link-title"><span class="featured-title-line">Notícias, avisos e</span><span class="featured-title-line">informações oficiais</span></span>
+                <span class="link-sub">Publicações da 2ª DIREC</span>
               </span>
+              <span class="badge featured-badge">Oficial</span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
           </li>

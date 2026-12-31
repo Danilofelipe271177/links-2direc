@@ -297,14 +297,14 @@
         gap: 5px;
         /* Rótulo inteiro numa linha só: a fonte acompanha a largura
            da tela para "12 municípios atendidos" caber sem corte. */
-        font-size: clamp(0.66rem, 2.9vw, 0.76rem);
+        font-size: clamp(0.69rem, 2.9vw, 0.76rem);
         font-weight: 600;
-        letter-spacing: -0.015em;
+        letter-spacing: -0.03em;
         white-space: nowrap;
         color: #fff;
         background: rgba(255, 255, 255, 0.1);
         border: 1px solid rgba(255, 255, 255, 0.22);
-        padding: 8px clamp(6px, 2vw, 12px);
+        padding: 8px clamp(4px, 2vw, 12px);
         border-radius: 999px;
         animation: hero-rise 620ms var(--spring) both;
       }
@@ -540,10 +540,10 @@
         position: absolute;
         top: 9px; right: 14px;
         z-index: 2;
-        padding: 2px 8px;
+        padding: 2px 7px;
         background: rgba(16, 21, 74, 0.72);
-        font-size: 0.58rem;
-        letter-spacing: 0.1em;
+        font-size: 0.69rem;
+        letter-spacing: 0.06em;
       }
       .link-card--featured .arrow { align-self: flex-end; }
       .link-card--featured .arrow,
@@ -568,18 +568,18 @@
         background: rgba(255, 212, 0, 0.16);
         border: 1px solid rgba(255, 212, 0, 0.55);
         color: var(--yellow);
-        font-size: 0.64rem; font-weight: 800;
-        letter-spacing: 0.08em; text-transform: uppercase;
+        font-size: 0.69rem; font-weight: 800;
+        letter-spacing: 0.06em; text-transform: uppercase;
         line-height: 1.35; white-space: nowrap;
       }
       @media (max-width: 380px) {
         .link-card--featured { gap: 11px; padding: 13px 14px; min-height: 84px; }
-        .link-card--featured .featured-badge { top: 8px; right: 12px; font-size: 0.56rem; padding: 2px 7px; }
+        .link-card--featured .featured-badge { top: 8px; right: 12px; padding: 2px 7px; }
         .link-card--featured .tile { width: 50px; height: 50px; border-radius: 16px; }
         .link-card--featured .tile svg { width: 26px; height: 26px; }
         .link-card--featured .arrow { width: 33px; height: 33px; }
         .premium-art { width: 140px; opacity: 0.7; }
-        .badge, .cal-state-pill { font-size: 0.6rem; padding: 2px 8px; }
+        .badge, .cal-state-pill { padding: 2px 8px; }
       }
 
       /* ---------- Banner Matrícula e transferência 2027 ----------
@@ -888,7 +888,7 @@
       }
       .teacher-sub {
         max-width: 100%;
-        font-size: clamp(0.66rem, 3.1cqi, 0.72rem);
+        font-size: clamp(0.69rem, 3.1cqi, 0.72rem);
         font-weight: 600;
         line-height: 1.3;
         color: var(--muted);
@@ -1150,7 +1150,7 @@
         appearance: none;
       }
       .school-search input::-webkit-search-cancel-button { display: none; }
-      .school-search input::placeholder { color: #7a81a8; }
+      .school-search input::placeholder { color: #5b6285; opacity: 1; }
       .school-search input:focus {
         border-color: var(--navy-2);
         box-shadow: 0 10px 24px rgba(23, 30, 99, 0.14);
@@ -1207,7 +1207,7 @@
         padding: 0 5px; border-radius: 999px;
         background: var(--navy); color: #fff;
         border: 2px solid #fff;
-        font-size: 0.66rem; font-weight: 800; line-height: 1;
+        font-size: 0.69rem; font-weight: 800; line-height: 1;
         font-variant-numeric: tabular-nums;
         pointer-events: none;
       }
@@ -1340,7 +1340,7 @@
       .result-badge {
         display: inline-flex; align-items: center;
         padding: 2.5px 8px; border-radius: 999px;
-        font-size: 0.68rem; font-weight: 800; line-height: 1.35;
+        font-size: 0.69rem; font-weight: 800; line-height: 1.35;
         border: 1px solid transparent; white-space: nowrap;
       }
       .result-badge--fi { background: #e7f7ee; border-color: #bfe8d2; color: #0b5c33; }
@@ -1678,7 +1678,7 @@
         box-shadow: var(--card-shadow);
         transition: border-color 220ms ease, box-shadow 220ms ease;
       }
-      .search-box input::placeholder { color: #7a81a8; }
+      .search-box input::placeholder { color: #5b6285; opacity: 1; }
       .search-box input:focus { border-color: var(--navy-2); box-shadow: 0 10px 24px rgba(23, 30, 99, 0.14); outline: none; }
       .filter-chips {
         display: flex; flex-wrap: wrap; gap: 8px;
@@ -1767,17 +1767,17 @@
         font-size: 0.78rem; font-weight: 600; color: var(--muted);
       }
       .cat-badge {
-        font-size: 0.66rem; font-weight: 800;
-        letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 4px 10px; border-radius: 999px;
+        font-size: 0.69rem; font-weight: 800;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 3px 9px; border-radius: 999px;
       }
       .cat-badge--noticia { background: var(--blue); color: #fff; }
       .cat-badge--aviso { background: var(--yellow); color: var(--navy-deep); }
       .cat-badge--informacao { background: var(--yellow-soft); color: var(--navy); border: 1px solid #ecd97a; }
       .example-badge {
-        font-size: 0.66rem; font-weight: 800;
-        letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 3px 9px; border-radius: 999px;
+        font-size: 0.69rem; font-weight: 800;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 2px 8px; border-radius: 999px;
         color: #8a6400; background: #fff;
         border: 1.5px dashed #e6b800;
       }
@@ -2213,10 +2213,10 @@
         display: inline-flex;
         align-items: center;
         margin-top: 4px;
-        padding: 2px 9px;
-        font-size: 0.68rem;
+        padding: 2px 8px;
+        font-size: 0.69rem;
         font-weight: 800;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--yellow);
         background: var(--navy);
@@ -2370,13 +2370,13 @@
       .link-card--calendar .cal-count {
         grid-column: 3; grid-row: 1;
         position: relative; z-index: 1;
-        width: auto; padding: 8px 4px 7px;
+        width: auto; padding: 8px 2px 7px;
         background: rgba(255, 212, 0, 0.14);
         border: 1.5px solid rgba(255, 212, 0, 0.55);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       }
       .link-card--calendar .cal-count strong { font-size: 1.55rem; }
-      .link-card--calendar .cal-count span { color: #ffe9a8; font-size: 0.56rem; letter-spacing: 0.05em; }
+      .link-card--calendar .cal-count span { color: #ffe9a8; font-size: 0.69rem; letter-spacing: 0; }
       .link-card--calendar .cal-count--today strong { font-size: 1.05rem; }
       .link-card--calendar .arrow {
         grid-column: 3; grid-row: 2;
@@ -2391,7 +2391,7 @@
         .link-card--calendar .tile { width: 46px; height: 46px; border-radius: 15px; }
         .link-card--calendar .tile svg { width: 24px; height: 24px; }
         .link-card--calendar .link-sub { font-size: 0.8rem; }
-        .link-card--calendar .cal-eyebrow { font-size: 0.58rem; letter-spacing: 0.08em; }
+        .link-card--calendar .cal-eyebrow { letter-spacing: 0.08em; }
         .link-card--calendar .cal-count strong { font-size: 1.35rem; }
         .link-card--calendar .arrow { width: 32px; height: 32px; }
       }
@@ -2463,9 +2463,9 @@
       }
       .cal-eyebrow {
         display: block;
-        font-size: 0.64rem;
+        font-size: 0.69rem;
         font-weight: 800;
-        letter-spacing: 0.13em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: #8a6d00;
         margin-bottom: 2px;
@@ -2491,9 +2491,9 @@
       .cal-count span {
         display: block;
         margin-top: 3px;
-        font-size: 0.6rem;
+        font-size: 0.69rem;
         font-weight: 700;
-        letter-spacing: 0.04em;
+        letter-spacing: 0;
         text-transform: uppercase;
         color: #c9cff5;
         line-height: 1.25;
@@ -2605,9 +2605,9 @@
         color: var(--muted);
       }
       .cal-now-badge {
-        font-size: 0.64rem;
+        font-size: 0.69rem;
         font-weight: 800;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--navy-deep);
         background: var(--yellow);
@@ -2752,7 +2752,7 @@
         margin-bottom: 7px; padding: 4px 10px;
         border-radius: 999px;
         background: var(--navy); color: var(--yellow);
-        font-size: 0.62rem; letter-spacing: 0.11em;
+        font-size: 0.69rem; letter-spacing: 0.08em;
         box-shadow: 0 6px 14px rgba(23, 30, 99, 0.3);
       }
       #viewCalendar .cal-next-title {
@@ -2768,7 +2768,7 @@
           inset 0 1px 0 rgba(255, 255, 255, 0.25);
       }
       #viewCalendar .cal-next .cal-count strong { font-size: 1.72rem; color: var(--yellow); }
-      #viewCalendar .cal-next .cal-count span { color: #e8eaff; font-size: 0.6rem; }
+      #viewCalendar .cal-next .cal-count span { color: #e8eaff; font-size: 0.69rem; }
       #viewCalendar .cal-next .cal-count--today strong { font-size: 1.12rem; }
 
       /* Cabeçalhos de categoria mais fortes */
@@ -2796,7 +2796,7 @@
         padding: 3px 9px; border-radius: 999px;
         background: #fff; border: 1.5px solid var(--line);
         color: var(--muted);
-        font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em;
+        font-size: 0.69rem; font-weight: 800; letter-spacing: 0.02em;
         font-variant-numeric: tabular-nums; white-space: nowrap;
       }
 
@@ -3121,7 +3121,7 @@
         background: rgba(255, 212, 0, 0.16);
         border: 1px solid rgba(255, 212, 0, 0.55);
         color: var(--yellow);
-        font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em;
+        font-size: 0.69rem; font-weight: 800; letter-spacing: 0.02em;
         line-height: 1.35; white-space: nowrap;
       }
       .map-entry .link-sub { color: #d6dbff; max-width: 235px; }
@@ -3185,7 +3185,7 @@
         background: transparent; border: 0;
       }
       .map-canvas .leaflet-control-attribution {
-        font-size: 0.66rem; line-height: 1.4;
+        font-size: 0.69rem; line-height: 1.4;
         background: rgba(255, 255, 255, 0.85); color: var(--muted);
       }
       .map-canvas .leaflet-control-attribution a { color: var(--blue); }
@@ -3872,12 +3872,12 @@
               </a>
             </li>
             <li>
-              <a class="teacher-card" href="https://www.educacao.rn.gov.br/" target="_blank" rel="noopener" aria-label="SEEC/RN — site oficial da Secretaria de Educação (abre em nova aba)">
+              <a class="teacher-card" href="https://www.educacao.rn.gov.br/" target="_blank" rel="noopener" aria-label="SEEC/RN — Portal da Secretaria de Educação (abre em nova aba)">
                 <span class="tile tile--blue">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 3 9 5H3Z"/></svg>
                 </span>
                 <span class="teacher-name">SEEC/RN</span>
-                <span class="teacher-sub">Site oficial</span>
+                <span class="teacher-sub">Portal da Secretaria de Educação</span>
               </a>
             </li>
           </ul>
@@ -3905,7 +3905,7 @@
                 </span>
                 <span class="link-text">
                   <span class="link-title">Contatos da SEEC/RN</span>
-                  <span class="link-sub">Telefones das unidades e das DIRECs</span>
+                  <span class="link-sub">Telefones e setores</span>
                 </span>
                 <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
               </a>

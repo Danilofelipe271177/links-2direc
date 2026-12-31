@@ -9,8 +9,14 @@
     <meta property="og:description" content="Site, Instagram, contatos da SEEC/RN, endereço e telefone da 2ª Diretoria Regional de Educação e Cultura do RN." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://danilofelipe271177.github.io/links-2direc/" />
-    <meta name="twitter:card" content="summary" />
-    <meta property="og:image" content="https://danilofelipe271177.github.io/links-2direc/profile.jpg" />
+    <meta property="og:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="2ª DIREC — 2ª Diretoria Regional de Educação e Cultura do RN, Parnamirim/RN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="2ª DIREC · Links oficiais" />
+    <meta name="twitter:description" content="Site, Instagram, contatos da SEEC/RN, endereço e telefone da 2ª Diretoria Regional de Educação e Cultura do RN." />
+    <meta name="twitter:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg" />
     <meta name="theme-color" content="#171e63" />
     <link rel="icon" href="profile.jpg" />
     <title>2ª DIREC · Links oficiais</title>
@@ -3662,7 +3668,7 @@
           </section>
           <button class="share-btn" id="shareBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
-            Compartilhar o perfil
+            Compartilhar esta página
           </button>
           <p class="share-feedback" id="shareFeedback" role="status" aria-live="polite"></p>
         </div>
@@ -4008,8 +4014,9 @@
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        /* ---------- Compartilhar ---------- */
-        var PROFILE_URL = window.location.href.split("#")[0];
+        /* ---------- Compartilhar: só o link da página (a prévia
+           com a imagem do hero vem do og:image) ---------- */
+        var PAGE_URL = "https://danilofelipe271177.github.io/links-2direc/";
         var btn = document.getElementById("shareBtn");
         var feedback = document.getElementById("shareFeedback");
         var timer = null;
@@ -4021,9 +4028,8 @@
         }
         btn.addEventListener("click", function () {
           var data = {
-            title: "2ª DIREC · @2direc_rn",
-            text: "Conheça o Instagram oficial da 2ª DIREC — 2ª Diretoria Regional de Educação e Cultura do RN.",
-            url: PROFILE_URL
+            title: "2ª DIREC · Links oficiais",
+            url: PAGE_URL
           };
           if (navigator.share) {
             navigator.share(data).catch(function (err) {
@@ -4034,12 +4040,12 @@
           }
           function copyLink() {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(PROFILE_URL).then(
-                function () { say("Link do perfil copiado! É só colar e enviar."); },
-                function () { say("Perfil oficial: instagram.com/2direc_rn"); }
+              navigator.clipboard.writeText(PAGE_URL).then(
+                function () { say("Link copiado! É só colar e enviar."); },
+                function () { say(PAGE_URL); }
               );
             } else {
-              say("Perfil oficial: instagram.com/2direc_rn");
+              say(PAGE_URL);
             }
           }
         });

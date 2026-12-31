@@ -1934,24 +1934,31 @@
       .article-author .tile { width: 38px; height: 38px; border-radius: 12px; }
       .article-author .tile svg { width: 19px; height: 19px; }
       .article-author strong { color: var(--navy); }
-      .article-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      /* Ações da publicação: os dois botões ocupam a largura toda,
+         alinhados e com a mesma altura (antes ficavam empilhados
+         com larguras diferentes, conforme o tamanho do rótulo). */
+      .article-actions { display: grid; gap: 10px; margin-top: 24px; }
       .article-link, .share-post-btn {
-        display: inline-flex; align-items: center; gap: 8px;
-        min-height: 48px; padding: 12px 20px;
-        font: inherit; font-size: 0.9rem; font-weight: 700;
-        border-radius: 999px; cursor: pointer; text-decoration: none;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; min-height: 54px; padding: 13px 18px;
+        font: inherit; font-size: 0.92rem; font-weight: 800;
+        line-height: 1.25; letter-spacing: -0.01em; text-align: center;
+        overflow-wrap: anywhere;
+        border-radius: 16px; cursor: pointer; text-decoration: none;
         -webkit-tap-highlight-color: transparent;
-        transition: transform 260ms var(--spring), background 220ms ease, color 220ms ease;
+        transition: transform 260ms var(--spring), background 220ms ease, color 220ms ease, box-shadow 220ms ease;
       }
-      .article-link { color: var(--navy-deep); background: var(--yellow); border: 1.5px solid var(--yellow); box-shadow: 0 8px 20px rgba(255, 212, 0, 0.3); }
-      .share-post-btn { color: var(--navy); background: transparent; border: 2px solid var(--navy); }
-      .article-link svg, .share-post-btn svg { width: 17px; height: 17px; }
-      .article-link:hover, .share-post-btn:hover { transform: translateY(-2px) scale(1.02); }
+      .article-link { color: var(--navy-deep); background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400); border: 2px solid var(--yellow); box-shadow: 0 8px 20px rgba(255, 212, 0, 0.3); }
+      .share-post-btn { color: var(--navy); background: #fff; border: 2px solid var(--navy); }
+      .article-link svg, .share-post-btn svg { flex: none; width: 17px; height: 17px; }
+      .article-link:hover, .share-post-btn:hover { transform: translateY(-2px); }
+      .article-link:hover { box-shadow: 0 12px 26px rgba(255, 212, 0, 0.4); }
       .share-post-btn:hover { background: var(--navy); color: #fff; }
-      .article-link:active, .share-post-btn:active { transform: scale(0.96); transition-duration: 90ms; }
+      .article-link:active, .share-post-btn:active { transform: scale(0.98); transition-duration: 90ms; }
       .article-feedback {
         min-height: 1.4em; margin: 12px 0 0;
         font-size: 0.84rem; font-weight: 600; color: var(--navy-2);
+        text-align: center; overflow-wrap: anywhere;
         opacity: 0; transform: translateY(6px);
         transition: opacity 280ms ease, transform 380ms var(--spring);
       }
@@ -5005,26 +5012,31 @@
             timer = setTimeout(function () { feedback.classList.remove("show"); }, 3200);
           }
           shareBtn.addEventListener("click", function () {
+            /* Link profundo: abre direto nesta publicação
+               (#noticias/<id>), no endereço público da página. */
+            var postUrl = "https://danilofelipe271177.github.io/links-2direc/#noticias/" +
+              encodeURIComponent(p.id);
             var data = {
               title: p.titulo + " · 2ª DIREC",
               text: p.titulo + (p.resumo ? "\n" + p.resumo : "") +
-                "\n— Notícias e avisos da 2ª DIREC (@2direc_rn)"
+                "\n— Notícias e avisos da 2ª DIREC (@2direc_rn)",
+              url: postUrl
             };
             if (navigator.share) {
               navigator.share(data).catch(function (err) {
-                if (err && err.name !== "AbortError") copyText();
+                if (err && err.name !== "AbortError") copyLink();
               });
             } else {
-              copyText();
+              copyLink();
             }
-            function copyText() {
+            function copyLink() {
               if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(data.title + "\n" + data.text).then(
-                  function () { say("Texto da publicação copiado! É só colar e enviar."); },
-                  function () { say("Não consegui copiar automaticamente."); }
+                navigator.clipboard.writeText(postUrl).then(
+                  function () { say("Link da publicação copiado! É só colar e enviar."); },
+                  function () { say(postUrl); }
                 );
               } else {
-                say("Compartilhamento não disponível neste aparelho.");
+                say(postUrl);
               }
             }
           });

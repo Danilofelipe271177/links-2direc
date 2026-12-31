@@ -1802,8 +1802,11 @@
       }
       .post-card .arrow { width: 32px; height: 32px; }
       .post-card:hover .arrow { transform: translateX(4px); background: var(--yellow-soft); }
+      /* Toda publicação tem imagem: banner do card (a imagem da
+         planilha ou, sem ela, a institucional padrão — ver JS). */
       .post-img {
-        display: block; width: 100%; height: 170px;
+        display: block; width: 100%;
+        aspect-ratio: 16 / 9;
         object-fit: cover;
         border-radius: 14px;
         margin-bottom: 14px;
@@ -1893,22 +1896,42 @@
       .news-foot-link a { color: var(--navy-2); font-weight: 700; text-underline-offset: 3px; }
       .news-foot-link a:hover { color: var(--navy-deep); }
 
-      /* ---------- Leitura completa ---------- */
+      /* ---------- Leitura completa ----------
+         Imagem de destaque acima do título (toda publicação tem
+         imagem), título, meta e texto justificado em parágrafos. */
       .article-body { padding: 24px 22px 8px; animation: post-in 560ms var(--spring) both; }
+      .article-img {
+        display: block; width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 18px;
+        margin: 0 0 20px;
+        background: var(--yellow-soft);
+      }
       .article-body h2 {
-        margin: 14px 0 0;
+        margin: 0;
         font-size: clamp(1.5rem, 6.5vw, 1.9rem);
         font-weight: 800; line-height: 1.18; letter-spacing: -0.02em;
       }
-      .article-img {
-        display: block; width: 100%; max-height: 300px;
-        object-fit: cover;
-        border-radius: 18px;
-        margin-top: 18px;
-        background: var(--yellow-soft);
+      .article-meta { margin-top: 12px; }
+      .article-text {
+        margin-top: 20px;
+        font-size: 0.98rem; line-height: 1.8; color: #2c3260;
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
       }
-      .article-text { margin-top: 18px; font-size: 0.98rem; line-height: 1.75; color: #2c3260; }
-      .article-text p { margin: 0 0 16px; overflow-wrap: anywhere; }
+      .article-text p { margin: 0 0 18px; overflow-wrap: anywhere; }
+      .article-text p:last-child { margin-bottom: 0; }
+      /* Fonte da publicação, ao final do texto */
+      .article-source {
+        margin: 20px 0 0;
+        font-size: 0.86rem; line-height: 1.55;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .article-source strong { color: var(--navy); font-weight: 800; }
       .article-author {
         display: flex; align-items: center; gap: 10px;
         margin-top: 22px; padding-top: 18px;
@@ -4279,7 +4302,7 @@
         </div>
         <ol class="publish-steps">
           <li><span>Abra a <strong>planilha oficial de publicações</strong> com a conta que tem acesso de edição (só a equipe autorizada consegue publicar).</span></li>
-          <li><span>Na aba <code>Publicações</code>, adicione uma linha com data, categoria (<code>Notícia</code>, <code>Aviso</code> ou <code>Informação</code>), título, resumo e texto completo. Imagem, link externo e autor são opcionais.</span></li>
+          <li><span>Na aba <code>Publicações</code>, adicione uma linha com data, categoria (<code>Notícia</code>, <code>Aviso</code> ou <code>Informação</code>), título, resumo, texto completo (um parágrafo por linha) e imagem relacionada ao conteúdo na coluna <code>imagem_url</code> — toda publicação precisa ter imagem; sem ela, entra a imagem institucional padrão. Informe também a fonte na coluna <code>fonte</code> — sem ela, aparece “Fonte: 2ª DIREC”. Link externo e autor são opcionais.</span></li>
           <li><span>Para destacar no topo, marque <code>fixado = sim</code>. Para tirar do ar sem apagar, marque <code>publicado = nao</code>.</span></li>
           <li><span>Marque <code>publicado = sim</code> e pronto: a publicação aparece aqui automaticamente, fixadas primeiro e depois da mais recente para a mais antiga.</span></li>
         </ol>
@@ -4625,7 +4648,9 @@
            convidados). Aba "Publicações", colunas:
            id, data, categoria (Notícia/Aviso/Informação), titulo,
            resumo, texto, imagem_url, link_url, link_texto,
-           fixado (sim/nao), publicado (sim/nao), autor.
+           fixado (sim/nao), publicado (sim/nao), autor, fonte.
+           Toda publicação exibe a fonte ao final do texto; com a
+           coluna fonte vazia, aparece "Fonte: 2ª DIREC".
            Só aparece publicado=sim; fixados primeiro, depois data
            decrescente. Enquanto não houver publicação real, a lista
            mostra exemplos sinalizados com o selo EXEMPLO.
@@ -4634,6 +4659,19 @@
           SHEET_ID: "1_lZnVrxWo8Q2ZAZqn8-v9eOLw40_uI9fXckYA9fSsV8",
           SHEET_TAB: "Publicações"
         };
+
+        /* Regra permanente: TODA publicação tem imagem. A imagem
+           relacionada ao conteúdo vem de imagem_url na planilha;
+           se vier vazia — ou se falhar ao carregar — entra a
+           imagem institucional padrão. Nunca card/leitura sem
+           imagem. */
+        var FALLBACK_IMG = "https://danilofelipe271177.github.io/links-2direc/share.jpg";
+        function postImgTag(cls, p, lazy) {
+          var src = p.imagem_url || FALLBACK_IMG;
+          return '<img class="' + cls + '" src="' + esc(src) + '" alt=""' +
+            (lazy ? ' loading="lazy"' : "") +
+            ' onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'" />';
+        }
 
         var CATEGORIES = [
           { key: "todas", label: "Todas" },
@@ -4653,7 +4691,7 @@
             resumo: "Assim aparece um aviso importante, fixado no topo da página para ninguém perder. Este texto é só uma demonstração do visual.",
             texto: "Este é um aviso de exemplo, criado apenas para aprovar o visual da página de notícias e avisos da 2ª DIREC.\n\nQuando houver um aviso real — como uma mudança de horário de atendimento ou um comunicado para as escolas — ele pode ser marcado como fixado na planilha oficial e aparece neste destaque, maior que os demais cards.\n\nNenhuma informação desta publicação de exemplo deve ser considerada oficial.",
             imagem_url: "", link_url: "", link_texto: "",
-            fixado: true, autor: "", exemplo: true
+            fixado: true, autor: "", fonte: "", exemplo: true
           },
           {
             id: "exemplo-noticia",
@@ -4661,9 +4699,9 @@
             categoria: "noticia",
             titulo: "Exemplo de notícia da rede",
             resumo: "As conquistas das escolas e os acontecimentos da rede aparecem aqui, com foto quando houver. Texto de demonstração.",
-            texto: "Esta é uma notícia de exemplo, criada apenas para aprovar o visual da página.\n\nNas notícias reais, este espaço traz o texto completo: o que aconteceu, onde, quem participou e por que isso importa para estudantes, famílias, professores e gestores dos 12 municípios atendidos pela 2ª DIREC.\n\nSe a publicação tiver foto, ela aparece no card e no topo desta leitura. Se tiver um link externo — por exemplo, para uma página da SEEC/RN — o botão aparece ao final do texto.\n\nNenhuma informação desta publicação de exemplo deve ser considerada oficial.",
+            texto: "Esta é uma notícia de exemplo, criada apenas para aprovar o visual da página.\n\nNas notícias reais, este espaço traz o texto completo: o que aconteceu, onde, quem participou e por que isso importa para estudantes, famílias, professores e gestores dos 12 municípios atendidos pela 2ª DIREC.\n\nToda publicação tem imagem relacionada ao conteúdo: ela aparece no card e em destaque acima do título desta leitura. Se tiver um link externo — por exemplo, para uma página da SEEC/RN — o botão aparece ao final do texto.\n\nNenhuma informação desta publicação de exemplo deve ser considerada oficial.",
             imagem_url: "", link_url: "", link_texto: "",
-            fixado: false, autor: "", exemplo: true
+            fixado: false, autor: "", fonte: "", exemplo: true
           },
           {
             id: "exemplo-informacao",
@@ -4673,7 +4711,7 @@
             resumo: "Orientações permanentes para a comunidade escolar ficam nesta categoria, fáceis de encontrar pela busca. Texto de demonstração.",
             texto: "Esta é uma informação de exemplo, criada apenas para aprovar o visual da página.\n\nNa categoria Informações entram os conteúdos de consulta frequente: orientações de atendimento, documentos, canais oficiais e respostas para as dúvidas mais comuns da comunidade escolar.\n\nUse a busca no topo da lista para encontrar qualquer publicação pelo título ou pelo resumo, e os filtros para ver só notícias, só avisos ou só informações.\n\nNenhuma informação desta publicação de exemplo deve ser considerada oficial.",
             imagem_url: "", link_url: "", link_texto: "",
-            fixado: false, autor: "", exemplo: true
+            fixado: false, autor: "", fonte: "", exemplo: true
           }
         ];
 
@@ -4792,6 +4830,7 @@
                   link_texto: String(val("link_texto") || "").trim(),
                   fixado: isYes(val("fixado")),
                   autor: String(val("autor") || "").trim(),
+                  fonte: String(val("fonte") || "").trim(),
                   exemplo: false
                 });
               });
@@ -4910,7 +4949,7 @@
             return '<li><a class="post-card' + (p.fixado ? " post-card--pinned" : "") +
               '" style="--d:' + (i * 90) + 'ms" href="#noticias/' + encodeURIComponent(p.id) + '">' +
               (p.fixado ? '<svg class="pinned-gear" aria-hidden="true"><use href="#gear" /></svg>' : "") +
-              (p.imagem_url ? '<img class="post-img" src="' + esc(p.imagem_url) + '" alt="" loading="lazy" onerror="this.remove()" />' : "") +
+              postImgTag("post-img", p, true) +
               '<span class="post-meta">' + metaHtml(p) + "</span>" +
               "<h3>" + esc(p.titulo) + "</h3>" +
               (p.resumo ? "<p>" + esc(p.resumo) + "</p>" : "") +
@@ -4954,12 +4993,14 @@
             .map(function (t) { return t.trim(); })
             .filter(Boolean);
           articleBody.innerHTML =
-            '<div class="post-meta">' + metaHtml(p) + "</div>" +
+            postImgTag("article-img", p, false) +
             '<h2 id="articleTitle" tabindex="-1">' + esc(p.titulo) + "</h2>" +
-            (p.imagem_url ? '<img class="article-img" src="' + esc(p.imagem_url) + '" alt="" onerror="this.remove()" />' : "") +
-            '<div class="article-text">' +
+            '<div class="post-meta article-meta">' + metaHtml(p) + "</div>" +
+            '<div class="article-text" lang="pt-BR">' +
               paragraphs.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
             "</div>" +
+            '<p class="article-source"><strong>Fonte:</strong> ' +
+              esc(p.fonte || "2ª DIREC") + "</p>" +
             (p.autor
               ? '<div class="article-author"><span class="tile tile--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Publicado por <strong>' + esc(p.autor) + "</strong></span></div>"
               : "") +

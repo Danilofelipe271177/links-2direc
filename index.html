@@ -1879,6 +1879,155 @@
         from { background-position: 120% 0; }
         to { background-position: -120% 0; }
       }
+      /* ---------- Paginação moderna das publicações ----------
+         3 publicações por página (cards grandes, com imagem):
+         barra em cartão branco com a página atual, a faixa
+         mostrada, progresso amarelo e controles em pílula —
+         anterior/próxima em círculo e números com reticências
+         quando a lista crescer com as publicações diárias. */
+      .news-pagination {
+        margin-top: 22px;
+        padding: 16px 16px 14px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--card-shadow);
+        animation: post-in 620ms var(--spring) both;
+        animation-delay: 270ms;
+      }
+      .pagination-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .pagination-status {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--navy);
+        font-variant-numeric: tabular-nums;
+      }
+      .pagination-status strong { font-weight: 800; }
+      .pagination-range {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .pagination-progress {
+        height: 6px;
+        margin: 12px 0 14px;
+        border-radius: 999px;
+        background: #eceaf6;
+        overflow: hidden;
+      }
+      .pagination-progress span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #f0c400, var(--yellow) 55%, #ffe45c);
+        transition: width 520ms var(--spring);
+      }
+      .pagination-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .page-numbers {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .page-btn {
+        appearance: none;
+        display: inline-grid;
+        place-items: center;
+        min-width: 44px;
+        height: 44px;
+        padding: 0 10px;
+        font: inherit;
+        font-size: 0.92rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--navy);
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring), background 220ms ease,
+          border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+      }
+      .page-btn svg { width: 18px; height: 18px; }
+      .page-btn--nav { width: 44px; padding: 0; background: #fff; }
+      .page-btn:hover:not(:disabled):not(.is-active) {
+        transform: translateY(-2px);
+        background: var(--yellow-soft);
+        border-color: var(--yellow);
+      }
+      .page-btn:active:not(:disabled) { transform: scale(0.94); transition-duration: 90ms; }
+      .page-btn:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+      .page-btn.is-active {
+        color: var(--yellow);
+        background: linear-gradient(150deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border-color: var(--navy);
+        box-shadow: 0 10px 22px rgba(23, 30, 99, 0.32);
+        cursor: default;
+      }
+      .page-btn:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+      .page-ellipsis {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 44px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .pagination-focus:focus { outline: none; }
+      /* Troca de página: os cards entram do lado da navegação */
+      @keyframes post-in-next {
+        from { opacity: 0; transform: translateX(28px) scale(0.98); }
+        to { opacity: 1; transform: translateX(0) scale(1); }
+      }
+      @keyframes post-in-prev {
+        from { opacity: 0; transform: translateX(-28px) scale(0.98); }
+        to { opacity: 1; transform: translateX(0) scale(1); }
+      }
+      .post-list--next .post-card { animation-name: post-in-next; }
+      .post-list--prev .post-card { animation-name: post-in-prev; }
+      .post-list--next .post-card--pinned { animation-name: post-in-next, border-spin; }
+      .post-list--prev .post-card--pinned { animation-name: post-in-prev, border-spin; }
+      @media (max-width: 380px) {
+        .news-pagination { padding: 14px 12px 12px; }
+        .pagination-controls, .page-numbers { gap: 4px; }
+        .page-btn { min-width: 42px; height: 42px; padding: 0 8px; }
+        .page-btn--nav { width: 42px; padding: 0; }
+        .page-ellipsis { width: 16px; height: 42px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .news-pagination { animation: none; }
+        .pagination-progress span { transition: none; }
+        .page-btn { transition: none; }
+        .page-btn:hover:not(:disabled):not(.is-active),
+        .page-btn:active:not(:disabled) { transform: none; }
+        .post-list--next .post-card,
+        .post-list--prev .post-card { animation-name: post-in; }
+        .post-list--next .post-card--pinned,
+        .post-list--prev .post-card--pinned { animation-name: post-in, border-spin; }
+      }
       .news-foot-link {
         display: block;
         margin: 26px 0 4px;
@@ -4718,6 +4867,12 @@
         var loadState = "idle";    /* idle | loading | ready | error */
         var activeFilter = "todas";
         var searchTerm = "";
+        /* Paginação: 3 publicações por página. Busca e filtro
+           voltam para a primeira página; voltar de uma leitura
+           mantém a página em que a pessoa estava. */
+        var PAGE_SIZE = 3;
+        var currentPage = 1;
+        var pageDirection = "";    /* "" | "next" | "prev" (animação) */
 
         function esc(s) {
           return String(s == null ? "" : s)
@@ -4857,6 +5012,8 @@
           chipsEl.querySelectorAll(".chip").forEach(function (btn) {
             btn.addEventListener("click", function () {
               activeFilter = btn.getAttribute("data-filter");
+              currentPage = 1;
+              pageDirection = "";
               renderChips();
               renderList();
             });
@@ -4882,6 +5039,74 @@
         var ICON_NEWS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>';
         var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/></svg>';
         var ICON_ERROR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+
+        /* Números da paginação: até 5 páginas, todas; depois,
+           primeira e última sempre à mão, reticências no meio e
+           a página atual no centro — cabe no celular sem apertar. */
+        function pageNumbers(totalPages, page) {
+          if (totalPages <= 5) {
+            var all = [];
+            for (var i = 1; i <= totalPages; i++) all.push(i);
+            return all;
+          }
+          if (page <= 2) return [1, 2, 3, "…", totalPages];
+          if (page >= totalPages - 1) {
+            return [1, "…", totalPages - 2, totalPages - 1, totalPages];
+          }
+          return [1, "…", page, "…", totalPages];
+        }
+
+        var CHEVRON_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>';
+        var CHEVRON_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>';
+
+        function paginationHtml(total, totalPages, page, start, end) {
+          if (totalPages <= 1) return "";
+          var numbers = pageNumbers(totalPages, page).map(function (n) {
+            if (n === "…") return '<li class="page-ellipsis" aria-hidden="true">…</li>';
+            var active = n === page;
+            return '<li><button type="button" class="page-btn' + (active ? " is-active" : "") +
+              '" data-page="' + n + '" aria-label="Página ' + n + '"' +
+              (active ? ' aria-current="page"' : "") + ">" + n + "</button></li>";
+          }).join("");
+          return '<nav class="news-pagination" aria-label="Paginação das publicações">' +
+            '<div class="pagination-head">' +
+              '<p class="pagination-status"><strong>Página ' + page + "</strong> de " + totalPages + "</p>" +
+              '<p class="pagination-range">Mostrando ' + start + "–" + end + " de " + total +
+                (total === 1 ? " publicação" : " publicações") + "</p>" +
+            "</div>" +
+            '<div class="pagination-progress" aria-hidden="true"><span style="width:' +
+              Math.round((page / totalPages) * 100) + '%"></span></div>' +
+            '<div class="pagination-controls">' +
+              '<button type="button" class="page-btn page-btn--nav" data-page="' + (page - 1) +
+                '" aria-label="Página anterior"' + (page <= 1 ? " disabled" : "") + ">" +
+                CHEVRON_LEFT + "</button>" +
+              '<ol class="page-numbers">' + numbers + "</ol>" +
+              '<button type="button" class="page-btn page-btn--nav" data-page="' + (page + 1) +
+                '" aria-label="Próxima página"' + (page >= totalPages ? " disabled" : "") + ">" +
+                CHEVRON_RIGHT + "</button>" +
+            "</div>" +
+            '<p class="sr-only pagination-focus" id="pageStatus" tabindex="-1">Página ' +
+              page + " de " + totalPages + ", mostrando as publicações " + start +
+              " a " + end + " de " + total + ".</p>" +
+          "</nav>";
+        }
+
+        function goToPage(page, totalPages) {
+          var target = Math.max(1, Math.min(totalPages, page));
+          if (target === currentPage) return;
+          pageDirection = target > currentPage ? "next" : "prev";
+          currentPage = target;
+          renderList();
+          /* Volta ao topo da lista (abaixo da busca e dos filtros)
+             e leva o foco junto, para teclado e leitor de tela
+             começarem a página nova do início. */
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var y = postArea.getBoundingClientRect().top +
+            (window.scrollY || window.pageYOffset || 0) - 14;
+          window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
+          var status = document.getElementById("pageStatus");
+          if (status) status.focus({ preventScroll: true });
+        }
 
         function renderList() {
           var usingExamples = !!posts && posts.length && posts[0].exemplo;
@@ -4925,23 +5150,40 @@
               searchTerm = "";
               searchEl.value = "";
               activeFilter = "todas";
+              currentPage = 1;
+              pageDirection = "";
               renderChips();
               renderList();
               searchEl.focus();
             });
             return;
           }
-          postArea.innerHTML = '<ul class="post-list">' + list.map(function (p, i) {
-            return '<li><a class="post-card' + (p.fixado ? " post-card--pinned" : "") +
-              '" style="--d:' + (i * 90) + 'ms" href="#noticias/' + encodeURIComponent(p.id) + '">' +
-              (p.fixado ? '<svg class="pinned-gear" aria-hidden="true"><use href="#gear" /></svg>' : "") +
-              postImgTag("post-img", p, true) +
-              '<span class="post-meta">' + metaHtml(p) + "</span>" +
-              "<h3>" + esc(p.titulo) + "</h3>" +
-              (p.resumo ? "<p>" + esc(p.resumo) + "</p>" : "") +
-              '<span class="post-foot"><span>Ler publicação</span>' + ARROW + "</span>" +
-              "</a></li>";
-          }).join("") + "</ul>";
+          var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+          if (currentPage > totalPages) currentPage = totalPages;
+          if (currentPage < 1) currentPage = 1;
+          var startIdx = (currentPage - 1) * PAGE_SIZE;
+          var pagePosts = list.slice(startIdx, startIdx + PAGE_SIZE);
+          var directionClass = pageDirection ? " post-list--" + pageDirection : "";
+          pageDirection = "";
+          postArea.innerHTML = '<ul class="post-list' + directionClass + '">' +
+            pagePosts.map(function (p, i) {
+              return '<li><a class="post-card' + (p.fixado ? " post-card--pinned" : "") +
+                '" style="--d:' + (i * 90) + 'ms" href="#noticias/' + encodeURIComponent(p.id) + '">' +
+                (p.fixado ? '<svg class="pinned-gear" aria-hidden="true"><use href="#gear" /></svg>' : "") +
+                postImgTag("post-img", p, true) +
+                '<span class="post-meta">' + metaHtml(p) + "</span>" +
+                "<h3>" + esc(p.titulo) + "</h3>" +
+                (p.resumo ? "<p>" + esc(p.resumo) + "</p>" : "") +
+                '<span class="post-foot"><span>Ler publicação</span>' + ARROW + "</span>" +
+                "</a></li>";
+            }).join("") + "</ul>" +
+            paginationHtml(list.length, totalPages, currentPage,
+              startIdx + 1, startIdx + pagePosts.length);
+          postArea.querySelectorAll(".page-btn[data-page]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              goToPage(parseInt(btn.getAttribute("data-page"), 10), totalPages);
+            });
+          });
         }
 
         /* ---------- Leitura completa ---------- */
@@ -5108,6 +5350,8 @@
 
         searchEl.addEventListener("input", function () {
           searchTerm = searchEl.value;
+          currentPage = 1;
+          pageDirection = "";
           renderList();
         });
 

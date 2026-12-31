@@ -517,6 +517,16 @@
       }
       .link-card--featured .link-sub,
       .link-card--calendar .link-sub { color: #d6dbff; }
+      /* Título longo do card de notícias: selo OFICIAL em linha
+         própria acima (como o eyebrow do calendário) e título em
+         duas linhas equilibradas, sem órfã, em 390px e 360px. */
+      .featured-badge-row { display: flex; margin-bottom: 6px; }
+      .link-card--featured .link-title {
+        display: block;
+        font-size: clamp(0.94rem, 4.35vw, 1.06rem);
+        line-height: 1.27;
+        text-wrap: balance;
+      }
       .link-card--featured .arrow,
       .link-card--calendar .arrow {
         position: relative; z-index: 1;
@@ -3418,7 +3428,7 @@
       <main>
         <ul class="links">
           <li class="rise">
-            <a class="link-card link-card--featured" href="#noticias" aria-label="Site da 2ª DIREC — abrir notícias, avisos e informações oficiais">
+            <a class="link-card link-card--featured" href="#noticias" aria-label="Abrir notícias, avisos e informações oficiais">
               <svg class="premium-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
                 <circle cx="130" cy="56" r="44" stroke="rgba(255,255,255,0.14)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>
                 <use href="#gear" x="92" y="-14" width="112" height="112" color="rgba(255,212,0,0.15)"/>
@@ -3431,8 +3441,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
               </span>
               <span class="link-text">
-                <span class="link-title">Site da 2ª DIREC <span class="badge">Oficial</span></span>
-                <span class="link-sub">Notícias, avisos e informações oficiais</span>
+                <span class="featured-badge-row"><span class="badge">Oficial</span></span>
+                <span class="link-title">Notícias, avisos e informações oficiais</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>

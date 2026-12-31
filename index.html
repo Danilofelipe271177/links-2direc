@@ -1582,7 +1582,7 @@
         justify-content: space-between;
         gap: 12px;
       }
-      .back-btn, .publish-btn {
+      .back-btn {
         display: inline-flex;
         align-items: center;
         gap: 7px;
@@ -1602,20 +1602,13 @@
         background: rgba(255, 255, 255, 0.12);
         border: 1.5px solid rgba(255, 255, 255, 0.35);
       }
-      .back-btn svg, .publish-btn svg { width: 16px; height: 16px; transition: transform 300ms var(--spring); }
+      .back-btn svg { width: 16px; height: 16px; transition: transform 300ms var(--spring); }
       .back-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
       .back-btn:hover svg { transform: translateX(-3px); }
-      .publish-btn {
-        color: var(--navy-deep);
-        background: var(--yellow);
-        border: 1.5px solid var(--yellow);
-        box-shadow: 0 8px 20px rgba(255, 212, 0, 0.3);
-      }
-      .publish-btn:hover { transform: translateY(-2px) scale(1.03); }
-      .publish-btn:active, .back-btn:active { transform: scale(0.96); transition-duration: 90ms; }
-      .back-btn:focus-visible, .publish-btn:focus-visible, .chip:focus-visible,
+      .back-btn:active { transform: scale(0.96); transition-duration: 90ms; }
+      .back-btn:focus-visible, .chip:focus-visible,
       .post-card:focus-visible, .article-link:focus-visible, .share-post-btn:focus-visible,
-      .state-btn:focus-visible, .modal-close:focus-visible, .search-box input:focus-visible {
+      .state-btn:focus-visible, .search-box input:focus-visible {
         outline: 3px solid var(--yellow);
         outline-offset: 3px;
       }
@@ -1963,85 +1956,6 @@
         transition: opacity 280ms ease, transform 380ms var(--spring);
       }
       .article-feedback.show { opacity: 1; transform: translateY(0); }
-
-      /* ---------- Painel Publicar ---------- */
-      .modal-overlay {
-        position: fixed; inset: 0; z-index: 50;
-        display: grid; place-items: end center;
-        background: rgba(10, 13, 48, 0.62);
-        backdrop-filter: blur(4px);
-        padding: 16px;
-        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-        animation: overlay-in 260ms ease both;
-      }
-      @keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
-      .modal-card {
-        width: 100%; max-width: 440px;
-        max-height: calc(100dvh - 48px);
-        overflow-y: auto;
-        background: var(--paper);
-        border-radius: 26px;
-        padding: 24px 22px;
-        box-shadow: var(--shadow);
-        animation: modal-in 460ms var(--spring) both;
-      }
-      @keyframes modal-in {
-        from { opacity: 0; transform: translateY(34px) scale(0.97); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
-      }
-      @media (min-width: 640px) { .modal-overlay { place-items: center; } }
-      .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-      .modal-head h3 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
-      .modal-head p { margin: 5px 0 0; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
-      .modal-close {
-        flex: none; width: 40px; height: 40px;
-        display: grid; place-items: center;
-        color: var(--navy); background: #fff;
-        border: 1.5px solid var(--line); border-radius: 50%;
-        cursor: pointer;
-        transition: transform 260ms var(--spring), border-color 220ms ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .modal-close svg { width: 18px; height: 18px; }
-      .modal-close:hover { transform: rotate(90deg) scale(1.06); border-color: var(--yellow); }
-      .publish-steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
-      .publish-steps li {
-        display: flex; gap: 12px; align-items: flex-start;
-        font-size: 0.9rem; line-height: 1.55; color: #2c3260;
-      }
-      .publish-steps li::before {
-        counter-increment: step;
-        content: counter(step);
-        flex: none;
-        width: 28px; height: 28px;
-        display: grid; place-items: center;
-        font-size: 0.82rem; font-weight: 800;
-        color: var(--navy-deep); background: var(--yellow);
-        border-radius: 50%;
-      }
-      .publish-steps code {
-        font-family: ui-monospace, "SF Mono", Menlo, monospace;
-        font-size: 0.82em; font-weight: 700;
-        background: var(--yellow-soft); color: var(--navy-deep);
-        padding: 1px 6px; border-radius: 6px;
-      }
-      .modal-note {
-        margin-top: 18px; padding: 13px 15px;
-        font-size: 0.83rem; line-height: 1.55; color: var(--muted);
-        background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
-      }
-      .modal-note strong { color: var(--navy); }
-
-      .publish-actions { display: flex; gap: 10px; margin-top: 14px; }
-      .publish-actions .state-btn { flex: 1; margin-top: 0; justify-content: center; }
-      .btn-outline {
-        color: var(--navy) !important;
-        background: #fff !important;
-        border-color: var(--navy) !important;
-      }
-      .btn-outline svg { width: 16px; height: 16px; flex: none; }
-
-      .btn-outline:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
       /* ---------- Ficha da escola (página de detalhes) ---------- */
       .school-hero {
@@ -4103,10 +4017,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
             Voltar
           </a>
-          <button class="publish-btn" id="openPublishBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            Publicar
-          </button>
         </div>
         <div class="news-head">
           <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
@@ -4150,10 +4060,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
             Todas as publicações
           </a>
-          <button class="publish-btn" id="openPublishBtn2" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            Publicar
-          </button>
         </div>
         <div class="news-head">
           <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
@@ -4389,36 +4295,6 @@
         <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
       </footer>
      </section>
-    </div>
-
-    <!-- ===== Painel: como publicar ===== -->
-    <div class="modal-overlay" id="publishModal" hidden role="dialog" aria-modal="true" aria-labelledby="publishTitle">
-      <div class="modal-card">
-        <div class="modal-head">
-          <div>
-            <h3 id="publishTitle">Como publicar</h3>
-            <p>Notícias, avisos e informações são publicados pela planilha oficial da 2ª DIREC.</p>
-          </div>
-          <button class="modal-close" id="closePublishBtn" type="button" aria-label="Fechar painel de publicação">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-        <ol class="publish-steps">
-          <li><span>Abra a <strong>planilha oficial de publicações</strong> com a conta que tem acesso de edição (só a equipe autorizada consegue publicar).</span></li>
-          <li><span>Na aba <code>Publicações</code>, adicione uma linha com data, categoria (<code>Notícia</code>, <code>Aviso</code> ou <code>Informação</code>), título, resumo, texto completo (um parágrafo por linha) e imagem relacionada ao conteúdo na coluna <code>imagem_url</code> — toda publicação precisa ter imagem; sem ela, entra a imagem institucional padrão. Informe também a fonte na coluna <code>fonte</code> — sem ela, aparece “Fonte: 2ª DIREC”. Link externo e autor são opcionais.</span></li>
-          <li><span>Para destacar no topo, marque <code>fixado = sim</code>. Para tirar do ar sem apagar, marque <code>publicado = nao</code>.</span></li>
-          <li><span>Marque <code>publicado = sim</code> e pronto: a publicação aparece aqui automaticamente, fixadas primeiro e depois da mais recente para a mais antiga.</span></li>
-        </ol>
-        <p class="modal-note"><strong>Enquanto a planilha estiver sem publicações</strong>, a lista mostra exemplos sinalizados para aprovar o visual. Assim que a primeira linha sair com <code>publicado = sim</code>, os exemplos somem e entram só as publicações reais.</p>
-        <a class="state-btn" href="https://docs.google.com/spreadsheets/d/1_lZnVrxWo8Q2ZAZqn8-v9eOLw40_uI9fXckYA9fSsV8/edit" target="_blank" rel="noopener" style="width:100%;justify-content:center;text-decoration:none;box-sizing:border-box">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
-          Abrir a planilha de publicações
-        </a>
-        <p style="margin:10px 0 0;text-align:center;font-size:0.8rem;color:var(--muted)">Abre em nova aba e pede login de editor.</p>
-        <div class="publish-actions">
-          <button class="state-btn" id="publishOkBtn" type="button">Entendi</button>
-        </div>
-      </div>
     </div>
 
     <script>
@@ -5221,44 +5097,6 @@
         searchEl.addEventListener("input", function () {
           searchTerm = searchEl.value;
           renderList();
-        });
-
-        /* ---------- Painel Publicar ----------
-           Sem senha no cliente: a proteção real de publicar é o
-           login de editor da planilha no Google — só a equipe
-           autorizada consegue editar e publicar. */
-        var modal = document.getElementById("publishModal");
-        var lastFocus = null;
-        function openPublishPanel(event) {
-          lastFocus = (event && event.currentTarget) || document.activeElement;
-          modal.hidden = false;
-          document.getElementById("closePublishBtn").focus();
-        }
-        function closeModal() {
-          modal.hidden = true;
-          if (lastFocus && lastFocus.focus) lastFocus.focus();
-        }
-        document.getElementById("openPublishBtn").addEventListener("click", openPublishPanel);
-        document.getElementById("openPublishBtn2").addEventListener("click", openPublishPanel);
-        document.getElementById("closePublishBtn").addEventListener("click", closeModal);
-        document.getElementById("publishOkBtn").addEventListener("click", closeModal);
-        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-        document.addEventListener("keydown", function (e) {
-          if (modal.hidden) return;
-          if (e.key === "Escape") { closeModal(); return; }
-          if (e.key === "Tab") {
-            var focusable = modal.querySelectorAll("a[href], button:not([disabled])");
-            if (!focusable.length) return;
-            var first = focusable[0];
-            var last = focusable[focusable.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-              e.preventDefault();
-              last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-              e.preventDefault();
-              first.focus();
-            }
-          }
         });
 
         route();

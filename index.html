@@ -3342,8 +3342,9 @@
       /* ---------- Fale com a 2ª DIREC (#fale-conosco) ----------
          Um assunto por botão: todos abrem o mesmo WhatsApp da
          diretoria, com o tema no começo da mensagem já pronta.
-         Refinamento contido nesta página: hierarquia, profundidade
-         em camadas e micro-interação de toque, sem mudar a identidade. */
+         Opção A: grade de assuntos em 2 colunas, com Matrícula e
+         transferência em destaque de largura total no topo e
+         "Outro assunto" como faixa de fechamento, também larga. */
       #viewContact .news-hero {
         padding: 22px 22px 30px;
         background:
@@ -3412,11 +3413,21 @@
         letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
       }
 
-      .contact-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+      .contact-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin: 0; padding: 0; list-style: none;
+      }
+      .contact-list > li { display: flex; min-width: 0; }
+      .contact-item--featured, .contact-item--wide { grid-column: 1 / -1; }
       .contact-card {
-        gap: 13px;
-        min-height: 74px;
-        padding: 13px 14px;
+        flex: 1; min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        min-height: 128px;
+        padding: 15px;
         background: linear-gradient(180deg, #ffffff 0%, #fffdf6 100%);
         border: 1px solid rgba(23, 30, 99, 0.1);
         border-radius: 20px;
@@ -3429,17 +3440,21 @@
       .contact-card::after {
         background: linear-gradient(105deg, transparent 34%, rgba(255, 212, 0, 0.13) 50%, transparent 66%);
       }
+      .contact-card .link-text { flex: none; width: 100%; margin-top: 12px; }
       .contact-card .link-title {
-        font-size: 1rem; font-weight: 800;
+        font-size: 0.98rem; font-weight: 800;
         letter-spacing: -0.015em; line-height: 1.22; color: var(--navy-deep);
       }
-      .contact-card .link-sub { margin-top: 4px; font-size: 0.83rem; line-height: 1.42; }
+      .contact-card .link-sub { margin-top: 4px; font-size: 0.8rem; line-height: 1.4; }
       .contact-card .arrow {
-        width: 36px; height: 36px;
+        position: absolute; top: 14px; right: 14px;
+        width: 30px; height: 30px;
         background: #f6f2e2;
         border: 1px solid rgba(23, 30, 99, 0.07);
         transition: transform 240ms var(--ease-out), background 200ms ease, color 200ms ease;
       }
+      .contact-card .arrow svg { width: 15px; height: 15px; }
+      .contact-card:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
       .contact-card:active {
         transform: translateY(1px) scale(0.986);
         border-color: rgba(23, 30, 99, 0.2);
@@ -3467,8 +3482,8 @@
 
       /* Ícones em squircle com gradiente contido por tema */
       .contact-card .tile {
-        width: 47px; height: 47px;
-        border-radius: 16px;
+        width: 52px; height: 52px;
+        border-radius: 17px;
         background: linear-gradient(145deg, #2c3aa8 0%, var(--navy) 58%, var(--navy-deep) 100%);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.28),
@@ -3476,7 +3491,7 @@
           0 9px 16px -8px rgba(23, 30, 99, 0.65);
         transition: transform 240ms var(--ease-out);
       }
-      .contact-card .tile svg { width: 22px; height: 22px; }
+      .contact-card .tile svg { width: 25px; height: 25px; }
       .contact-card .tile--contact-bus {
         background: linear-gradient(145deg, #4a6ef0 0%, var(--blue) 55%, #1c379e 100%);
         box-shadow:
@@ -3515,6 +3530,83 @@
           inset 0 -8px 14px rgba(43, 74, 203, 0.12),
           0 9px 16px -10px rgba(43, 74, 203, 0.45);
       }
+
+      /* Destaque de largura total: Matrícula e transferência */
+      .contact-card--featured {
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+        min-height: 94px;
+        padding: 17px 18px;
+        background:
+          radial-gradient(240px 140px at 96% -20%, rgba(255, 212, 0, 0.24), transparent 66%),
+          linear-gradient(150deg, #27359e 0%, var(--navy) 56%, var(--navy-deep) 100%);
+        border-color: rgba(255, 212, 0, 0.4);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.2),
+          0 16px 32px -16px rgba(16, 21, 74, 0.65);
+      }
+      .contact-card--featured::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.1px, transparent 1.2px);
+        background-size: 20px 20px;
+        -webkit-mask-image: linear-gradient(100deg, transparent 52%, #000 98%);
+        mask-image: linear-gradient(100deg, transparent 52%, #000 98%);
+        pointer-events: none;
+      }
+      .contact-card--featured .tile {
+        width: 56px; height: 56px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #ffe65c 0%, var(--yellow) 55%, #f0bd00 100%);
+        color: var(--navy-deep);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          inset 0 -8px 14px rgba(180, 130, 0, 0.22),
+          0 10px 18px -9px rgba(255, 212, 0, 0.55);
+      }
+      .contact-card--featured .tile svg { width: 27px; height: 27px; }
+      .contact-card--featured .link-text,
+      .contact-card--wide .link-text {
+        position: relative; z-index: 1;
+        flex: 1; width: auto; margin-top: 0;
+      }
+      .contact-card--featured .link-title { font-size: 1.06rem; color: #fff; }
+      .contact-card--featured .link-sub { font-size: 0.83rem; color: #d6dbff; }
+      .contact-card--featured .arrow,
+      .contact-card--wide .arrow {
+        position: relative; top: auto; right: auto; z-index: 1;
+        width: 36px; height: 36px;
+      }
+      .contact-card--featured .arrow {
+        background: var(--yellow);
+        border-color: transparent;
+        color: var(--navy-deep);
+      }
+      .contact-card--featured .arrow svg,
+      .contact-card--wide .arrow svg { width: 17px; height: 17px; }
+      .contact-card--featured:focus-visible { outline-color: var(--yellow); }
+      @media (hover: hover) and (pointer: fine) {
+        .contact-card--featured:hover {
+          border-color: rgba(255, 212, 0, 0.75);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.2),
+            0 20px 38px -16px rgba(16, 21, 74, 0.72);
+        }
+      }
+
+      /* Faixa de fechamento: Outro assunto */
+      .contact-card--wide {
+        flex-direction: row;
+        align-items: center;
+        gap: 13px;
+        min-height: 78px;
+        padding: 14px 16px;
+        background: linear-gradient(120deg, #eef1ff 0%, #ffffff 72%);
+        border-color: rgba(43, 74, 203, 0.18);
+      }
+      .contact-card--wide .tile { width: 48px; height: 48px; border-radius: 16px; }
+      .contact-card--wide .tile svg { width: 23px; height: 23px; }
+      .contact-card--wide .link-sub { font-size: 0.83rem; }
 
       .contact-alt-title {
         display: flex; align-items: center; gap: 12px;
@@ -3633,11 +3725,22 @@
         #viewContact .news-head p { font-size: 0.85rem; }
         #viewContact .news-body { padding: 21px 16px 10px; }
         .contact-intro { font-size: 0.91rem; }
-        .contact-card { gap: 11px; min-height: 70px; padding: 12px; }
-        .contact-card .tile { width: 44px; height: 44px; border-radius: 15px; }
-        .contact-card .link-title { font-size: 0.95rem; }
-        .contact-card .link-sub { font-size: 0.8rem; }
-        .contact-card .arrow { width: 32px; height: 32px; }
+        .contact-list { gap: 10px; }
+        .contact-card { min-height: 122px; padding: 13px; }
+        .contact-card .tile { width: 48px; height: 48px; border-radius: 16px; }
+        .contact-card .tile svg { width: 23px; height: 23px; }
+        .contact-card .link-text { margin-top: 10px; }
+        .contact-card .link-title { font-size: 0.93rem; }
+        .contact-card .link-sub { font-size: 0.78rem; }
+        .contact-card .arrow { top: 12px; right: 12px; width: 28px; height: 28px; }
+        .contact-card--featured { gap: 13px; min-height: 88px; padding: 15px 16px; }
+        .contact-card--featured .tile { width: 52px; height: 52px; border-radius: 17px; }
+        .contact-card--featured .link-title { font-size: 1rem; }
+        .contact-card--featured .link-sub { font-size: 0.8rem; }
+        .contact-card--wide { gap: 12px; min-height: 74px; padding: 13px 14px; }
+        .contact-card--wide .tile { width: 45px; height: 45px; }
+        .contact-card--featured .arrow,
+        .contact-card--wide .arrow { width: 34px; height: 34px; }
         .contact-action { min-height: 104px; padding: 13px; }
       }
     </style>
@@ -4199,8 +4302,8 @@
           <p class="contact-phone-seal">WhatsApp oficial <strong>(84) 3644-6418</strong></p>
         </div>
         <ul class="contact-list">
-          <li>
-            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20MATR%C3%8DCULA%2FTRANSFER%C3%8ANCIA.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Matrícula e transferência — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+          <li class="contact-item--featured">
+            <a class="link-card contact-card contact-card--featured" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20MATR%C3%8DCULA%2FTRANSFER%C3%8ANCIA.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Matrícula e transferência — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
               <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
               <span class="link-text">
                 <span class="link-title">Matrícula e transferência</span>
@@ -4213,8 +4316,8 @@
             <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20TRANSPORTE%20ESCOLAR.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0ARota%2Fponto%20%28se%20souber%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Transporte escolar — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
               <span class="tile tile--contact-bus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 11h16"/><path d="M8 18v2"/><path d="M16 18v2"/><circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" stroke="none"/></svg></span>
               <span class="link-text">
-                <span class="link-title">Transporte escolar</span>
-                <span class="link-sub">Rota, ponto e ônibus escolar</span>
+                <span class="link-title">Transporte</span>
+                <span class="link-sub">Rota, ponto e ônibus</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
@@ -4224,7 +4327,7 @@
               <span class="tile tile--contact-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
               <span class="link-text">
                 <span class="link-title">Documentos</span>
-                <span class="link-sub">Declaração, histórico escolar e comprovantes</span>
+                <span class="link-sub">Declaração e histórico</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
@@ -4233,8 +4336,8 @@
             <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20VIDA%20ESCOLAR%20DO%20ALUNO.%0ANome%3A%20___%0AAluno%28a%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0ATurma%2Fano%20%28se%20souber%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Vida escolar do aluno — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
               <span class="tile tile--contact-life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span>
               <span class="link-text">
-                <span class="link-title">Vida escolar do aluno</span>
-                <span class="link-sub">Frequência, rendimento e rotina do estudante</span>
+                <span class="link-title">Vida escolar</span>
+                <span class="link-sub">Frequência e notas</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
@@ -4243,14 +4346,14 @@
             <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20OUVIDORIA.%0ANome%20%28se%20quiser%20se%20identificar%29%3A%20___%0AEscola%2Fmunic%C3%ADpio%3A%20___%0AO%20que%20aconteceu%3A%20___" target="_blank" rel="noopener" aria-label="Ouvidoria e reclamações — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
               <span class="tile tile--contact-ombuds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
               <span class="link-text">
-                <span class="link-title">Ouvidoria e reclamações</span>
-                <span class="link-sub">Elogio, reclamação, denúncia ou sugestão</span>
+                <span class="link-title">Ouvidoria</span>
+                <span class="link-sub">Elogio ou reclamação</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
           </li>
-          <li>
-            <a class="link-card contact-card" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20OUTRO.%0ANome%3A%20___%0AEscola%2Fmunic%C3%ADpio%20%28se%20tiver%20rela%C3%A7%C3%A3o%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Outro assunto — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
+          <li class="contact-item--wide">
+            <a class="link-card contact-card contact-card--wide" href="https://wa.me/558436446418?text=Ol%C3%A1%2C%202%C2%AA%20DIREC%21%20Meu%20assunto%20%C3%A9%20OUTRO.%0ANome%3A%20___%0AEscola%2Fmunic%C3%ADpio%20%28se%20tiver%20rela%C3%A7%C3%A3o%29%3A%20___%0AMinha%20d%C3%BAvida%3A%20___" target="_blank" rel="noopener" aria-label="Outro assunto — abrir o WhatsApp da 2ª DIREC com a mensagem pronta (abre em nova aba)">
               <span class="tile tile--contact-other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
               <span class="link-text">
                 <span class="link-title">Outro assunto</span>

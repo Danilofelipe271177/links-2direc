@@ -725,8 +725,98 @@
         .enroll-btn:hover { transform: none; }
       }
 
+
+      /* ---------- Grupos por público ---------- */
+      .group { margin-top: 32px; }
+      .group--students { margin-top: 6px; }
+      .group-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 13px;
+        font-size: 0.98rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .group-head::after {
+        content: "";
+        flex: 1;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--yellow), transparent);
+      }
+      .group-head-icon {
+        flex: none;
+        width: 30px; height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--yellow-soft);
+        color: var(--navy);
+      }
+      .group-head-icon svg { width: 17px; height: 17px; }
+      .group .cities { margin-top: 26px; }
+
+      /* ---------- Sede: como chegar + ligar num cartão só ---------- */
+      .sede-card {
+        padding: 16px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+      }
+      .sede-top { display: flex; align-items: center; gap: 14px; }
+      .sede-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .sede-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 56px;
+        padding: 9px 8px;
+        border-radius: 15px;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 240ms var(--spring), background 220ms ease,
+          border-color 220ms ease, box-shadow 220ms ease;
+      }
+      .sede-btn svg { flex: none; width: 19px; height: 19px; }
+      .sede-btn-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+      .sede-btn-name { font-size: 0.9rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+      .sede-btn-sub { font-size: 0.72rem; font-weight: 600; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .sede-btn--route {
+        background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400);
+        color: var(--navy-deep);
+        box-shadow: 0 8px 18px rgba(255, 212, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+      .sede-btn--route .sede-btn-sub { color: #5c4a00; }
+      .sede-btn--route:hover { transform: translateY(-2px); }
+      .sede-btn--call {
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        color: var(--navy);
+      }
+      .sede-btn--call .sede-btn-sub { color: var(--muted); }
+      .sede-btn--call:hover { transform: translateY(-2px); border-color: var(--navy-2); background: var(--yellow-soft); }
+      .sede-btn:active { transform: scale(0.97); transition-duration: 90ms; }
+      .sede-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+      .sede-btn-sub.call-copied { color: var(--navy-2); font-weight: 800; }
+      @media (max-width: 380px) {
+        .sede-card { padding: 14px; }
+        .sede-btn { gap: 7px; padding: 9px 6px; }
+        .sede-btn-name { font-size: 0.86rem; }
+        .sede-btn-sub { font-size: 0.69rem; }
+      }
+
       /* ---------- Links rápidos do professor ---------- */
-      .teacher-links { margin-top: 28px; }
+      .teacher-links { margin-top: 32px; }
       .teacher-links h2 {
         display: flex;
         align-items: center;
@@ -807,7 +897,7 @@
 
       /* ---------- Municípios ---------- */
       .cities { margin-top: 34px; }
-      .cities h2 {
+      .cities h2, .cities h3 {
         display: flex;
         align-items: center;
         gap: 10px;
@@ -816,7 +906,7 @@
         font-weight: 800;
         letter-spacing: -0.01em;
       }
-      .cities h2::after {
+      .cities h2::after, .cities h3::after {
         content: "";
         flex: 1;
         height: 3px;
@@ -3610,127 +3700,168 @@
             </a>
           </div>
         </section>
-        <ul class="links">
-          <li class="rise">
-            <a class="link-card link-card--featured" href="#noticias" aria-label="Abrir notícias, avisos e informações oficiais">
-              <svg class="premium-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
-                <circle cx="130" cy="56" r="44" stroke="rgba(255,255,255,0.14)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>
-                <use href="#gear" x="92" y="-14" width="112" height="112" color="rgba(255,212,0,0.15)"/>
-                <g fill="rgba(255,255,255,0.5)">
-                  <circle cx="52" cy="26" r="2.2"/><circle cx="74" cy="88" r="2"/><circle cx="38" cy="64" r="1.8"/>
-                </g>
-                <circle cx="82" cy="18" r="3" fill="rgba(255,212,0,0.85)"/>
-              </svg>
-              <span class="tile tile--yellow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="link-title"><span class="featured-title-line">Notícias, avisos e</span><span class="featured-title-line">informações oficiais</span></span>
-                <span class="link-sub">Publicações da 2ª DIREC</span>
-              </span>
-              <span class="badge featured-badge">Oficial</span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <!-- Oculto enquanto o banner de matrícula 2027 está ativo
-               (até 15/01/2027); o JS o traz de volta em 16/01. -->
-          <li class="rise" id="calHomeItem" hidden>
-            <a class="link-card link-card--calendar" id="calHomeCard" href="#calendario" aria-label="Calendário e prazos — matrícula, transferência, ano letivo e recessos">
-              <svg class="premium-art premium-art--calendar" viewBox="0 0 168 148" fill="none" aria-hidden="true">
-                <defs>
-                  <pattern id="calDayDots" width="17" height="17" patternUnits="userSpaceOnUse">
-                    <circle cx="2.5" cy="2.5" r="1.7" fill="rgba(23,30,99,0.2)"/>
-                  </pattern>
-                </defs>
-                <rect x="58" y="6" width="110" height="136" fill="url(#calDayDots)"/>
-                <circle cx="66" cy="118" r="12" stroke="rgba(23,30,99,0.45)" stroke-width="2"/>
-                <circle cx="66" cy="118" r="3.2" fill="rgba(23,30,99,0.75)"/>
-                <circle cx="127" cy="108" r="10" stroke="rgba(23,30,99,0.3)" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>
-              </svg>
-              <span class="tile tile--yellow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 16 2 2 4-4"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="cal-eyebrow-row">
-                  <span class="cal-eyebrow">Calendário e prazos</span>
-                  <span class="cal-state-pill" id="calHomeState" hidden>Próximo prazo</span>
+        <section class="group group--students" aria-labelledby="grupo-estudantes">
+          <h2 class="group-head rise" id="grupo-estudantes"><span class="group-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Estudantes e famílias</h2>
+          <ul class="links">
+            <li class="rise">
+              <a class="link-card" href="#fale-conosco" aria-label="WhatsApp da 2ª DIREC — escolha o assunto e a mensagem já vai pronta">
+                <span class="tile tile--whats">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+                  <span class="pulse-dot" aria-hidden="true"></span>
                 </span>
-                <span class="link-title" id="calHomeTitle">Matrícula, transferência e ano letivo</span>
-                <span class="link-sub" id="calHomeSub">Veja as datas oficiais da rede estadual</span>
-              </span>
-              <span class="cal-count" id="calHomeCount" hidden>
-                <strong id="calHomeDays"></strong>
-                <span id="calHomeDaysLabel"></span>
-              </span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <li class="rise">
-            <a class="link-card" href="#fale-conosco" aria-label="WhatsApp da 2ª DIREC — escolha o assunto e a mensagem já vai pronta">
-              <span class="tile tile--whats">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-                <span class="pulse-dot" aria-hidden="true"></span>
-              </span>
+                <span class="link-text">
+                  <span class="link-title">WhatsApp da 2ª DIREC</span>
+                  <span class="link-sub">Escolha o assunto · (84) 3644-6418</span>
+                </span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <!-- Oculto enquanto o banner de matrícula 2027 está ativo
+                 (até 15/01/2027); o JS o traz de volta em 16/01. -->
+            <li class="rise" id="calHomeItem" hidden>
+              <a class="link-card link-card--calendar" id="calHomeCard" href="#calendario" aria-label="Calendário e prazos — matrícula, transferência, ano letivo e recessos">
+                <svg class="premium-art premium-art--calendar" viewBox="0 0 168 148" fill="none" aria-hidden="true">
+                  <defs>
+                    <pattern id="calDayDots" width="17" height="17" patternUnits="userSpaceOnUse">
+                      <circle cx="2.5" cy="2.5" r="1.7" fill="rgba(23,30,99,0.2)"/>
+                    </pattern>
+                  </defs>
+                  <rect x="58" y="6" width="110" height="136" fill="url(#calDayDots)"/>
+                  <circle cx="66" cy="118" r="12" stroke="rgba(23,30,99,0.45)" stroke-width="2"/>
+                  <circle cx="66" cy="118" r="3.2" fill="rgba(23,30,99,0.75)"/>
+                  <circle cx="127" cy="108" r="10" stroke="rgba(23,30,99,0.3)" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>
+                </svg>
+                <span class="tile tile--yellow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 16 2 2 4-4"/></svg>
+                </span>
+                <span class="link-text">
+                  <span class="cal-eyebrow-row">
+                    <span class="cal-eyebrow">Calendário e prazos</span>
+                    <span class="cal-state-pill" id="calHomeState" hidden>Próximo prazo</span>
+                  </span>
+                  <span class="link-title" id="calHomeTitle">Matrícula, transferência e ano letivo</span>
+                  <span class="link-sub" id="calHomeSub">Veja as datas oficiais da rede estadual</span>
+                </span>
+                <span class="cal-count" id="calHomeCount" hidden>
+                  <strong id="calHomeDays"></strong>
+                  <span id="calHomeDaysLabel"></span>
+                </span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li class="rise">
+              <a class="link-card link-card--featured" href="#noticias" aria-label="Abrir notícias, avisos e informações oficiais">
+                <svg class="premium-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
+                  <circle cx="130" cy="56" r="44" stroke="rgba(255,255,255,0.14)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+                  <use href="#gear" x="92" y="-14" width="112" height="112" color="rgba(255,212,0,0.15)"/>
+                  <g fill="rgba(255,255,255,0.5)">
+                    <circle cx="52" cy="26" r="2.2"/><circle cx="74" cy="88" r="2"/><circle cx="38" cy="64" r="1.8"/>
+                  </g>
+                  <circle cx="82" cy="18" r="3" fill="rgba(255,212,0,0.85)"/>
+                </svg>
+                <span class="tile tile--yellow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+                </span>
+                <span class="link-text">
+                  <span class="link-title"><span class="featured-title-line">Notícias, avisos e</span><span class="featured-title-line">informações oficiais</span></span>
+                  <span class="link-sub">Publicações da 2ª DIREC</span>
+                </span>
+                <span class="badge featured-badge">Oficial</span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+          </ul>
+          <section class="cities" id="cities" aria-labelledby="cities-title">
+            <h3 id="cities-title">Municípios e escolas</h3>
+            <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome, toque nos tracinhos da barra de busca para filtrar por etapa, EJA ou curso técnico, veja todas no mapa, ou toque em um município — e toque numa escola para ver endereço, telefone e etapas ofertadas.</p>
+            <a class="map-entry" href="#mapa" aria-label="Ver no mapa — as 41 escolas estaduais nos 12 municípios">
+              <svg class="map-entry-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
+                <path d="M6 92 C42 78 52 96 82 72 C108 51 118 62 150 34" stroke="rgba(255,212,0,0.55)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+                <path d="M18 24 C56 34 92 18 128 30 C146 36 156 30 164 22" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
+                <path d="M10 52 C48 44 84 58 122 48 C142 43 154 48 164 42" stroke="rgba(255,255,255,0.12)" stroke-width="1.6"/>
+                <g fill="rgba(255,255,255,0.5)">
+                  <circle cx="34" cy="66" r="2.4"/><circle cx="66" cy="40" r="2"/><circle cx="104" cy="84" r="2.2"/><circle cx="132" cy="58" r="1.8"/>
+                </g>
+                <g transform="translate(82 58)">
+                  <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,212,0,0.92)"/>
+                  <circle cx="0" cy="-7" r="4" fill="#10154a"/>
+                </g>
+                <g transform="translate(140 22) scale(0.72)">
+                  <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,255,255,0.85)"/>
+                  <circle cx="0" cy="-7" r="4" fill="#171e63"/>
+                </g>
+                <g transform="translate(24 84) scale(0.6)">
+                  <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,255,255,0.6)"/>
+                  <circle cx="0" cy="-7" r="4" fill="#171e63"/>
+                </g>
+              </svg>
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <span class="link-text">
-                <span class="link-title">WhatsApp da 2ª DIREC</span>
-                <span class="link-sub">Escolha o assunto · (84) 3644-6418</span>
+                <span class="link-title">Ver no mapa <span class="map-entry-badge">41 escolas • 12 municípios</span></span>
+                <span class="link-sub">Toque num pino ou ache a escola mais perto de você</span>
               </span>
               <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
             </a>
-          </li>
-          <li class="rise">
-            <a class="link-card" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener">
-              <span class="tile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="link-title">Instagram oficial</span>
-                <span class="link-sub">@2direc_rn · bastidores e conquistas das escolas</span>
-              </span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <li class="rise">
-            <a class="link-card" href="https://www.educacao.rn.gov.br/postagem/contatos/" target="_blank" rel="noopener">
-              <span class="tile tile--blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="link-title">Contatos da SEEC/RN</span>
-                <span class="link-sub">Telefones das unidades e das DIRECs</span>
-              </span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <li class="rise">
-            <a class="link-card" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Tenente%20Os%C3%B3rio%2C%20115%2C%20Santos%20Reis%2C%20Parnamirim%2FRN%2C%2059141-025" target="_blank" rel="noopener">
-              <span class="tile tile--yellow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="link-title">Como chegar</span>
-                <span class="link-sub">Rua Tenente Osório, 115 · Santos Reis, Parnamirim/RN · CEP 59141-025</span>
-              </span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-          <li class="rise">
-            <a class="link-card" id="callCard" href="tel:+558436446418" aria-label="Ligar para a 2ª DIREC: (84) 3644-6418">
-              <span class="tile tile--soft">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-              </span>
-              <span class="link-text">
-                <span class="link-title">Ligar para a 2ª DIREC</span>
-                <span class="link-sub" id="callSub">(84) 3644-6418</span>
-              </span>
-              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </a>
-          </li>
-        </ul>
+            <div class="school-search-wrap" id="schoolSearchWrap">
+              <div class="school-search">
+                <label class="sr-only" for="schoolSearch">Buscar escola</label>
+                <svg class="school-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="schoolSearch" type="search" placeholder="Buscar escola…" autocomplete="off" aria-controls="schoolResults" />
+                <button type="button" class="school-search-clear" id="schoolSearchClear" aria-label="Apagar texto da busca" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <button type="button" class="school-filter-toggle" id="schoolFilterToggle" aria-label="Filtros" aria-expanded="false" aria-controls="filterPanel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8"/><path d="M18 6h2"/><circle cx="15" cy="6" r="2.2"/><path d="M4 12h2"/><path d="M12 12h8"/><circle cx="9" cy="12" r="2.2"/><path d="M4 18h10"/><path d="M20 18h0"/><circle cx="17" cy="18" r="2.2"/></svg>
+                  <span class="school-filter-badge" id="schoolFilterBadge" aria-hidden="true" hidden>1</span>
+                </button>
+              </div>
+              <div class="active-filter-row" id="activeFilterRow" hidden>
+                <button type="button" class="active-filter-seal" id="activeFilterSeal">
+                  <span id="activeFilterSealLabel"></span>
+                  <span class="seal-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                </button>
+              </div>
+              <div class="filter-panel" id="filterPanel" role="group" aria-label="Opções de filtros de escolas" hidden>
+                <div class="filter-panel-head">
+                  <span class="filter-panel-title">Filtrar escolas</span>
+                  <button type="button" class="filter-panel-clear" id="filterPanelClear">Limpar filtros</button>
+                </div>
+                <div class="school-filters" id="schoolFilters" role="group" aria-label="Filtrar escolas por etapa, EJA ou cursos técnicos"></div>
+                <div class="course-filters" id="courseFilters" role="group" aria-label="Filtrar por curso técnico" hidden></div>
+              </div>
+            </div>
+            <p class="sr-only" id="schoolSearchStatus" role="status" aria-live="polite"></p>
+            <div id="schoolResults" hidden></div>
+            <ul class="city-chips" id="cityChips">
+              <li><button type="button" class="city-chip sede" data-city="parnamirim" aria-expanded="false" aria-controls="schoolsPanel">Parnamirim <span class="sede-tag">· sede</span> <span class="city-count" aria-label="13 escolas">13</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="arez" aria-expanded="false" aria-controls="schoolsPanel">Arez <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="baia-formosa" aria-expanded="false" aria-controls="schoolsPanel">Baía Formosa <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="canguaretama" aria-expanded="false" aria-controls="schoolsPanel">Canguaretama <span class="city-count" aria-label="5 escolas">5</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="goianinha" aria-expanded="false" aria-controls="schoolsPanel">Goianinha <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="monte-alegre" aria-expanded="false" aria-controls="schoolsPanel">Monte Alegre <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="nisia-floresta" aria-expanded="false" aria-controls="schoolsPanel">Nísia Floresta <span class="city-count" aria-label="4 escolas">4</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="sao-jose-de-mipibu" aria-expanded="false" aria-controls="schoolsPanel">São José de Mipibu <span class="city-count" aria-label="7 escolas">7</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="senador-georgino-avelino" aria-expanded="false" aria-controls="schoolsPanel">Senador Georgino Avelino <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="tibau-do-sul" aria-expanded="false" aria-controls="schoolsPanel">Tibau do Sul <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="vera-cruz" aria-expanded="false" aria-controls="schoolsPanel">Vera Cruz <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+              <li><button type="button" class="city-chip" data-city="vila-flor" aria-expanded="false" aria-controls="schoolsPanel">Vila Flor <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            </ul>
+            <div id="schoolsPanel" hidden></div>
+          </section>
+        </section>
 
         <section class="teacher-links" aria-labelledby="teacher-title">
-          <h2 id="teacher-title">Para o professor</h2>
+          <h2 class="group-head rise" id="teacher-title"><span class="group-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span>Professores e gestores</h2>
           <ul class="teacher-grid">
+            <li>
+              <a class="teacher-card" href="https://sigeduc.rn.gov.br/" target="_blank" rel="noopener" aria-label="SIGEduc — Sistema Integrado de Gestão da Educação (abre em nova aba)">
+                <span class="tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>
+                </span>
+                <span class="teacher-name">SIGEduc</span>
+                <span class="teacher-sub">Gestão escolar</span>
+              </a>
+            </li>
             <li>
               <a class="teacher-card" href="https://portaldoservidor.rn.gov.br/" target="_blank" rel="noopener" aria-label="Contracheque — Portal do Servidor do RN (abre em nova aba)">
                 <span class="tile tile--yellow">
@@ -3749,94 +3880,66 @@
                 <span class="teacher-sub">Site oficial</span>
               </a>
             </li>
-            <li>
-              <a class="teacher-card" href="https://sigeduc.rn.gov.br/" target="_blank" rel="noopener" aria-label="SIGEduc — Sistema Integrado de Gestão da Educação (abre em nova aba)">
-                <span class="tile">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>
-                </span>
-                <span class="teacher-name">SIGEduc</span>
-                <span class="teacher-sub">Gestão escolar</span>
-              </a>
-            </li>
           </ul>
         </section>
 
-        <section class="cities" id="cities" aria-labelledby="cities-title">
-          <h2 id="cities-title">Municípios e escolas</h2>
-          <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome, toque nos tracinhos da barra de busca para filtrar por etapa, EJA ou curso técnico, veja todas no mapa, ou toque em um município — e toque numa escola para ver endereço, telefone e etapas ofertadas.</p>
-          <a class="map-entry" href="#mapa" aria-label="Ver no mapa — as 41 escolas estaduais nos 12 municípios">
-            <svg class="map-entry-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
-              <path d="M6 92 C42 78 52 96 82 72 C108 51 118 62 150 34" stroke="rgba(255,212,0,0.55)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
-              <path d="M18 24 C56 34 92 18 128 30 C146 36 156 30 164 22" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
-              <path d="M10 52 C48 44 84 58 122 48 C142 43 154 48 164 42" stroke="rgba(255,255,255,0.12)" stroke-width="1.6"/>
-              <g fill="rgba(255,255,255,0.5)">
-                <circle cx="34" cy="66" r="2.4"/><circle cx="66" cy="40" r="2"/><circle cx="104" cy="84" r="2.2"/><circle cx="132" cy="58" r="1.8"/>
-              </g>
-              <g transform="translate(82 58)">
-                <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,212,0,0.92)"/>
-                <circle cx="0" cy="-7" r="4" fill="#10154a"/>
-              </g>
-              <g transform="translate(140 22) scale(0.72)">
-                <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,255,255,0.85)"/>
-                <circle cx="0" cy="-7" r="4" fill="#171e63"/>
-              </g>
-              <g transform="translate(24 84) scale(0.6)">
-                <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="0" cy="-7" r="4" fill="#171e63"/>
-              </g>
-            </svg>
-            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <span class="link-text">
-              <span class="link-title">Ver no mapa <span class="map-entry-badge">41 escolas • 12 municípios</span></span>
-              <span class="link-sub">Toque num pino ou ache a escola mais perto de você</span>
-            </span>
-            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-          </a>
-          <div class="school-search-wrap" id="schoolSearchWrap">
-            <div class="school-search">
-              <label class="sr-only" for="schoolSearch">Buscar escola</label>
-              <svg class="school-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="schoolSearch" type="search" placeholder="Buscar escola…" autocomplete="off" aria-controls="schoolResults" />
-              <button type="button" class="school-search-clear" id="schoolSearchClear" aria-label="Apagar texto da busca" hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-              </button>
-              <button type="button" class="school-filter-toggle" id="schoolFilterToggle" aria-label="Filtros" aria-expanded="false" aria-controls="filterPanel">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8"/><path d="M18 6h2"/><circle cx="15" cy="6" r="2.2"/><path d="M4 12h2"/><path d="M12 12h8"/><circle cx="9" cy="12" r="2.2"/><path d="M4 18h10"/><path d="M20 18h0"/><circle cx="17" cy="18" r="2.2"/></svg>
-                <span class="school-filter-badge" id="schoolFilterBadge" aria-hidden="true" hidden>1</span>
-              </button>
-            </div>
-            <div class="active-filter-row" id="activeFilterRow" hidden>
-              <button type="button" class="active-filter-seal" id="activeFilterSeal">
-                <span id="activeFilterSealLabel"></span>
-                <span class="seal-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
-              </button>
-            </div>
-            <div class="filter-panel" id="filterPanel" role="group" aria-label="Opções de filtros de escolas" hidden>
-              <div class="filter-panel-head">
-                <span class="filter-panel-title">Filtrar escolas</span>
-                <button type="button" class="filter-panel-clear" id="filterPanelClear">Limpar filtros</button>
+        <section class="group" aria-labelledby="grupo-institucional">
+          <h2 class="group-head rise" id="grupo-institucional"><span class="group-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 3 9 5H3Z"/></svg></span>Institucional</h2>
+          <ul class="links">
+            <li class="rise">
+              <a class="link-card" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener">
+                <span class="tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <span class="link-text">
+                  <span class="link-title">Instagram oficial</span>
+                  <span class="link-sub">@2direc_rn · bastidores e conquistas das escolas</span>
+                </span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li class="rise">
+              <a class="link-card" href="https://www.educacao.rn.gov.br/postagem/contatos/" target="_blank" rel="noopener">
+                <span class="tile tile--blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7"/></svg>
+                </span>
+                <span class="link-text">
+                  <span class="link-title">Contatos da SEEC/RN</span>
+                  <span class="link-sub">Telefones das unidades e das DIRECs</span>
+                </span>
+                <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li class="rise">
+              <div class="sede-card">
+                <div class="sede-top">
+                  <span class="tile tile--yellow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <span class="link-text">
+                    <span class="link-title">Sede da 2ª DIREC</span>
+                    <span class="link-sub">Rua Tenente Osório, 115 · Santos Reis, Parnamirim/RN · CEP 59141-025</span>
+                  </span>
+                </div>
+                <div class="sede-actions">
+                  <a class="sede-btn sede-btn--route" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Tenente%20Os%C3%B3rio%2C%20115%2C%20Santos%20Reis%2C%20Parnamirim%2FRN%2C%2059141-025" target="_blank" rel="noopener" aria-label="Como chegar à sede da 2ª DIREC — Rua Tenente Osório, 115, Santos Reis, Parnamirim/RN (abre em nova aba)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-8-8 19-2.5-8.5Z"/><path d="M11.5 13.5 21 3"/></svg>
+                    <span class="sede-btn-text">
+                      <span class="sede-btn-name">Como chegar</span>
+                      <span class="sede-btn-sub">Abrir no mapa</span>
+                    </span>
+                  </a>
+                  <a class="sede-btn sede-btn--call" id="callCard" href="tel:+558436446418" aria-label="Ligar para a 2ª DIREC: (84) 3644-6418">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                    <span class="sede-btn-text">
+                      <span class="sede-btn-name">Ligar</span>
+                      <span class="sede-btn-sub" id="callSub">(84) 3644-6418</span>
+                    </span>
+                  </a>
+                </div>
               </div>
-              <div class="school-filters" id="schoolFilters" role="group" aria-label="Filtrar escolas por etapa, EJA ou cursos técnicos"></div>
-              <div class="course-filters" id="courseFilters" role="group" aria-label="Filtrar por curso técnico" hidden></div>
-            </div>
-          </div>
-          <p class="sr-only" id="schoolSearchStatus" role="status" aria-live="polite"></p>
-          <div id="schoolResults" hidden></div>
-          <ul class="city-chips" id="cityChips">
-            <li><button type="button" class="city-chip sede" data-city="parnamirim" aria-expanded="false" aria-controls="schoolsPanel">Parnamirim <span class="sede-tag">· sede</span> <span class="city-count" aria-label="13 escolas">13</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="arez" aria-expanded="false" aria-controls="schoolsPanel">Arez <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="baia-formosa" aria-expanded="false" aria-controls="schoolsPanel">Baía Formosa <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="canguaretama" aria-expanded="false" aria-controls="schoolsPanel">Canguaretama <span class="city-count" aria-label="5 escolas">5</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="goianinha" aria-expanded="false" aria-controls="schoolsPanel">Goianinha <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="monte-alegre" aria-expanded="false" aria-controls="schoolsPanel">Monte Alegre <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="nisia-floresta" aria-expanded="false" aria-controls="schoolsPanel">Nísia Floresta <span class="city-count" aria-label="4 escolas">4</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="sao-jose-de-mipibu" aria-expanded="false" aria-controls="schoolsPanel">São José de Mipibu <span class="city-count" aria-label="7 escolas">7</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="senador-georgino-avelino" aria-expanded="false" aria-controls="schoolsPanel">Senador Georgino Avelino <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="tibau-do-sul" aria-expanded="false" aria-controls="schoolsPanel">Tibau do Sul <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="vera-cruz" aria-expanded="false" aria-controls="schoolsPanel">Vera Cruz <span class="city-count" aria-label="2 escolas">2</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
-            <li><button type="button" class="city-chip" data-city="vila-flor" aria-expanded="false" aria-controls="schoolsPanel">Vila Flor <span class="city-count" aria-label="1 escola">1</span><svg class="city-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+            </li>
           </ul>
-          <div id="schoolsPanel" hidden></div>
         </section>
 
         <div class="share-row" id="shareRow">

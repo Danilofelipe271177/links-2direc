@@ -1217,23 +1217,26 @@
       }
       /* ---------- Busca global (topo da página principal) ----------
          Fechada, é só uma lupa discreta: botão circular
-         azul-marinho com ícone amarelo, encostado na borda
-         inferior do hero e alinhado à direita, sem inflar a
-         tela. Ao tocar, o círculo se expande para a esquerda
-         virando a barra completa (pílula branca, lupa em círculo
-         amarelo-claro, foco azul-marinho com anel amarelo) e os
-         resultados abrem num cartão logo abaixo, agrupados por
-         tipo, empurrando o banner — nunca cobrindo o conteúdo.
-         Fechar (X, Esc ou tocar fora sem texto) volta à lupa. */
+         azul-marinho com ícone amarelo, alinhado à direita numa
+         faixa própria logo abaixo do hero. Ao tocar, o círculo
+         se expande para a esquerda virando a barra completa
+         (pílula branca, lupa em círculo amarelo-claro, foco
+         azul-marinho com anel amarelo) e os resultados abrem num
+         cartão logo abaixo, agrupados por tipo. Nos dois estados
+         a busca fica inteiramente abaixo do hero, com respiro,
+         empurrando o banner — nunca sobreposta aos chips do hero
+         (seguidores/municípios) nem ao banner. Fechar (X, Esc ou
+         tocar fora sem texto) volta à lupa. */
+      /* Respiro entre a borda inferior do hero e a faixa da busca:
+         18px, sem margem negativa montando a lupa/barra no hero. */
+      #viewHome > main { padding-top: 18px; }
       .global-search-wrap {
         position: relative;
         z-index: 2;
-        /* Fechada, a lupa monta na borda inferior do hero para
-           quase não empurrar o banner para baixo. */
-        margin: -42px 0 8px;
-        transition: margin 420ms var(--ease-out);
+        margin: 0 0 10px;
+        transition: margin-bottom 420ms var(--ease-out);
       }
-      .global-search-wrap.is-open { margin: -27px 0 14px; }
+      .global-search-wrap.is-open { margin-bottom: 14px; }
       .global-search {
         position: relative;
         width: 48px; height: 48px;
@@ -1241,7 +1244,7 @@
         border-radius: 999px;
         background: linear-gradient(150deg, var(--navy-2), var(--navy-deep));
         border: 1.5px solid var(--yellow);
-        box-shadow: 0 10px 22px rgba(16, 21, 74, 0.35);
+        box-shadow: 0 8px 18px rgba(16, 21, 74, 0.22);
         transition: width 460ms var(--spring), height 360ms var(--ease-out),
           background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
       }

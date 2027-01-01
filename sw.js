@@ -1,4 +1,6 @@
-const CACHE="links-2direc-v1";const CORE=["./","./index.html","./profile.jpg","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+const CACHE="links-2direc-v2";const CORE=["./","./index.html","./profile.jpg","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("./index.html"))))});
+self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():""}}const title=d.title||"2ª DIREC — nova publicação";e.waitUntil(self.registration.showNotification(title,{body:d.body||"",icon:"./icon-192.png",badge:"./icon-192.png",image:d.image||undefined,data:{url:d.url||"./#noticias"}}))});
+self.addEventListener("notificationclick",e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||"./#noticias";e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{for(const c of cs){if("focus" in c){c.navigate(url);return c.focus()}}return clients.openWindow(url)}))});

@@ -1992,6 +1992,110 @@
         .install-btn { width: 100%; }
       }
       @media print { .install-card { display: none; } }
+      /* Avisos de publicação nova (notificações push): mesma
+         família visual do card de instalação, logo abaixo dele,
+         sem competir com os destaques. O JS no fim da página
+         mostra o estado real do aparelho (ativado, bloqueado,
+         não suportado, iPhone sem instalar, prévia). */
+      .push-card {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin: 14px auto 4px;
+        padding: 16px;
+        text-align: left;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--card-shadow);
+      }
+      .push-icon {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: var(--navy);
+        color: var(--yellow);
+      }
+      .push-icon svg { width: 25px; height: 25px; }
+      .push-card.is-active .push-icon { background: var(--yellow); color: var(--navy-deep); }
+      .push-text { min-width: 0; flex: 1 1 220px; }
+      .push-text h2 {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .push-text p {
+        margin: 4px 0 0;
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .push-status { font-weight: 600; color: var(--navy-2); }
+      .push-status:empty { display: none; }
+      /* Ações em linha própria, largura total: a folha tem no
+         máximo 480px, então botão ao lado do texto (com rótulos
+         longos como "Disponível na página publicada") espremeria
+         a leitura. Ativado, "Avisos ativados" e "Desativar
+         avisos" dividem a linha. */
+      .push-actions {
+        flex: 1 1 100%;
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .push-btn {
+        flex: 1;
+        min-height: 46px;
+        padding: 11px 18px;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--navy);
+        border: 2px solid var(--navy);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 220ms ease, transform 260ms var(--spring);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .push-btn:hover:not(:disabled) { background: var(--navy-2); transform: translateY(-2px); }
+      .push-btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 90ms; }
+      .push-btn:focus-visible, .push-off-btn:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      .push-btn:disabled { cursor: default; opacity: 0.75; }
+      .push-card.is-active .push-btn {
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border-color: var(--yellow);
+        opacity: 1;
+      }
+      .push-off-btn {
+        flex: 1;
+        min-height: 46px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--navy);
+        background: transparent;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 220ms ease, border-color 220ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .push-off-btn:hover:not(:disabled) { background: var(--yellow-soft); border-color: var(--navy-2); }
+      .push-off-btn:disabled { cursor: default; opacity: 0.6; }
+      @media print { .push-card { display: none; } }
       /* Cada tela ocupa a altura toda da folha e o rodapé assenta
          no fim dela: em tela curta não sobra papel embaixo do
          rodapé, e em tela longa o respiro de 30px antes dele vem
@@ -4879,6 +4983,25 @@
             <button class="install-dismiss" id="installDismiss" type="button" aria-label="Agora não — fechar o convite para instalar o aplicativo">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
+          </section>
+          <!-- Avisos de publicação nova (push): o JS no fim da
+               página decide o estado — ativar, ativado (com
+               desativar), bloqueado, não suportado, iPhone sem
+               o aplicativo instalado ou prévia. Tocar no aviso
+               abre direto a postagem (#noticias/<id>). -->
+          <section class="push-card" id="pushCard" aria-labelledby="pushTitle">
+            <span class="push-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </span>
+            <div class="push-text">
+              <h2 id="pushTitle">Receber avisos de publicações</h2>
+              <p>Um aviso no celular a cada publicação nova da 2ª DIREC. Ao tocar nele, você abre direto a postagem.</p>
+              <p class="push-status" id="pushStatus" role="status" aria-live="polite"></p>
+            </div>
+            <div class="push-actions">
+              <button class="push-btn" id="pushBtn" type="button">Ativar notificações</button>
+              <button class="push-off-btn" id="pushOffBtn" type="button" hidden>Desativar avisos</button>
+            </div>
           </section>
         </div>
       </main>
@@ -8406,6 +8529,18 @@
     <script>
       (function () {
         "use strict";
+        /* ====================================================
+           NOTIFICAÇÕES PUSH — configuração (trocar na publicação)
+           PUSH_SUBSCRIBE_URL: endereço do Apps Script que guarda
+           as inscrições e dispara os avisos de publicação nova.
+           Enquanto estiver o placeholder abaixo, o card mostra
+           "avisos em preparação" e ninguém é inscrito pela metade.
+           PUSH_VAPID_PUBLIC_KEY: chave pública VAPID do serviço
+           de envio (a privada fica só no servidor de envio).
+           ==================================================== */
+        var PUSH_SUBSCRIBE_URL = "https://script.google.com/macros/s/AKfycbyqMczC-oioxHikRz_VSjRjV5ALLithDSwrEynk0F9nzZhrDmvqMs2KsDRn2RVggR7c/exec";
+        var PUSH_VAPID_PUBLIC_KEY = "BPP4HTIP5iwqzf5E8wezbEt3q2Oiqj-q05_8uztxsbL1NV6bSLSlZPj6yAIiQhPONOYCRRUOy6a2pHxU5A_r6TE";
+
         /* ---------- Aplicativo instalável (PWA) ----------
            O convite só aparece quando o navegador oferece a
            instalação (beforeinstallprompt: Android/Chrome), no
@@ -8516,7 +8651,7 @@
         /* ---------- Funcionamento offline ----------
            O service worker só existe no endereço publicado
            (sw.js na raiz do GitHub Pages; na prévia ele fica em
-           data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIDLCqiBESVJFQyDCtyBMaW5rcyBvZmljaWFpcyDigJQgc2VydmljZSB3b3JrZXIgKFBXQSkKCiAgIFB1YmxpY2HDp8OjbyBubyBHaXRIdWIgUGFnZXM6IGVzdGUgYXJxdWl2byB2YWkgcGFyYSBhIFJBSVogZG8KICAgcmVwb3NpdMOzcmlvIChzdy5qcywgYW8gbGFkbyBkbyBpbmRleC5odG1sKSwgcG9ycXVlIG8gZXNjb3BvCiAgIGRlIHVtIHNlcnZpY2Ugd29ya2VyIMOpIGEgcGFzdGEgb25kZSBlbGUgZXN0w6EuIE8gbWFuaWZlc3RvIGUKICAgb3Mgw61jb25lcyBmaWNhbSBlbSBhc3NldHMvIChhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QpLgoKICAgRXN0cmF0w6lnaWE6CiAgIC0gTmF2ZWdhw6fDo28gKGEgcMOhZ2luYSk6IHJlZGUgcHJpbWVpcm8sIGNhY2hlIGNvbW8gcmVzZXJ2YS4KICAgICBPbmxpbmUsIGEgcGVzc29hIHNlbXByZSB2w6ogYSB2ZXJzw6NvIG1haXMgbm92YSBwdWJsaWNhZGE7CiAgICAgb2ZmbGluZSwgYWJyZSBhIMO6bHRpbWEgdmVyc8OjbyBndWFyZGFkYS4KICAgLSBBcnF1aXZvcyBkYSBwcsOzcHJpYSBww6FnaW5hICjDrWNvbmVzLCBpbWFnZW5zLCBtYW5pZmVzdG8pOgogICAgIGNhY2hlIHByaW1laXJvLCBhdHVhbGl6YW5kbyBlbSBzZWd1bmRvIHBsYW5vLgogICAtIE5vdMOtY2lhcyAocGxhbmlsaGEgZG8gR29vZ2xlKTogcmVkZSBwcmltZWlybzsgb2ZmbGluZSwKICAgICBtb3N0cmEgYSDDumx0aW1hIGxlaXR1cmEgZ3VhcmRhZGEuIFNlbSBsZWl0dXJhIGFudGVyaW9yLAogICAgIGEgcMOhZ2luYSBleGliZSBhIG1lbnNhZ2VtIGFtaWfDoXZlbCBkZSBzZW0gaW50ZXJuZXQuCiAgIC0gRm9udGVzIGUgYmlibGlvdGVjYXMgZXh0ZXJuYXM6IGNhY2hlIHByaW1laXJvLCBjb20KICAgICBhdHVhbGl6YcOnw6NvIGVtIHNlZ3VuZG8gcGxhbm8uCiAgIEFvIHB1YmxpY2FyIHVtYSBtdWRhbsOnYSBncmFuZGUsIHRyb3F1ZSBvIG7Dum1lcm8gZGEgdmVyc8OjbwogICBhYmFpeG8gcGFyYSBsaW1wYXIgY2FjaGVzIGFudGlnb3MuCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKdmFyIENBQ0hFX1ZFUlNJT04gPSAidjEiOwp2YXIgQ0FDSEVfUEFHRSA9ICIyZGlyZWMtcGFnaW5hLSIgKyBDQUNIRV9WRVJTSU9OOwp2YXIgQ0FDSEVfQVNTRVRTID0gIjJkaXJlYy1hcnF1aXZvcy0iICsgQ0FDSEVfVkVSU0lPTjsKdmFyIENBQ0hFX05FV1MgPSAiMmRpcmVjLW5vdGljaWFzLSIgKyBDQUNIRV9WRVJTSU9OOwp2YXIgS05PV05fQ0FDSEVTID0gW0NBQ0hFX1BBR0UsIENBQ0hFX0FTU0VUUywgQ0FDSEVfTkVXU107CgovKiBHdWFyZGFkb3MgasOhIG5hIGluc3RhbGHDp8Ojby4gQ2FkYSB1bSBwb3Igc2k6IHNlIHVtIGNhbWluaG8gbsOjbwogICBleGlzdGlyIG5hIHB1YmxpY2HDp8OjbyAoZXguOiBwcm9maWxlLmpwZyBuYSByYWl6IMOXIGFzc2V0cy8pLAogICBvcyBkZW1haXMgY29udGludWFtIGVudHJhbmRvIGUgYSBpbnN0YWxhw6fDo28gbsOjbyBmYWxoYS4gKi8KdmFyIFBSRUNBQ0hFID0gWwogICIuLyIsCiAgIi4vaW5kZXguaHRtbCIsCiAgIi4vYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9hc3NldHMvaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvaWNvbi01MTIucG5nIiwKICAiLi9hc3NldHMvaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLAogICIuL3Byb2ZpbGUuanBnIiwKICAiLi9hc3NldHMvcHJvZmlsZS5qcGciLAogICIuL3NoYXJlLmpwZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFX1BBR0UpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbCgKICAgICAgICBQUkVDQUNIRS5tYXAoZnVuY3Rpb24gKHVybCkgewogICAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogY2FtaW5obyBhdXNlbnRlOiBzZWd1ZSAqLyB9KTsKICAgICAgICB9KQogICAgICApOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChuYW1lcykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoCiAgICAgICAgbmFtZXMubWFwKGZ1bmN0aW9uIChuYW1lKSB7CiAgICAgICAgICByZXR1cm4gS05PV05fQ0FDSEVTLmluZGV4T2YobmFtZSkgPT09IC0xID8gY2FjaGVzLmRlbGV0ZShuYW1lKSA6IG51bGw7CiAgICAgICAgfSkKICAgICAgKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBwdXRJbkNhY2hlKGNhY2hlTmFtZSwgcmVxdWVzdCwgcmVzcG9uc2UpIHsKICBpZiAoIXJlc3BvbnNlIHx8IChyZXNwb25zZS5zdGF0dXMgIT09IDIwMCAmJiByZXNwb25zZS50eXBlICE9PSAib3BhcXVlIikpIHJldHVybjsKICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgY2FjaGVzLm9wZW4oY2FjaGVOYW1lKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgY2FjaGUucHV0KHJlcXVlc3QsIGNvcHkpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogY2FjaGUgY2hlaW86IHNlZ3VlIHNlbSBndWFyZGFyICovIH0pOwogIH0pOwp9CgovKiBSZWRlIHByaW1laXJvOyBzZW0gcmVkZSwgYSDDumx0aW1hIGPDs3BpYSBndWFyZGFkYS4gKi8KZnVuY3Rpb24gbmV0d29ya0ZpcnN0KHJlcXVlc3QsIGNhY2hlTmFtZSkgewogIHJldHVybiBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgcHV0SW5DYWNoZShjYWNoZU5hbWUsIHJlcXVlc3QsIHJlc3BvbnNlKTsKICAgIHJldHVybiByZXNwb25zZTsKICB9KS5jYXRjaChmdW5jdGlvbiAoZXJyKSB7CiAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICBpZiAoY2FjaGVkKSByZXR1cm4gY2FjaGVkOwogICAgICB0aHJvdyBlcnI7CiAgICB9KTsKICB9KTsKfQoKLyogQ2FjaGUgcHJpbWVpcm8gKGFicmUgcsOhcGlkbyBlIG9mZmxpbmUpLCBhdHVhbGl6YW5kbyBhdHLDoXMuICovCmZ1bmN0aW9uIHN0YWxlV2hpbGVSZXZhbGlkYXRlKHJlcXVlc3QsIGNhY2hlTmFtZSkgewogIHJldHVybiBjYWNoZXMubWF0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgIHB1dEluQ2FjaGUoY2FjaGVOYW1lLCByZXF1ZXN0LCByZXNwb25zZSk7CiAgICAgIHJldHVybiByZXNwb25zZTsKICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgfSk7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwoKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxdWVzdC51cmwpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQogIGlmICh1cmwucHJvdG9jb2wgIT09ICJodHRwczoiICYmIHVybC5wcm90b2NvbCAhPT0gImh0dHA6IikgcmV0dXJuOwoKICAvKiBBIHDDoWdpbmEgZW0gc2k6IHNlbXByZSBhIG1haXMgbm92YSBxdWFuZG8gaMOhIHJlZGUuICovCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIG5ldHdvcmtGaXJzdChyZXF1ZXN0LCBDQUNIRV9QQUdFKS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiLi9pbmRleC5odG1sIikudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBOb3TDrWNpYXM6IGEgcGxhbmlsaGEgcMO6YmxpY2EgbGlkYSBwZWxhIHDDoWdpbmEuICovCiAgaWYgKHVybC5ob3N0bmFtZSA9PT0gImRvY3MuZ29vZ2xlLmNvbSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKG5ldHdvcmtGaXJzdChyZXF1ZXN0LCBDQUNIRV9ORVdTKSk7CiAgICByZXR1cm47CiAgfQoKICAvKiBBcnF1aXZvcyBkYSBwcsOzcHJpYSBww6FnaW5hLiAqLwogIGlmICh1cmwub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoc3RhbGVXaGlsZVJldmFsaWRhdGUocmVxdWVzdCwgQ0FDSEVfQVNTRVRTKSk7CiAgICByZXR1cm47CiAgfQoKICAvKiBGb250ZXMsIGJpYmxpb3RlY2FzIGRvIG1hcGEgZSBpbWFnZW5zIGRhcyBwdWJsaWNhw6fDtWVzOgogICAgIGd1YXJkYWRhcyBkZXBvaXMgZGEgcHJpbWVpcmEgdmlzaXRhLiBBenVsZWpvcyBkbyBtYXBhCiAgICAgKHRpbGUub3BlbnN0cmVldG1hcC5vcmcpIGZpY2FtIGRlIGZvcmEgcGFyYSBuw6NvIGVuY2hlcgogICAgIG8gYXBhcmVsaG87IG8gbWFwYSBjb250aW51YSBwZWRpbmRvIHJlZGUsIGNvbW8gaG9qZS4gKi8KICB2YXIgaXNGb250ID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdzdGF0aWMuY29tIjsKICB2YXIgaXNMaWJyYXJ5ID0gL1wuKD86Y3NzfGpzKSQvaS50ZXN0KHVybC5wYXRobmFtZSk7CiAgdmFyIGlzSW1hZ2UgPSByZXF1ZXN0LmRlc3RpbmF0aW9uID09PSAiaW1hZ2UiICYmCiAgICAgICAgICAgICAgICB1cmwuaG9zdG5hbWUuaW5kZXhPZigidGlsZS4iKSAhPT0gMDsKICBpZiAoaXNGb250IHx8IGlzTGlicmFyeSB8fCBpc0ltYWdlKSB7CiAgICBldmVudC5yZXNwb25kV2l0aChzdGFsZVdoaWxlUmV2YWxpZGF0ZShyZXF1ZXN0LCBDQUNIRV9BU1NFVFMpKTsKICB9Cn0pOwo= e não é registrado, porque o escopo dele
+           data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIDLCqiBESVJFQyDCtyBMaW5rcyBvZmljaWFpcyDigJQgc2VydmljZSB3b3JrZXIgKFBXQSkKCiAgIFB1YmxpY2HDp8OjbyBubyBHaXRIdWIgUGFnZXM6IGVzdGUgYXJxdWl2byB2YWkgcGFyYSBhIFJBSVogZG8KICAgcmVwb3NpdMOzcmlvIChzdy5qcywgYW8gbGFkbyBkbyBpbmRleC5odG1sKSwgcG9ycXVlIG8gZXNjb3BvCiAgIGRlIHVtIHNlcnZpY2Ugd29ya2VyIMOpIGEgcGFzdGEgb25kZSBlbGUgZXN0w6EuIE8gbWFuaWZlc3RvIGUKICAgb3Mgw61jb25lcyBmaWNhbSBlbSBhc3NldHMvIChhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QpLgoKICAgRXN0cmF0w6lnaWE6CiAgIC0gTmF2ZWdhw6fDo28gKGEgcMOhZ2luYSk6IHJlZGUgcHJpbWVpcm8sIGNhY2hlIGNvbW8gcmVzZXJ2YS4KICAgICBPbmxpbmUsIGEgcGVzc29hIHNlbXByZSB2w6ogYSB2ZXJzw6NvIG1haXMgbm92YSBwdWJsaWNhZGE7CiAgICAgb2ZmbGluZSwgYWJyZSBhIMO6bHRpbWEgdmVyc8OjbyBndWFyZGFkYS4KICAgLSBBcnF1aXZvcyBkYSBwcsOzcHJpYSBww6FnaW5hICjDrWNvbmVzLCBpbWFnZW5zLCBtYW5pZmVzdG8pOgogICAgIGNhY2hlIHByaW1laXJvLCBhdHVhbGl6YW5kbyBlbSBzZWd1bmRvIHBsYW5vLgogICAtIE5vdMOtY2lhcyAocGxhbmlsaGEgZG8gR29vZ2xlKTogcmVkZSBwcmltZWlybzsgb2ZmbGluZSwKICAgICBtb3N0cmEgYSDDumx0aW1hIGxlaXR1cmEgZ3VhcmRhZGEuIFNlbSBsZWl0dXJhIGFudGVyaW9yLAogICAgIGEgcMOhZ2luYSBleGliZSBhIG1lbnNhZ2VtIGFtaWfDoXZlbCBkZSBzZW0gaW50ZXJuZXQuCiAgIC0gRm9udGVzIGUgYmlibGlvdGVjYXMgZXh0ZXJuYXM6IGNhY2hlIHByaW1laXJvLCBjb20KICAgICBhdHVhbGl6YcOnw6NvIGVtIHNlZ3VuZG8gcGxhbm8uCiAgIC0gQXZpc29zIGRlIHB1YmxpY2HDp8OjbyBub3ZhIChwdXNoKTogbyBzZXJ2acOnbyBkZSBlbnZpbwogICAgIG1hbmRhIHTDrXR1bG8sIHRleHRvLCBpbWFnZW0gKG9wY2lvbmFsKSBlIG8gZW5kZXJlw6dvIGRhCiAgICAgcG9zdGFnZW0gKCNub3RpY2lhcy88aWQ+KTsgdG9jYXIgbm8gYXZpc28gYWJyZS9mb2NhIGEKICAgICBww6FnaW5hIGRpcmV0byBuYSBwb3N0YWdlbS4KICAgQW8gcHVibGljYXIgdW1hIG11ZGFuw6dhIGdyYW5kZSwgdHJvcXVlIG8gbsO6bWVybyBkYSB2ZXJzw6NvCiAgIGFiYWl4byBwYXJhIGxpbXBhciBjYWNoZXMgYW50aWdvcy4KICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgp2YXIgQ0FDSEVfVkVSU0lPTiA9ICJ2MiI7CnZhciBDQUNIRV9QQUdFID0gIjJkaXJlYy1wYWdpbmEtIiArIENBQ0hFX1ZFUlNJT047CnZhciBDQUNIRV9BU1NFVFMgPSAiMmRpcmVjLWFycXVpdm9zLSIgKyBDQUNIRV9WRVJTSU9OOwp2YXIgQ0FDSEVfTkVXUyA9ICIyZGlyZWMtbm90aWNpYXMtIiArIENBQ0hFX1ZFUlNJT047CnZhciBLTk9XTl9DQUNIRVMgPSBbQ0FDSEVfUEFHRSwgQ0FDSEVfQVNTRVRTLCBDQUNIRV9ORVdTXTsKCi8qIEd1YXJkYWRvcyBqw6EgbmEgaW5zdGFsYcOnw6NvLiBDYWRhIHVtIHBvciBzaTogc2UgdW0gY2FtaW5obyBuw6NvCiAgIGV4aXN0aXIgbmEgcHVibGljYcOnw6NvIChleC46IHByb2ZpbGUuanBnIG5hIHJhaXogw5cgYXNzZXRzLyksCiAgIG9zIGRlbWFpcyBjb250aW51YW0gZW50cmFuZG8gZSBhIGluc3RhbGHDp8OjbyBuw6NvIGZhbGhhLiAqLwp2YXIgUFJFQ0FDSEUgPSBbCiAgIi4vIiwKICAiLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL2Fzc2V0cy9pY29uLTE5Mi5wbmciLAogICIuL2Fzc2V0cy9pY29uLTUxMi5wbmciLAogICIuL2Fzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICIuL2Fzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyIsCiAgIi4vcHJvZmlsZS5qcGciLAogICIuL2Fzc2V0cy9wcm9maWxlLmpwZyIsCiAgIi4vc2hhcmUuanBnIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfUEFHRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKAogICAgICAgIFBSRUNBQ0hFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBjYW1pbmhvIGF1c2VudGU6IHNlZ3VlICovIH0pOwogICAgICAgIH0pCiAgICAgICk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKG5hbWVzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbCgKICAgICAgICBuYW1lcy5tYXAoZnVuY3Rpb24gKG5hbWUpIHsKICAgICAgICAgIHJldHVybiBLTk9XTl9DQUNIRVMuaW5kZXhPZihuYW1lKSA9PT0gLTEgPyBjYWNoZXMuZGVsZXRlKG5hbWUpIDogbnVsbDsKICAgICAgICB9KQogICAgICApOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCmZ1bmN0aW9uIHB1dEluQ2FjaGUoY2FjaGVOYW1lLCByZXF1ZXN0LCByZXNwb25zZSkgewogIGlmICghcmVzcG9uc2UgfHwgKHJlc3BvbnNlLnN0YXR1cyAhPT0gMjAwICYmIHJlc3BvbnNlLnR5cGUgIT09ICJvcGFxdWUiKSkgcmV0dXJuOwogIHZhciBjb3B5ID0gcmVzcG9uc2UuY2xvbmUoKTsKICBjYWNoZXMub3BlbihjYWNoZU5hbWUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICBjYWNoZS5wdXQocmVxdWVzdCwgY29weSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBjYWNoZSBjaGVpbzogc2VndWUgc2VtIGd1YXJkYXIgKi8gfSk7CiAgfSk7Cn0KCi8qIFJlZGUgcHJpbWVpcm87IHNlbSByZWRlLCBhIMO6bHRpbWEgY8OzcGlhIGd1YXJkYWRhLiAqLwpmdW5jdGlvbiBuZXR3b3JrRmlyc3QocmVxdWVzdCwgY2FjaGVOYW1lKSB7CiAgcmV0dXJuIGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICBwdXRJbkNhY2hlKGNhY2hlTmFtZSwgcmVxdWVzdCwgcmVzcG9uc2UpOwogICAgcmV0dXJuIHJlc3BvbnNlOwogIH0pLmNhdGNoKGZ1bmN0aW9uIChlcnIpIHsKICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHRocm93IGVycjsKICAgIH0pOwogIH0pOwp9CgovKiBDYWNoZSBwcmltZWlybyAoYWJyZSByw6FwaWRvIGUgb2ZmbGluZSksIGF0dWFsaXphbmRvIGF0csOhcy4gKi8KZnVuY3Rpb24gc3RhbGVXaGlsZVJldmFsaWRhdGUocmVxdWVzdCwgY2FjaGVOYW1lKSB7CiAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgcHV0SW5DYWNoZShjYWNoZU5hbWUsIHJlcXVlc3QsIHJlc3BvbnNlKTsKICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICB9KTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXF1ZXN0ID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CgogIHZhciB1cmw7CiAgdHJ5IHsgdXJsID0gbmV3IFVSTChyZXF1ZXN0LnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKHVybC5wcm90b2NvbCAhPT0gImh0dHBzOiIgJiYgdXJsLnByb3RvY29sICE9PSAiaHR0cDoiKSByZXR1cm47CgogIC8qIEEgcMOhZ2luYSBlbSBzaTogc2VtcHJlIGEgbWFpcyBub3ZhIHF1YW5kbyBow6EgcmVkZS4gKi8KICBpZiAocmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgbmV0d29ya0ZpcnN0KHJlcXVlc3QsIENBQ0hFX1BBR0UpLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIE5vdMOtY2lhczogYSBwbGFuaWxoYSBww7pibGljYSBsaWRhIHBlbGEgcMOhZ2luYS4gKi8KICBpZiAodXJsLmhvc3RuYW1lID09PSAiZG9jcy5nb29nbGUuY29tIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgobmV0d29ya0ZpcnN0KHJlcXVlc3QsIENBQ0hFX05FV1MpKTsKICAgIHJldHVybjsKICB9CgogIC8qIEFycXVpdm9zIGRhIHByw7NwcmlhIHDDoWdpbmEuICovCiAgaWYgKHVybC5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSB7CiAgICBldmVudC5yZXNwb25kV2l0aChzdGFsZVdoaWxlUmV2YWxpZGF0ZShyZXF1ZXN0LCBDQUNIRV9BU1NFVFMpKTsKICAgIHJldHVybjsKICB9CgogIC8qIEZvbnRlcywgYmlibGlvdGVjYXMgZG8gbWFwYSBlIGltYWdlbnMgZGFzIHB1YmxpY2HDp8O1ZXM6CiAgICAgZ3VhcmRhZGFzIGRlcG9pcyBkYSBwcmltZWlyYSB2aXNpdGEuIEF6dWxlam9zIGRvIG1hcGEKICAgICAodGlsZS5vcGVuc3RyZWV0bWFwLm9yZykgZmljYW0gZGUgZm9yYSBwYXJhIG7Do28gZW5jaGVyCiAgICAgbyBhcGFyZWxobzsgbyBtYXBhIGNvbnRpbnVhIHBlZGluZG8gcmVkZSwgY29tbyBob2plLiAqLwogIHZhciBpc0ZvbnQgPSB1cmwuaG9zdG5hbWUgPT09ICJmb250cy5nb29nbGVhcGlzLmNvbSIgfHwKICAgICAgICAgICAgICAgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iOwogIHZhciBpc0xpYnJhcnkgPSAvXC4oPzpjc3N8anMpJC9pLnRlc3QodXJsLnBhdGhuYW1lKTsKICB2YXIgaXNJbWFnZSA9IHJlcXVlc3QuZGVzdGluYXRpb24gPT09ICJpbWFnZSIgJiYKICAgICAgICAgICAgICAgIHVybC5ob3N0bmFtZS5pbmRleE9mKCJ0aWxlLiIpICE9PSAwOwogIGlmIChpc0ZvbnQgfHwgaXNMaWJyYXJ5IHx8IGlzSW1hZ2UpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKHN0YWxlV2hpbGVSZXZhbGlkYXRlKHJlcXVlc3QsIENBQ0hFX0FTU0VUUykpOwogIH0KfSk7CgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAgQXZpc29zIGRlIHB1YmxpY2HDp8OjbyBub3ZhIChub3RpZmljYcOnw7VlcyBwdXNoKQoKICAgUGF5bG9hZCBlc3BlcmFkbyBkbyBzZXJ2acOnbyBkZSBlbnZpbyAoSlNPTik6CiAgIHsKICAgICAidGl0bGUiOiAiVMOtdHVsbyBkYSBwdWJsaWNhw6fDo28iLAogICAgICJib2R5IjogIlJlc3VtbyBjdXJ0byBkYSBwdWJsaWNhw6fDo28iLAogICAgICJpbWFnZSI6ICJodHRwczovL+KApi9pbWFnZW0tZGEtcHVibGljYWNhby5qcGciLCAgKG9wY2lvbmFsKQogICAgICJ1cmwiOiAiaHR0cHM6Ly9kYW5pbG9mZWxpcGUyNzExNzcuZ2l0aHViLmlvL2xpbmtzLTJkaXJlYy8jbm90aWNpYXMvPGlkPiIsCiAgICAgImlkIjogIjxpZCBkYSBwdWJsaWNhw6fDo28+IiAgICAgICAgICAgICAgICAgICAgICAob3BjaW9uYWwpCiAgIH0KICAgVGFtYsOpbSBhY2VpdGEgb3Mgbm9tZXMgZW0gcG9ydHVndcOqcyAodGl0dWxvLCBjb3Jwby90ZXh0bywKICAgaW1hZ2VtLCBsaW5rKSBlIHVybCByZWxhdGl2YSAoIiNub3RpY2lhcy88aWQ+IikuCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKZnVuY3Rpb24gcHVzaFBheWxvYWQoZXZlbnQpIHsKICB2YXIgZGF0YSA9IHt9OwogIGlmIChldmVudC5kYXRhKSB7CiAgICB0cnkgewogICAgICBkYXRhID0gZXZlbnQuZGF0YS5qc29uKCkgfHwge307CiAgICB9IGNhdGNoIChlKSB7CiAgICAgIHRyeSB7IGRhdGEgPSB7IGJvZHk6IGV2ZW50LmRhdGEudGV4dCgpIH07IH0gY2F0Y2ggKGUyKSB7IGRhdGEgPSB7fTsgfQogICAgfQogIH0KICBpZiAodHlwZW9mIGRhdGEgIT09ICJvYmplY3QiIHx8IGRhdGEgPT09IG51bGwpIGRhdGEgPSB7IGJvZHk6IFN0cmluZyhkYXRhKSB9OwogIHJldHVybiBkYXRhOwp9CgpmdW5jdGlvbiByZXNvbHZlUHVzaFVybChyYXdVcmwpIHsKICB2YXIgc2NvcGUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKICBpZiAoIXJhd1VybCkgcmV0dXJuIG5ldyBVUkwoIiNub3RpY2lhcyIsIHNjb3BlKS5ocmVmOwogIHRyeSB7CiAgICByZXR1cm4gbmV3IFVSTChyYXdVcmwsIHNjb3BlKS5ocmVmOwogIH0gY2F0Y2ggKGUpIHsKICAgIHJldHVybiBuZXcgVVJMKCIjbm90aWNpYXMiLCBzY29wZSkuaHJlZjsKICB9Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigicHVzaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciBkYXRhID0gcHVzaFBheWxvYWQoZXZlbnQpOwogIHZhciB0aXRsZSA9IGRhdGEudGl0bGUgfHwgZGF0YS50aXR1bG8gfHwgIjLCqiBESVJFQyDigJQgbm92YSBwdWJsaWNhw6fDo28iOwogIHZhciBib2R5ID0gZGF0YS5ib2R5IHx8IGRhdGEuY29ycG8gfHwgZGF0YS50ZXh0byB8fCBkYXRhLnJlc3VtbyB8fAogICAgIlRvcXVlIHBhcmEgbGVyIGEgcHVibGljYcOnw6NvLiI7CiAgdmFyIHRhcmdldFVybCA9IHJlc29sdmVQdXNoVXJsKGRhdGEudXJsIHx8IGRhdGEubGluayk7CiAgdmFyIGljb24gPSBkYXRhLmljb24gfHwgZGF0YS5pY29uZSB8fAogICAgbmV3IFVSTCgiYXNzZXRzL2ljb24tMTkyLnBuZyIsIHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKS5ocmVmOwogIHZhciBvcHRpb25zID0gewogICAgYm9keTogYm9keSwKICAgIGljb246IGljb24sCiAgICBiYWRnZTogbmV3IFVSTCgiYXNzZXRzL2ljb24tMTkyLnBuZyIsIHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKS5ocmVmLAogICAgdGFnOiBkYXRhLnRhZyB8fCAoZGF0YS5pZCA/ICIyZGlyZWMtIiArIGRhdGEuaWQgOiAiMmRpcmVjLXB1YmxpY2FjYW8iKSwKICAgIHJlbm90aWZ5OiBmYWxzZSwKICAgIHZpYnJhdGU6IFsxMjAsIDYwLCAxMjBdLAogICAgZGF0YTogeyB1cmw6IHRhcmdldFVybCB9CiAgfTsKICB2YXIgaW1hZ2UgPSBkYXRhLmltYWdlIHx8IGRhdGEuaW1hZ2VtOwogIGlmIChpbWFnZSkgb3B0aW9ucy5pbWFnZSA9IGltYWdlOwoKICBldmVudC53YWl0VW50aWwoc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbih0aXRsZSwgb3B0aW9ucykpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibm90aWZpY2F0aW9uY2xpY2siLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0VXJsID0gcmVzb2x2ZVB1c2hVcmwoCiAgICBldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwKICApOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgICAgdmFyIHNjb3BlID0gc2VsZi5yZWdpc3RyYXRpb24uc2NvcGU7CiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgICB2YXIgY2xpZW50ID0gY2xpZW50c1tpXTsKICAgICAgICAgIC8qIEphbmVsYS9hcHAgasOhIGFiZXJ0byBuZXN0YSBww6FnaW5hOiBmb2NhIGUgbmF2ZWdhCiAgICAgICAgICAgICBkaXJldG8gcGFyYSBhIHBvc3RhZ2VtLCBzZW0gYWJyaXIgb3V0cmEgYWJhLiAqLwogICAgICAgICAgaWYgKGNsaWVudC51cmwuaW5kZXhPZihzY29wZSkgPT09IDAgJiYgImZvY3VzIiBpbiBjbGllbnQpIHsKICAgICAgICAgICAgdmFyIGZvY3VzZWQgPSBjbGllbnQuZm9jdXMoKTsKICAgICAgICAgICAgaWYgKCJuYXZpZ2F0ZSIgaW4gY2xpZW50KSB7CiAgICAgICAgICAgICAgcmV0dXJuIGZvY3VzZWQudGhlbihmdW5jdGlvbiAoKSB7CiAgICAgICAgICAgICAgICByZXR1cm4gY2xpZW50Lm5hdmlnYXRlKHRhcmdldFVybCk7CiAgICAgICAgICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gZm9jdXNlZDsgfSk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIGZvY3VzZWQ7CiAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgewogICAgICAgICAgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldFVybCk7CiAgICAgICAgfQogICAgICAgIHJldHVybiBudWxsOwogICAgICB9KQogICk7Cn0pOwo= e não é registrado, porque o escopo dele
            não alcançaria a página). Se um dia a página ganhar
            domínio próprio, acrescente o domínio na lista
            publishedHost, no começo deste bloco. */
@@ -8527,6 +8662,217 @@
             });
           });
         }
+
+        /* ---------- Avisos de publicação nova (push) ----------
+           Ativar pede a permissão do navegador, inscreve o
+           aparelho no service worker (pushManager.subscribe com
+           a chave VAPID pública) e envia a inscrição em JSON
+           para o Apps Script (PUSH_SUBSCRIBE_URL, no topo deste
+           script), que guarda e dispara o aviso a cada
+           publicação nova. O toque no aviso abre a postagem
+           (handler notificationclick no sw.js).
+           No iPhone/iPad o push só existe com o aplicativo
+           instalado na Tela de Início (limitação da Apple);
+           sem instalar, o card instrui a instalar primeiro.
+           Na prévia (fora do endereço publicado) o service
+           worker não alcança a página, então o card mostra o
+           estado honesto em vez de fingir que ativou. */
+        var pushCard = document.getElementById("pushCard");
+        var pushBtn = document.getElementById("pushBtn");
+        var pushOffBtn = document.getElementById("pushOffBtn");
+        var pushStatus = document.getElementById("pushStatus");
+        var pushBusy = false;
+
+        function pushSupported() {
+          return "serviceWorker" in window.navigator &&
+            "PushManager" in window &&
+            "Notification" in window;
+        }
+        function pushConfigured() {
+          return PUSH_SUBSCRIBE_URL.indexOf("COLE_A_URL") === -1;
+        }
+        function setPushState(state, statusText) {
+          if (!pushCard || !pushBtn) return;
+          pushCard.classList.toggle("is-active", state === "active");
+          if (pushStatus) pushStatus.textContent = statusText || "";
+          if (pushOffBtn) pushOffBtn.hidden = state !== "active";
+          var labels = {
+            "default": "Ativar notificações",
+            "busy": "Ativando…",
+            "active": "✓ Avisos ativados",
+            "denied": "Notificações bloqueadas",
+            "unsupported": "Não disponível neste navegador",
+            "ios-install": "Instale o aplicativo primeiro",
+            "preview": "Disponível na página publicada",
+            "preparing": "Avisos em preparação"
+          };
+          pushBtn.textContent = labels[state] || labels["default"];
+          pushBtn.disabled = state !== "default";
+          if (pushOffBtn) pushOffBtn.disabled = false;
+        }
+        function urlBase64ToUint8Array(base64String) {
+          var padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+          var base64 = (base64String + padding)
+            .replace(/-/g, "+").replace(/_/g, "/");
+          var raw = window.atob(base64);
+          var output = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) {
+            output[i] = raw.charCodeAt(i);
+          }
+          return output;
+        }
+        function pushRegistration() {
+          return window.navigator.serviceWorker.register("sw.js")
+            .then(function () {
+              return window.navigator.serviceWorker.ready;
+            });
+        }
+        /* A inscrição vai em JSON; o Content-Type text/plain
+           evita o preflight de CORS que o Apps Script não
+           responde — lá, o corpo é lido de e.postData.contents
+           e interpretado como JSON. */
+        function sendSubscription(action, subscription) {
+          return window.fetch(PUSH_SUBSCRIBE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: action,
+              subscription: subscription.toJSON()
+            })
+          }).then(function (response) {
+            if (!response.ok) {
+              throw new Error("Serviço de avisos respondeu " + response.status);
+            }
+            return response;
+          });
+        }
+        function refreshPushState() {
+          if (!pushCard) return;
+          if (!publishedHost) {
+            setPushState("preview",
+              "Prévia: os avisos só funcionam na página publicada.");
+            return;
+          }
+          if (isIOS() && !isStandalone()) {
+            setPushState("ios-install",
+              "No iPhone, os avisos só funcionam com o aplicativo instalado: toque em Compartilhar e depois em Adicionar à Tela de Início. Abra pelo ícone e ative aqui.");
+            return;
+          }
+          if (!pushSupported()) {
+            setPushState("unsupported",
+              "Este navegador não oferece notificações para esta página.");
+            return;
+          }
+          if (!pushConfigured()) {
+            setPushState("preparing",
+              "O serviço de envio dos avisos está sendo conectado. Volte em breve para ativar.");
+            return;
+          }
+          if (window.Notification.permission === "denied") {
+            setPushState("denied",
+              "As notificações estão bloqueadas para esta página. Para liberar, abra as configurações do navegador (ou do aplicativo) e permita as notificações.");
+            return;
+          }
+          if (window.Notification.permission !== "granted") {
+            setPushState("default", "");
+            return;
+          }
+          /* Permissão já concedida: só mostra "ativado" se este
+             aparelho tiver uma inscrição de verdade. */
+          pushRegistration().then(function (registration) {
+            return registration.pushManager.getSubscription();
+          }).then(function (subscription) {
+            if (subscription) {
+              setPushState("active",
+                "Você será avisado neste aparelho a cada publicação nova.");
+            } else {
+              setPushState("default",
+                "Permissão concedida — toque para concluir a ativação neste aparelho.");
+            }
+          }).catch(function () {
+            setPushState("default", "");
+          });
+        }
+        function activatePush() {
+          if (pushBusy) return;
+          pushBusy = true;
+          setPushState("busy", "Pedindo permissão ao navegador…");
+          window.Notification.requestPermission().then(function (permission) {
+            if (permission === "denied") {
+              pushBusy = false;
+              refreshPushState();
+              return null;
+            }
+            if (permission !== "granted") {
+              pushBusy = false;
+              setPushState("default",
+                "Permissão não concedida. Toque em Ativar notificações quando quiser receber os avisos.");
+              return null;
+            }
+            setPushState("busy", "Inscrevendo este aparelho…");
+            return pushRegistration().then(function (registration) {
+              return registration.pushManager.getSubscription()
+                .then(function (existing) {
+                  if (existing) return existing;
+                  return registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)
+                  });
+                });
+            }).then(function (subscription) {
+              return sendSubscription("subscribe", subscription)
+                .then(function () { return subscription; })
+                .catch(function (err) {
+                  /* Sem guardar a inscrição no serviço, desfaz a
+                     inscrição local para não fingir que ativou. */
+                  return subscription.unsubscribe()
+                    .catch(function () { return false; })
+                    .then(function () { throw err; });
+                });
+            }).then(function () {
+              pushBusy = false;
+              setPushState("active",
+                "Pronto! Você será avisado neste aparelho a cada publicação nova.");
+            });
+          }).catch(function () {
+            pushBusy = false;
+            setPushState("default",
+              "Não foi possível ativar agora. Confira a conexão e toque em Ativar notificações para tentar de novo.");
+          });
+        }
+        function deactivatePush() {
+          if (pushBusy || !pushOffBtn) return;
+          pushBusy = true;
+          pushOffBtn.disabled = true;
+          pushOffBtn.textContent = "Desativando…";
+          pushRegistration().then(function (registration) {
+            return registration.pushManager.getSubscription();
+          }).then(function (subscription) {
+            if (!subscription) return null;
+            /* Avisa o serviço para parar de enviar; mesmo se o
+               aviso falhar, a inscrição local é cancelada e o
+               aparelho deixa de receber. */
+            return sendSubscription("unsubscribe", subscription)
+              .catch(function () { return null; })
+              .then(function () { return subscription.unsubscribe(); });
+          }).then(function () {
+            pushBusy = false;
+            pushOffBtn.textContent = "Desativar avisos";
+            setPushState("default",
+              "Avisos desativados neste aparelho. Você pode ativar de novo quando quiser.");
+          }).catch(function () {
+            pushBusy = false;
+            pushOffBtn.textContent = "Desativar avisos";
+            refreshPushState();
+            if (pushStatus) {
+              pushStatus.textContent =
+                "Não foi possível desativar agora. Tente de novo em instantes.";
+            }
+          });
+        }
+        if (pushBtn) pushBtn.addEventListener("click", activatePush);
+        if (pushOffBtn) pushOffBtn.addEventListener("click", deactivatePush);
+        refreshPushState();
       })();
     </script>
     <script>

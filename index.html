@@ -1216,76 +1216,128 @@
         outline: 3px solid var(--yellow); outline-offset: 2px;
       }
       /* ---------- Busca global (topo da página principal) ----------
-         Fechada, é só uma lupa discreta: botão circular
-         azul-marinho com ícone amarelo, alinhado à direita numa
-         faixa própria logo abaixo do hero. Ao tocar, o círculo
-         se expande para a esquerda virando a barra completa
-         (pílula branca, lupa em círculo amarelo-claro, foco
-         azul-marinho com anel amarelo) e os resultados abrem num
-         cartão logo abaixo, agrupados por tipo. Nos dois estados
-         a busca fica inteiramente abaixo do hero, com respiro,
-         empurrando o banner — nunca sobreposta aos chips do hero
-         (seguidores/municípios) nem ao banner. Fechar (X, Esc ou
-         tocar fora sem texto) volta à lupa. */
-      /* Respiro entre a borda inferior do hero e a faixa da busca:
-         18px, sem margem negativa montando a lupa/barra no hero. */
-      #viewHome > main { padding-top: 18px; }
+         Fechada, é só uma lupa dentro do hero, no canto superior
+         direito: só o ícone amarelo, sem círculo, fundo nem
+         borda em volta (o alvo de toque de 48px é invisível),
+         sem faixa vazia abaixo do hero — o banner vem logo em
+         seguida, a 16px. Ao tocar, a lupa some do canto e a
+         barra completa (pílula branca, lupa em círculo
+         amarelo-claro, foco azul-marinho com anel amarelo) abre
+         abaixo do hero, empurrando o banner para baixo, sem
+         sobrepor os chips; os resultados abrem num cartão logo
+         abaixo, agrupados por tipo. Fechar (X, Esc ou tocar
+         fora sem texto) recolhe a barra e a lupa volta ao canto
+         do hero. */
+      #viewHome > main { padding-top: 16px; }
+      /* A lupa no canto do hero: alvo de 48px, longe do avatar
+         centrado mesmo em 360px (avatar termina a 239px, a lupa
+         começa a 296px). */
+      .global-search-toggle {
+        position: absolute; top: 16px; right: 16px;
+        z-index: 3;
+        width: 48px; height: 48px;
+        display: grid; place-items: center;
+        padding: 0;
+        color: var(--yellow);
+        background: transparent;
+        border: 0;
+        border-radius: 12px;
+        box-shadow: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        /* backwards, sem fill final: depois da entrada o
+           transform fica livre para o some/volta da abertura. */
+        animation: hero-rise 620ms var(--spring) 520ms backwards;
+        transition: opacity 240ms ease, transform 320ms var(--spring),
+          color 220ms ease;
+      }
+      .global-search-toggle svg {
+        width: 24px; height: 24px;
+        filter: drop-shadow(0 2px 6px rgba(8, 10, 45, 0.45));
+      }
+      .global-search-toggle:hover { color: #ffe14d; }
+      .global-search-toggle:active { transform: scale(0.94); }
+      .global-search-toggle:focus-visible {
+        outline: 3px solid var(--yellow); outline-offset: 3px;
+      }
+      /* Barra aberta: a lupa sai do canto (e da tabulação, via JS) */
+      .global-search-toggle.is-hidden {
+        opacity: 0;
+        transform: scale(0.6);
+        pointer-events: none;
+      }
+      /* A barra mora no fluxo, abaixo do hero: fechada ocupa
+         altura zero (banner logo após o hero); aberta cresce e
+         empurra o banner. O respiro interno do colapso (padding
+         compensado por margem negativa) dá espaço para a sombra
+         e o anel de foco não serem cortados pela animação. */
       .global-search-wrap {
         position: relative;
         z-index: 2;
-        margin: 0 0 10px;
-        transition: margin-bottom 420ms var(--ease-out);
+        display: grid;
+        grid-template-rows: 0fr;
+        margin: 0;
+        visibility: hidden;
+        transition: grid-template-rows 400ms var(--ease-out),
+          margin 400ms var(--ease-out),
+          visibility 0s linear 400ms;
       }
-      .global-search-wrap.is-open { margin-bottom: 14px; }
+      .global-search-wrap.is-open {
+        grid-template-rows: 1fr;
+        margin: 0 0 14px;
+        visibility: visible;
+        transition: grid-template-rows 400ms var(--ease-out),
+          margin 400ms var(--ease-out),
+          visibility 0s;
+      }
+      .global-search-collapse {
+        overflow: hidden;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        transition: padding 400ms var(--ease-out),
+          margin 400ms var(--ease-out);
+      }
+      .global-search-wrap.is-open .global-search-collapse {
+        padding: 6px 6px 20px;
+        margin: -6px -6px -20px;
+      }
       .global-search {
         position: relative;
-        width: 48px; height: 48px;
-        margin-left: auto;
+        width: 100%; height: 54px;
         border-radius: 999px;
-        background: linear-gradient(150deg, var(--navy-2), var(--navy-deep));
-        border: 1.5px solid var(--yellow);
-        box-shadow: 0 8px 18px rgba(16, 21, 74, 0.22);
-        transition: width 460ms var(--spring), height 360ms var(--ease-out),
-          background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        box-shadow: 0 14px 30px rgba(16, 21, 74, 0.22);
+        opacity: 0;
+        transform: translateY(-8px) scale(0.985);
+        transition: opacity 260ms ease, transform 380ms var(--spring),
+          border-color 300ms ease, box-shadow 300ms ease;
       }
       .global-search-wrap.is-open .global-search {
-        width: 100%; height: 54px;
-        background: #fff;
-        border-color: var(--line);
-        box-shadow: 0 14px 30px rgba(16, 21, 74, 0.22);
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition-delay: 60ms, 60ms, 0ms, 0ms;
       }
       .global-search-wrap.is-open .global-search:focus-within {
         border-color: var(--navy-2);
         box-shadow: 0 16px 34px rgba(16, 21, 74, 0.28);
       }
-      /* A lupa: alvo de 48px fechada; aberta, vira o ícone da barra */
-      .global-search-toggle {
-        position: absolute; left: 0; top: 50%;
+      /* Ícone da barra aberta, no lugar onde a lupa pousa */
+      .global-search-icon {
+        position: absolute; left: 6px; top: 50%;
         transform: translateY(-50%);
         z-index: 2;
-        width: 100%; height: 100%;
-        display: grid; place-items: center;
-        padding: 0;
-        color: var(--yellow); background: transparent;
-        border: 0; border-radius: 999px; cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: width 460ms var(--spring), height 360ms var(--ease-out),
-          left 460ms var(--spring), background 260ms ease, color 260ms ease;
-      }
-      .global-search-toggle svg { width: 20px; height: 20px; transition: width 300ms ease, height 300ms ease; }
-      .global-search-toggle:hover { color: #ffe45c; }
-      .global-search-toggle:active { transform: translateY(-50%) scale(0.94); }
-      .global-search-toggle:focus-visible {
-        outline: 3px solid var(--yellow); outline-offset: 3px;
-      }
-      .global-search-wrap.is-open .global-search-toggle {
-        left: 6px;
         width: 42px; height: 42px;
+        display: grid; place-items: center;
+        border-radius: 50%;
         background: var(--yellow-soft);
         color: var(--navy);
+        pointer-events: none;
+        transition: background 260ms ease, color 260ms ease;
       }
-      .global-search-wrap.is-open .global-search-toggle svg { width: 19px; height: 19px; }
-      .global-search-wrap.is-open .global-search:focus-within .global-search-toggle {
+      .global-search-icon svg { width: 19px; height: 19px; }
+      .global-search-wrap.is-open .global-search:focus-within .global-search-icon {
         background: var(--yellow); color: var(--navy-deep);
       }
       .global-search input {
@@ -1474,10 +1526,11 @@
         .global-results { animation: none; }
         .global-spinner { animation-duration: 1.6s; }
         .global-empty-clear:hover { transform: none; }
-        .global-search-wrap, .global-search, .global-search-toggle,
-        .global-search-toggle svg, .global-search input,
-        .global-search-clear { transition: none; }
-        .global-search-toggle:active { transform: translateY(-50%); }
+        .global-search-wrap, .global-search-collapse, .global-search,
+        .global-search-toggle, .global-search-icon,
+        .global-search input,
+        .global-search-clear { transition: none; animation: none; }
+        .global-search-toggle:active { transform: none; }
       }
 
       /* ---------- Filtro inteligente de escolas ----------
@@ -4511,19 +4564,24 @@
             </span>
           </div>
         </div>
+        <!-- Busca global: a lupa mora dentro do hero, no canto
+             superior direito. Ao tocar, a barra abre abaixo do
+             hero (no main, empurrando o banner): um campo só para
+             escolas, notícias e avisos, prazos do calendário e
+             atalhos/serviços. As notícias só são lidas da planilha
+             quando a pessoa começa a buscar. -->
+        <button type="button" class="global-search-toggle" id="globalSearchToggle" aria-label="Buscar" aria-expanded="false" aria-controls="globalSearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
       </header>
 
       <main>
-        <!-- Busca global: fechada, é só a lupa discreta no topo;
-             ao tocar, ela se expande virando a barra completa,
-             um campo só para escolas, notícias e avisos, prazos
-             do calendário e atalhos/serviços. As notícias só são
-             lidas da planilha quando a pessoa começa a buscar. -->
         <div class="global-search-wrap" id="globalSearchWrap" role="search">
+         <div class="global-search-collapse">
           <div class="global-search">
-            <button type="button" class="global-search-toggle" id="globalSearchToggle" aria-label="Buscar" aria-expanded="false" aria-controls="globalSearch">
+            <span class="global-search-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            </button>
+            </span>
             <label class="sr-only" id="globalSearchLabel" for="globalSearch" hidden>Buscar em tudo: escola, notícia, prazo ou serviço</label>
             <input id="globalSearch" type="search" placeholder="Buscar escola, prazo, serviço…" autocomplete="off" enterkeyhint="search" tabindex="-1" aria-hidden="true" aria-controls="globalResults" aria-expanded="false" />
             <button type="button" class="global-search-clear" id="globalSearchClear" aria-label="Fechar busca" tabindex="-1" aria-hidden="true">
@@ -4532,6 +4590,7 @@
           </div>
           <p class="sr-only" id="globalSearchStatus" role="status" aria-live="polite"></p>
           <div class="global-results" id="globalResults" hidden></div>
+         </div>
         </div>
         <section class="enroll-banner rise" id="enrollBanner" aria-labelledby="enrollTitle">
           <div class="enroll-top">
@@ -8476,8 +8535,9 @@
 
         /* ============================================================
            Busca global da página principal
-           Uma lupa discreta no topo que, ao ser tocada, se
-           expande virando a barra de busca: um campo só,
+           Uma lupa no canto superior direito do hero que, ao
+           ser tocada, abre a barra de busca abaixo do hero:
+           um campo só,
            buscando em tudo:
            as 41 escolas (nome, município, etapas, EJA e cursos),
            notícias/avisos da planilha (título e resumo, lidos sob
@@ -8497,20 +8557,25 @@
         var status = document.getElementById("globalSearchStatus");
         if (!wrap || !toggleBtn || !input || !clearBtn || !resultsBox) return;
 
-        /* ---------- Lupa que vira barra ----------
-           Fechada, só a lupa aparece (campo e X fora da ordem de
-           tabulação e da leitura assistiva). Abrir expande a
-           barra com animação e já foca o campo — o foco é
-           síncrono no toque, para o teclado do celular abrir
-           junto. Fechar limpa texto e resultados e volta a ser
-           só a lupa; pelo X ou Esc, o foco retorna à lupa. */
+        /* ---------- Lupa no hero que abre a barra ----------
+           Fechada, só a lupa aparece no canto superior direito
+           do hero (campo e X fora da ordem de tabulação e da
+           leitura assistiva). Abrir recolhe a lupa do canto e
+           expande a barra abaixo do hero, empurrando o banner,
+           e já foca o campo — o foco é síncrono no toque, para
+           o teclado do celular abrir junto. Fechar limpa texto
+           e resultados, recolhe a barra e a lupa volta ao canto
+           do hero; pelo X ou Esc, o foco retorna à lupa. */
         function searchIsOpen() {
           return wrap.classList.contains("is-open");
         }
         function openSearch() {
           if (searchIsOpen()) { input.focus(); return; }
           wrap.classList.add("is-open");
+          toggleBtn.classList.add("is-hidden");
           toggleBtn.setAttribute("aria-expanded", "true");
+          toggleBtn.setAttribute("aria-hidden", "true");
+          toggleBtn.tabIndex = -1;
           if (label) label.hidden = false;
           input.removeAttribute("aria-hidden");
           input.tabIndex = 0;
@@ -8523,7 +8588,10 @@
           input.value = "";
           closeResults();
           wrap.classList.remove("is-open");
+          toggleBtn.classList.remove("is-hidden");
           toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.removeAttribute("aria-hidden");
+          toggleBtn.tabIndex = 0;
           if (label) label.hidden = true;
           input.setAttribute("aria-hidden", "true");
           input.tabIndex = -1;
@@ -8535,10 +8603,12 @@
         /* Tocar fora fecha só sem texto: com texto, a busca e os
            resultados ficam onde estão. O fechamento espera o
            clique completar, para a página não se mexer debaixo
-           do dedo no meio do toque. */
+           do dedo no meio do toque. A lupa fica fora da barra
+           (mora no hero), então o toque nela não conta como fora. */
         document.addEventListener("click", function (event) {
           if (!searchIsOpen() || input.value.trim()) return;
-          if (!wrap.contains(event.target)) closeSearch(false);
+          if (!wrap.contains(event.target) &&
+              !toggleBtn.contains(event.target)) closeSearch(false);
         });
         /* Esc fecha de qualquer ponto da busca (campo ou resultado) */
         wrap.addEventListener("keydown", function (event) {

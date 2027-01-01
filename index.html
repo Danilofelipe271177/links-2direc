@@ -1529,20 +1529,111 @@
         transition: opacity 280ms ease, transform 380ms var(--spring);
       }
       .share-feedback.show { opacity: 1; transform: translateY(0); }
+      /* Rodapé-assinatura: faixa azul-marinho que fecha a página ecoando
+         o topo, com a engrenagem em medalhão e hierarquia em dois níveis. */
       footer {
+        position: relative;
+        overflow: hidden;
+        margin-top: 30px;
+        padding: 26px 24px 28px;
         text-align: center;
-        padding: 14px 28px 30px;
-        font-size: 0.78rem;
-        line-height: 1.6;
-        color: var(--muted);
+        color: #c6cbf0;
+        background:
+          radial-gradient(300px 150px at 50% -40px, rgba(255, 212, 0, 0.22), transparent 68%),
+          radial-gradient(rgba(255, 255, 255, 0.07) 1.1px, transparent 1.2px),
+          linear-gradient(168deg, var(--navy-2), var(--navy) 55%, var(--navy-deep));
+        background-size: auto, 18px 18px, auto;
+        border-radius: 30px 30px 0 0;
+        box-shadow: inset 0 1px 0 rgba(255, 212, 0, 0.55);
       }
-      footer .foot-gear {
-        width: 22px; height: 22px;
-        color: #d9a800;
-        margin-bottom: 6px;
-        animation: spin 24s linear infinite;
+      footer ::selection { background: var(--yellow); color: var(--navy-deep); }
+      footer .foot-mark {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px; height: 46px;
+        margin-bottom: 13px;
+        border-radius: 50%;
+        background: rgba(255, 212, 0, 0.12);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 212, 0, 0.5), 0 8px 18px rgba(8, 10, 45, 0.35);
       }
-      footer strong { color: var(--navy); }
+      footer .foot-gear { width: 25px; height: 25px; color: var(--yellow); }
+      footer .foot-ghost {
+        position: absolute;
+        right: -44px; bottom: -58px;
+        width: 158px; height: 158px;
+        color: rgba(255, 255, 255, 0.055);
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        footer .foot-gear { animation: spin 24s linear infinite; }
+        footer .foot-ghost { animation: spin 90s linear infinite reverse; }
+      }
+      footer .foot-name {
+        position: relative;
+        z-index: 1;
+        display: block;
+        max-width: 36ch;
+        margin: 0 auto;
+        font-size: 0.94rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        color: #fff;
+        text-wrap: balance;
+      }
+      footer .foot-meta {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 7px 10px;
+        margin-top: 11px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      footer .foot-meta .foot-dot {
+        width: 4px; height: 4px;
+        border-radius: 50%;
+        background: rgba(255, 212, 0, 0.75);
+      }
+      footer .foot-handle {
+        padding: 3px 11px;
+        border-radius: 999px;
+        color: var(--yellow);
+        text-decoration: none;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 212, 0, 0.45);
+        transition: background 200ms ease, color 200ms ease, transform 260ms var(--spring);
+        -webkit-tap-highlight-color: transparent;
+      }
+      footer .foot-handle:hover { background: var(--yellow); color: var(--navy-deep); transform: translateY(-1px); }
+      footer .foot-handle:active { transform: scale(0.96); transition-duration: 90ms; }
+      footer .foot-handle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      @media (max-width: 380px) {
+        footer { padding: 22px 18px 24px; border-radius: 26px 26px 0 0; }
+        footer .foot-mark { width: 42px; height: 42px; margin-bottom: 11px; }
+        footer .foot-gear { width: 23px; height: 23px; }
+        footer .foot-name { font-size: 0.9rem; }
+        footer .foot-meta { margin-top: 9px; font-size: 0.78rem; }
+      }
+      @media print {
+        footer {
+          background: #fff;
+          color: var(--muted);
+          box-shadow: inset 0 1px 0 var(--line);
+          border-radius: 0;
+        }
+        footer .foot-name { color: var(--navy); }
+        footer .foot-mark { background: #fff; box-shadow: inset 0 0 0 1.5px #d9a800; }
+        footer .foot-gear { color: #d9a800; animation: none; }
+        footer .foot-ghost { display: none; }
+        footer .foot-handle { color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--line); }
+      }
 
       /* ---------- Entradas e revelações ---------- */
       @media (prefers-reduced-motion: no-preference) {
@@ -4158,8 +4249,10 @@
       </main>
 
       <footer id="pageFooter">
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </div>
 
@@ -4201,8 +4294,10 @@
       </div>
 
       <footer>
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </section>
 
@@ -4227,8 +4322,10 @@
       </div>
       <article class="article-body" id="articleBody"></article>
       <footer>
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </section>
 
@@ -4236,8 +4333,10 @@
      <section id="viewSchool" hidden aria-labelledby="schoolTitle">
       <div id="schoolDetail"></div>
       <footer>
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </section>
 
@@ -4273,8 +4372,10 @@
       </div>
 
       <footer>
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </section>
 
@@ -4329,8 +4430,10 @@
       </div>
 
       <footer>
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </section>
 
@@ -4447,8 +4550,10 @@
       </div>
 
       <footer>
-        <svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg>
-        <div><strong>2ª Diretoria Regional de Educação e Cultura do RN</strong><br />Parnamirim/RN · @2direc_rn</div>
+        <svg class="foot-ghost" aria-hidden="true"><use href="#gear" /></svg>
+        <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
+        <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
+        <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
       </footer>
      </section>
     </div>

@@ -9,14 +9,14 @@
     <meta property="og:description" content="Site, Instagram, contatos da SEEC/RN, endereço e telefone da 2ª Diretoria Regional de Educação e Cultura do RN." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://danilofelipe271177.github.io/links-2direc/" />
-    <meta property="og:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg" />
+    <meta property="og:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg">
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="2ª DIREC — 2ª Diretoria Regional de Educação e Cultura do RN, Parnamirim/RN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="2ª DIREC · Links oficiais" />
     <meta name="twitter:description" content="Site, Instagram, contatos da SEEC/RN, endereço e telefone da 2ª Diretoria Regional de Educação e Cultura do RN." />
-    <meta name="twitter:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg" />
+    <meta name="twitter:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg">
     <meta name="theme-color" content="#171e63" />
     <link rel="icon" href="profile.jpg" />
     <title>2ª DIREC · Links oficiais</title>
@@ -4891,9 +4891,12 @@
            fixado (sim/nao), publicado (sim/nao), autor, fonte.
            Toda publicação exibe a fonte ao final do texto; com a
            coluna fonte vazia, aparece "Fonte: 2ª DIREC".
-           Só aparece publicado=sim; fixados primeiro, depois data
-           decrescente. Enquanto não houver publicação real, a lista
-           mostra exemplos sinalizados com o selo EXEMPLO.
+           Só aparece publicado=sim; fixados primeiro, depois as
+           mais novas no topo (data decrescente). No mesmo dia, a
+           linha mais recente da planilha vem primeiro, logo após
+           as fixadas — a coluna data guarda só o dia, sem hora.
+           Enquanto não houver publicação real, a lista mostra
+           exemplos sinalizados com o selo EXEMPLO.
            ============================================================ */
         var CONFIG = {
           SHEET_ID: "1_lZnVrxWo8Q2ZAZqn8-v9eOLw40_uI9fXckYA9fSsV8",
@@ -4998,12 +5001,12 @@
         function parseDate(v, f) {
           if (v == null || v === "") return null;
           var s = String(v);
-          var m = s.match(/Date\((\d+),(\d+),(\d+)/);
-          if (m) return new Date(+m[1], +m[2], +m[3]);
-          m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-          if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
-          m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-          if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+          var m = s.match(/Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?/);
+          if (m) return new Date(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+          m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+          if (m) return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+          m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+          if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
           if (f) return parseDate(f, null);
           var d = new Date(s);
           return isNaN(d.getTime()) ? null : d;
@@ -5077,12 +5080,22 @@
                   fixado: isYes(val("fixado")),
                   autor: String(val("autor") || "").trim(),
                   fonte: String(val("fonte") || "").trim(),
-                  exemplo: false
+                  exemplo: false,
+                  /* Linha na planilha: publicação nova entra no fim,
+                     então linha maior = mais recente. É o desempate
+                     quando várias saem no mesmo dia. */
+                  ordem: idx
                 });
               });
+              /* Fixadas primeiro; depois, as mais novas no topo.
+                 Empate de data (mesmo dia): a linha mais recente
+                 da planilha vem antes. */
               real.sort(function (a, b) {
                 if (a.fixado !== b.fixado) return a.fixado ? -1 : 1;
-                return (b.data ? b.data.getTime() : 0) - (a.data ? a.data.getTime() : 0);
+                var porData = (b.data ? b.data.getTime() : 0) -
+                  (a.data ? a.data.getTime() : 0);
+                if (porData !== 0) return porData;
+                return (b.ordem || 0) - (a.ordem || 0);
               });
               posts = real.length ? real : EXAMPLE_POSTS.slice();
               loadState = "ready";

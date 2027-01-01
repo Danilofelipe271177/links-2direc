@@ -4046,6 +4046,142 @@
         .contact-card--wide .arrow { width: 34px; height: 34px; }
         .contact-action { min-height: 104px; padding: 13px; }
       }
+
+      /* ---------- VLibras (Libras) ----------
+         O botão oficial flutua na lateral direita, no meio da
+         tela (40px, longe do rodapé e dos botões de baixo), e o
+         aplicativo do avatar só carrega quando a pessoa toca
+         nele. Aqui só ajustamos o foco de teclado para a marca;
+         a identidade azul do VLibras fica como é, para ser
+         reconhecida de imediato. O aviso abaixo só aparece se o
+         serviço externo não carregar — a página segue normal. */
+      :root {
+        --vlibras-btn-focus-visible-outline: 3px solid var(--yellow);
+        --vlibras-btn-focus-visible-shadow: 0 0 0 5px rgba(23, 30, 99, 0.85);
+      }
+      /* Aviso de falha compacto: uma pílula no canto inferior
+         direito que só expande ao tocar — nunca cobre os botões
+         da página nem o rodapé enquanto fechada. */
+      .vlibras-fallback {
+        position: fixed;
+        right: max(12px, calc(50vw - 292px));
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        width: min(300px, calc(100vw - 24px));
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 260ms ease, transform 420ms var(--spring);
+      }
+      .vlibras-fallback[hidden] { display: none; }
+      .vlibras-fallback.show { opacity: 1; transform: translateY(0); }
+      .vlibras-fallback-bar, .vlibras-fallback-panel { pointer-events: auto; }
+      .vlibras-fallback-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        max-width: 100%;
+        padding: 7px 13px 7px 8px;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: #fff;
+        background: linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border: 1.5px solid rgba(255, 212, 0, 0.65);
+        border-radius: 999px;
+        box-shadow: 0 14px 30px rgba(8, 10, 45, 0.42);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 240ms var(--spring);
+      }
+      .vlibras-fallback-bar:hover { transform: translateY(-2px); }
+      .vlibras-fallback-bar:active { transform: scale(0.97); transition-duration: 90ms; }
+      .vlibras-fallback-bar svg {
+        flex: none;
+        width: 15px; height: 15px;
+        color: var(--yellow);
+        transition: transform 300ms var(--spring);
+      }
+      .vlibras-fallback-bar[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .vlibras-fallback-chip {
+        flex: none;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: var(--yellow);
+        color: var(--navy-deep);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .vlibras-fallback-panel {
+        width: 100%;
+        padding: 13px 14px;
+        color: #fff;
+        background: linear-gradient(140deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+        border: 1.5px solid rgba(255, 212, 0, 0.65);
+        border-radius: 18px;
+        box-shadow: 0 18px 38px rgba(8, 10, 45, 0.45);
+      }
+      .vlibras-fallback-panel[hidden] { display: none; }
+      .vlibras-fallback-panel p {
+        margin: 0;
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .vlibras-fallback-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 11px;
+      }
+      .vlibras-retry {
+        min-height: 42px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--navy-deep);
+        background: var(--yellow);
+        border: 0;
+        border-radius: 12px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 220ms var(--spring), background 200ms ease;
+      }
+      .vlibras-retry:hover { background: #ffe45c; transform: translateY(-1px); }
+      .vlibras-retry:active { transform: scale(0.96); transition-duration: 90ms; }
+      .vlibras-dismiss {
+        min-height: 42px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #d6dbff;
+        background: transparent;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        border-radius: 12px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+      }
+      .vlibras-dismiss:hover { color: #fff; border-color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.1); }
+      .vlibras-fallback-bar:focus-visible, .vlibras-retry:focus-visible,
+      .vlibras-dismiss:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      @media print {
+        .vlibras-fallback, #vlibras-access-wrapper { display: none !important; }
+      }
     </style>
   </head>
   <body>
@@ -7982,5 +8118,166 @@
       <span class="call-toast-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
       <span id="callToastText"></span>
     </div>
+
+    <!-- Aviso do VLibras: só aparece se o widget externo não
+         carregar (na prévia isolada, por exemplo). Na página
+         publicada, quem aparece é o botão oficial de Libras. -->
+    <div class="vlibras-fallback" id="vlibrasFallback" hidden>
+      <div class="vlibras-fallback-panel" id="vlibrasFallbackPanel" hidden>
+        <p id="vlibrasFallbackText" role="status"></p>
+        <div class="vlibras-fallback-actions">
+          <button class="vlibras-retry" id="vlibrasRetry" type="button">Tentar de novo</button>
+          <button class="vlibras-dismiss" id="vlibrasDismiss" type="button">Fechar aviso</button>
+        </div>
+      </div>
+      <button class="vlibras-fallback-bar" id="vlibrasFallbackToggle" type="button"
+        aria-expanded="false" aria-controls="vlibrasFallbackPanel"
+        aria-label="VLibras não carregou — ver detalhes e tentar de novo">
+        <span class="vlibras-fallback-chip" aria-hidden="true">Libras</span>
+        <span aria-hidden="true">VLibras não carregou</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+      </button>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        /* ---------- VLibras oficial (tradução para Libras) ----------
+           Carrega sob demanda, sem travar a página: o script do
+           widget (leve) só entra depois que a página abre e o
+           navegador fica ocioso, e o aplicativo do avatar só
+           baixa quando a pessoa toca no botão de Libras. O botão
+           fica fixo fora das telas internas, então vale na página
+           inicial, nas notícias, no calendário e nas escolas.
+           Se o serviço falhar, a página segue normal e um aviso
+           discreto oferece tentar de novo. */
+        var fallback = document.getElementById("vlibrasFallback");
+        var fallbackPanel = document.getElementById("vlibrasFallbackPanel");
+        var fallbackToggle = document.getElementById("vlibrasFallbackToggle");
+        var fallbackText = document.getElementById("vlibrasFallbackText");
+        var retryBtn = document.getElementById("vlibrasRetry");
+        var dismissBtn = document.getElementById("vlibrasDismiss");
+        var host = window.location.hostname;
+        var publishedHost = host === "danilofelipe271177.github.io" ||
+          host === "localhost" || host === "127.0.0.1";
+        var loading = false;
+        var loaded = false;
+        var dismissed = false;
+        var timer = null;
+        var scriptEl = null;
+
+        function widgetReady() {
+          return !!(window.VLibrasWidget && window.VLibrasWidget.initBtn) ||
+            !!document.getElementById("vlibras-access-wrapper");
+        }
+        function showFallback() {
+          if (!fallback || dismissed || loaded) return;
+          fallbackText.textContent = publishedHost
+            ? "O VLibras não carregou agora. Verifique a conexão e tente de novo."
+            : "O VLibras não carregou nesta prévia (ambiente isolado). Na página publicada, o botão de Libras aparece na lateral direita.";
+          if (fallbackPanel) fallbackPanel.hidden = true;
+          if (fallbackToggle) fallbackToggle.setAttribute("aria-expanded", "false");
+          fallback.hidden = false;
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              fallback.classList.add("show");
+            });
+          });
+        }
+        function hideFallback() {
+          if (!fallback) return;
+          fallback.classList.remove("show");
+          fallback.hidden = true;
+        }
+        function positionButton() {
+          /* No celular, o botão fica a 10px da borda direita, no
+             meio da tela — longe do rodapé. Em telas largas, ele
+             encosta na folha da página em vez de ir para a borda
+             distante da janela. */
+          try {
+            var access = window.VLibrasWidget && window.VLibrasWidget.access;
+            if (!access) return;
+            access.style.transition = "none";
+            access.style.right = "max(10px, calc(50vw - 290px))";
+            window.requestAnimationFrame(function () {
+              access.style.transition = "";
+            });
+          } catch (err) { /* posição oficial segue valendo */ }
+        }
+        function succeed() {
+          loaded = true;
+          loading = false;
+          if (timer) { window.clearTimeout(timer); timer = null; }
+          hideFallback();
+          positionButton();
+        }
+        function fail() {
+          loading = false;
+          if (timer) { window.clearTimeout(timer); timer = null; }
+          if (scriptEl && scriptEl.parentNode) {
+            scriptEl.parentNode.removeChild(scriptEl);
+          }
+          scriptEl = null;
+          if (widgetReady()) { succeed(); return; }
+          showFallback();
+        }
+        function load() {
+          if (loading || loaded) return;
+          if (widgetReady()) { succeed(); return; }
+          loading = true;
+          hideFallback();
+          scriptEl = document.createElement("script");
+          scriptEl.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+          scriptEl.async = true;
+          timer = window.setTimeout(function () {
+            if (!loaded) fail();
+          }, 12000);
+          scriptEl.onload = function () {
+            try {
+              new window.VLibras.Widget({
+                rootPath: "https://vlibras.gov.br/app",
+                position: "R"
+              });
+            } catch (err) {
+              fail();
+              return;
+            }
+            if (widgetReady()) succeed();
+            else fail();
+          };
+          scriptEl.onerror = fail;
+          document.body.appendChild(scriptEl);
+        }
+
+        if (fallbackToggle && fallbackPanel) {
+          fallbackToggle.addEventListener("click", function () {
+            var open = fallbackPanel.hidden;
+            fallbackPanel.hidden = !open;
+            fallbackToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        }
+        if (retryBtn) {
+          retryBtn.addEventListener("click", function () {
+            dismissed = false;
+            load();
+          });
+        }
+        if (dismissBtn) {
+          dismissBtn.addEventListener("click", function () {
+            dismissed = true;
+            hideFallback();
+          });
+        }
+
+        function schedule() {
+          if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(load, { timeout: 2500 });
+          } else {
+            window.setTimeout(load, 600);
+          }
+        }
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+      })();
+    </script>
   </body>
 </html>

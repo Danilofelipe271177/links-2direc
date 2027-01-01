@@ -387,6 +387,8 @@
       .tile--blue { background: var(--blue); }
       .tile--soft { background: var(--yellow-soft); color: var(--navy); }
       .tile--whats { background: #0e7a3e; }
+      /* Diário Oficial: azul-marinho profundo com ícone amarelo */
+      .tile--official { background: var(--navy-deep); color: var(--yellow); }
       /* Ponto pulsante do WhatsApp */
       .pulse-dot {
         position: absolute;
@@ -874,7 +876,10 @@
       }
       .teacher-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        /* Quatro atalhos em grade 2×2: cada card ganha largura de
+           sobra para o rótulo inteiro ("Contracheque", "Diário
+           Oficial") sem apertar em 390px nem em 360px. */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         margin: 0; padding: 0; list-style: none;
         container-type: inline-size;
@@ -888,8 +893,8 @@
         align-items: center;
         justify-content: flex-start;
         gap: 6px;
-        min-height: 122px;
-        padding: 14px 4px 12px;
+        min-height: 108px;
+        padding: 14px 10px 12px;
         text-align: center;
         text-decoration: none;
         color: var(--ink);
@@ -4423,6 +4428,15 @@
                 </span>
                 <span class="teacher-name">SEEC/RN</span>
                 <span class="teacher-sub">Portal da Secretaria de Educação</span>
+              </a>
+            </li>
+            <li>
+              <a class="teacher-card" href="https://webdisk.diariooficial.rn.gov.br/" target="_blank" rel="noopener" aria-label="Diário Oficial — Estado do RN (abre em nova aba)">
+                <span class="tile tile--official">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                </span>
+                <span class="teacher-name">Diário Oficial</span>
+                <span class="teacher-sub">Estado do RN</span>
               </a>
             </li>
           </ul>

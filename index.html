@@ -421,15 +421,16 @@
       .arrow svg { width: 17px; height: 17px; }
       .link-card:hover .arrow { transform: translateX(4px); background: var(--yellow-soft); }
 
-      /* ---------- Cards premium (Site e Calendário) ----------
-         Mesma família visual do card "Ver no mapa": o Site fica no
-         gradiente azul-marinho rico com peças amarelas; o Calendário
-         usa esta base e depois inverte para o amarelo premium (ver
-         bloco "Calendário amarelo premium" mais abaixo). Textura
-         temática discreta à direita, ícone grande em squircle, selo
-         pill e seta em círculo. O véu à esquerda garante que o
-         texto nunca compita com a arte. */
-      .link-card--featured,
+      /* ---------- Card premium (só o Calendário) ----------
+         Hierarquia: premium de verdade só onde há prazo — o banner
+         de matrícula e este card do Calendário (amarelo, decisão do
+         usuário; ver bloco "Calendário amarelo premium" mais
+         abaixo, que inverte esta base). Notícias e "Ver no mapa"
+         seguem o padrão claro dos demais cards, para não achatar a
+         leitura com quatro destaques competindo. Textura temática
+         discreta à direita, ícone grande em squircle, selo pill e
+         seta em círculo. O véu à esquerda garante que o texto
+         nunca compita com a arte. */
       .link-card--calendar {
         gap: 12px;
         min-height: 92px;
@@ -445,7 +446,6 @@
           inset 0 1px 0 rgba(255, 255, 255, 0.22);
         color: #fff;
       }
-      .link-card--featured:hover,
       .link-card--calendar:hover {
         transform: translateY(-3px);
         border-color: rgba(255, 212, 0, 0.85);
@@ -453,18 +453,12 @@
           inset 0 1px 0 rgba(255, 255, 255, 0.22);
       }
       /* Textura temática sutil, concentrada à direita */
-      .link-card--featured::before,
       .link-card--calendar::before {
         content: "";
         position: absolute; inset: 0;
         mask-image: linear-gradient(100deg, transparent 34%, #000 80%);
         -webkit-mask-image: linear-gradient(100deg, transparent 34%, #000 80%);
         pointer-events: none;
-      }
-      /* Site: pontilhado de rede/orbe */
-      .link-card--featured::before {
-        background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.3px);
-        background-size: 18px 18px;
       }
       /* Calendário: grade de dias */
       .link-card--calendar::before {
@@ -483,7 +477,6 @@
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%);
       }
       .premium-art--calendar { height: 148px; }
-      .link-card--featured .tile,
       .link-card--calendar .tile {
         z-index: 1;
         width: 54px; height: 54px; border-radius: 17px;
@@ -492,10 +485,8 @@
         box-shadow: 0 10px 22px rgba(255, 212, 0, 0.35),
           inset 0 1px 0 rgba(255, 255, 255, 0.7);
       }
-      .link-card--featured .tile svg,
       .link-card--calendar .tile svg { width: 28px; height: 28px; }
       /* Anel discreto ao redor do squircle (sem pulso: brilho contido) */
-      .link-card--featured .tile::after,
       .link-card--calendar .tile::after {
         content: ""; position: absolute; inset: -5px;
         border-radius: 21px;
@@ -503,50 +494,89 @@
         pointer-events: none;
         transition: inset 280ms var(--spring), border-color 220ms ease;
       }
-      .link-card--featured:hover .tile,
       .link-card--calendar:hover .tile { transform: rotate(-3deg) scale(1.05); }
-      .link-card--featured:hover .tile::after,
       .link-card--calendar:hover .tile::after { inset: -7px; border-color: rgba(255, 212, 0, 0.75); }
-      .link-card--featured .link-text,
       .link-card--calendar .link-text { position: relative; z-index: 1; }
-      .link-card--featured .link-title,
       .link-card--calendar .link-title {
         flex-wrap: wrap; row-gap: 5px; column-gap: 7px;
         font-size: clamp(0.94rem, 4.2vw, 1.05rem);
         font-weight: 800; letter-spacing: -0.01em;
       }
-      .link-card--featured .link-sub,
       .link-card--calendar .link-sub { color: #d6dbff; }
-      /* Card de notícias (opção A): título maior em duas linhas
-         limpas, subtítulo curto embaixo e selo OFICIAL pequeno no
-         canto superior direito — sem linha própria empurrando o
-         título. A seta desce para o canto inferior direito, na
-         mesma coluna do selo, e o card fica mais baixo. */
-      .link-card--featured { padding: 14px 16px; min-height: 88px; }
+      /* Card de notícias com cara editorial de jornal, leve:
+         papel branco pautado à direita (linhas de coluna que
+         somem sob o texto), regra dupla de cabeçalho no topo,
+         manchete serifada, tile quadrado azul-marinho com ícone
+         de jornal e selo OFICIAL como carimbo inclinado. Sem
+         gradiente nem brilho premium — o destaque da página
+         segue com o banner de matrícula e o Calendário. */
+      .link-card--featured {
+        padding-top: 19px;
+        background:
+          repeating-linear-gradient(180deg, transparent 0 9px, rgba(23, 30, 99, 0.08) 9px 10px)
+            right / 34% 100% no-repeat,
+          linear-gradient(90deg, #fff 58%, #fffdf4);
+        border-color: #ddd6bd;
+        border-radius: 14px;
+      }
+      /* Regra dupla de jornal: fio grosso azul-marinho + fio fino */
+      .link-card--featured::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0;
+        height: 7px;
+        background:
+          linear-gradient(var(--navy), var(--navy)) top / 100% 3.5px no-repeat,
+          linear-gradient(rgba(23, 30, 99, 0.45), rgba(23, 30, 99, 0.45)) 0 5.5px / 100% 1px no-repeat;
+        pointer-events: none;
+      }
+      .link-card--featured .tile {
+        border-radius: 7px;
+        background: var(--navy);
+        color: var(--yellow);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 212, 0, 0.55);
+      }
+      .link-card--featured:hover .tile { transform: rotate(0) scale(1.05); }
       .link-card--featured .link-title {
         display: block;
-        font-size: clamp(1rem, 4.55vw, 1.13rem);
-        line-height: 1.22;
-        letter-spacing: -0.015em;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.09rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.24;
+        color: var(--navy-deep);
       }
       .featured-title-line { display: block; }
+      /* Assinatura da redação: caixa-alta miúda sob a manchete */
       .link-card--featured .link-sub {
-        margin-top: 4px;
-        font-size: 0.82rem;
-        font-weight: 600;
-        color: #c9cff5;
+        margin-top: 6px;
+        font-size: 0.69rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
       }
+      /* Selo-carimbo: contorno azul-marinho, leve inclinação */
       .link-card--featured .featured-badge {
         position: absolute;
-        top: 9px; right: 14px;
+        top: 15px; right: 13px;
         z-index: 2;
         padding: 2px 7px;
-        background: rgba(16, 21, 74, 0.72);
+        background: rgba(255, 255, 255, 0.85);
+        border: 1.5px solid var(--navy);
+        border-radius: 4px;
+        color: var(--navy);
         font-size: 0.69rem;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.1em;
+        transform: rotate(-3deg);
       }
-      .link-card--featured .arrow { align-self: flex-end; }
-      .link-card--featured .arrow,
+      .link-card--featured .arrow {
+        align-self: flex-end;
+        border-radius: 9px;
+        background: #fff;
+        border: 1.5px solid var(--navy);
+        color: var(--navy);
+      }
+      .link-card--featured:hover .arrow { background: var(--yellow-soft); }
       .link-card--calendar .arrow {
         position: relative; z-index: 1;
         width: 36px; height: 36px;
@@ -555,7 +585,6 @@
         box-shadow: 0 8px 18px rgba(255, 212, 0, 0.35),
           inset 0 1px 0 rgba(255, 255, 255, 0.7);
       }
-      .link-card--featured:hover .arrow,
       .link-card--calendar:hover .arrow {
         background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400);
         color: var(--navy-deep);
@@ -573,19 +602,16 @@
         line-height: 1.35; white-space: nowrap;
       }
       @media (max-width: 380px) {
-        .link-card--featured { gap: 11px; padding: 13px 14px; min-height: 84px; }
-        .link-card--featured .featured-badge { top: 8px; right: 12px; padding: 2px 7px; }
-        .link-card--featured .tile { width: 50px; height: 50px; border-radius: 16px; }
-        .link-card--featured .tile svg { width: 26px; height: 26px; }
-        .link-card--featured .arrow { width: 33px; height: 33px; }
+        .link-card--featured .featured-badge { top: 14px; right: 11px; padding: 2px 7px; }
+        .map-entry-art { width: 150px; opacity: 0.75; }
         .premium-art { width: 140px; opacity: 0.7; }
         .badge, .cal-state-pill { padding: 2px 8px; }
       }
 
       /* ---------- Banner Matrícula e transferência 2027 ----------
          Destaque direto do prazo vigente, logo abaixo do hero e
-         antes do card de Notícias: azul-marinho profundo (mais
-         escuro que o card de Notícias) com faixa amarela de
+         antes dos demais cards: azul-marinho profundo com faixa
+         amarela de
          urgência no topo e selo sólido com a contagem dinâmica.
          Enquanto o banner está ativo, o card amarelo do
          Calendário fica oculto para não duplicar a contagem;
@@ -2517,8 +2543,8 @@
       }
 
       /* ---------- Calendário e prazos ----------
-         Card premium AMARELO (decisão do usuário): mesmo acabamento
-         da família "Ver no mapa"/Site, invertido — fundo amarelo
+         Card premium AMARELO (decisão do usuário): acabamento
+         premium invertido — fundo amarelo
          rico, texto e peças em azul-marinho. Ícone + texto à
          esquerda; à direita, a contagem regressiva em caixa
          azul-marinho e, abaixo dela, a seta em círculo
@@ -2580,13 +2606,11 @@
         .link-card--calendar .arrow { width: 32px; height: 32px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .link-card--featured:hover,
         .link-card--calendar:hover { transform: none; }
-        .link-card--featured .tile::after,
         .link-card--calendar .tile::after { transition: none; }
       }
       /* Calendário amarelo premium: sobrescreve a base azul-marinho
-         compartilhada com o card do Site (que fica intacto).
+         do bloco premium acima.
          Contraste sobre o amarelo: título/ícone azul-marinho
          profundo (>10:1), subtítulo #343a6e (>6,4:1), eyebrow
          #5c4a00 (>5,2:1); número amarelo sobre caixa azul-marinho
@@ -3226,106 +3250,90 @@
       }
 
       /* ---------- Mapa das escolas (#mapa) ---------- */
-      /* Card de entrada do mapa: único com tratamento cartográfico —
-         grade de mapa, rota e pinos decorativos sobre gradiente
-         azul-marinho rico, com brilho amarelo contido. */
+      /* Card de entrada do mapa com cara cartográfica clara:
+         fundo azul-papel com grade de carta suave, rota
+         tracejada com pinos discretos à direita (arte SVG que
+         some sob o texto), tile circular amarelo e selo como
+         etiqueta de mapa. Leve e compacto — o destaque da
+         página fica com o banner de matrícula e o Calendário. */
       .map-entry {
         position: relative;
         display: flex; align-items: center; gap: 14px;
-        min-height: 84px; margin: 0 0 14px; padding: 16px;
+        min-height: 72px; margin: 0 0 14px; padding: 14px 16px;
         background:
-          radial-gradient(220px 130px at 88% -20%, rgba(255, 212, 0, 0.28), transparent 65%),
-          radial-gradient(260px 180px at 8% 115%, rgba(64, 120, 255, 0.4), transparent 65%),
-          linear-gradient(135deg, #27359e 0%, var(--navy) 52%, var(--navy-deep) 100%);
-        border: 1.5px solid rgba(255, 212, 0, 0.65);
-        border-radius: 22px;
-        box-shadow: 0 16px 34px rgba(23, 30, 99, 0.34),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22);
-        color: #fff; text-decoration: none; overflow: hidden;
+          linear-gradient(rgba(43, 74, 203, 0.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(43, 74, 203, 0.09) 1px, transparent 1px),
+          linear-gradient(100deg, #f7faff 30%, #e9f0ff);
+        background-size: 24px 24px, 24px 24px, 100% 100%;
+        border: 1.5px solid #c3d0f2;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        color: var(--ink); text-decoration: none; overflow: hidden;
         -webkit-tap-highlight-color: transparent;
-        transition: transform 240ms var(--spring), box-shadow 240ms ease;
+        transition: transform 240ms var(--spring), box-shadow 240ms ease, border-color 240ms ease;
       }
-      /* Grade cartográfica sutil (latitude/longitude) */
-      .map-entry::before {
-        content: ""; position: absolute; inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-        background-size: 26px 26px;
-        mask-image: linear-gradient(100deg, transparent 30%, #000 78%);
-        -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 78%);
-        pointer-events: none;
-      }
-      /* Véu para o texto nunca competir com a arte */
-      .map-entry::after {
-        content: ""; position: absolute; inset: 0;
-        background: linear-gradient(90deg, rgba(16, 21, 74, 0.55), transparent 62%);
-        pointer-events: none;
-      }
+      /* Rota tracejada + pinos, concentrada à direita */
       .map-entry-art {
-        position: absolute; right: -6px; top: 50%;
-        width: 168px; height: 112px;
+        position: absolute; right: 0; top: 50%;
+        width: 190px; height: 96px;
         transform: translateY(-50%);
-        opacity: 0.85; pointer-events: none;
+        pointer-events: none;
+        mask-image: linear-gradient(90deg, transparent, #000 46%);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 46%);
+      }
+      .map-entry .tile {
+        position: relative; z-index: 1;
+        border-radius: 50%;
+        background: var(--yellow);
+        color: var(--navy-deep);
+        box-shadow: 0 0 0 4px rgba(255, 212, 0, 0.28), 0 6px 14px rgba(23, 30, 99, 0.16);
+      }
+      .map-entry .link-text, .map-entry .arrow { position: relative; z-index: 1; }
+      .map-entry .arrow {
+        background: #fff;
+        border: 1.5px solid #c3d0f2;
+        box-shadow: 0 4px 10px rgba(23, 30, 99, 0.12);
+      }
+      /* Brilho que varre o card, igual ao dos demais .link-card */
+      .map-entry::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: linear-gradient(105deg, transparent 32%, rgba(255, 212, 0, 0.22) 50%, transparent 68%);
+        transform: translateX(-130%);
+        pointer-events: none;
+      }
+      .map-entry:hover::after, .map-entry:focus-visible::after {
+        transform: translateX(130%);
+        transition: transform 720ms ease;
       }
       .map-entry:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 20px 40px rgba(23, 30, 99, 0.4),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transform: translateY(-3px) scale(1.012);
+        border-color: var(--navy-2);
+        box-shadow: 0 4px 0 rgba(23, 30, 99, 0.08), 0 18px 34px rgba(23, 30, 99, 0.16);
       }
       .map-entry:active { transform: scale(0.98); transition-duration: 90ms; }
       .map-entry:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-      .map-entry .tile {
-        position: relative; z-index: 1;
-        width: 56px; height: 56px; border-radius: 18px;
-        background: linear-gradient(150deg, #ffe45c, var(--yellow) 60%, #f0c400);
-        color: var(--navy-deep);
-        box-shadow: 0 10px 22px rgba(255, 212, 0, 0.35),
-          inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      }
-      .map-entry .tile svg { width: 29px; height: 29px; }
-      /* Anel/pulso discreto ao redor do pino */
-      .map-entry .tile::after {
-        content: ""; position: absolute; inset: -5px;
-        border-radius: 22px;
-        border: 2px solid rgba(255, 212, 0, 0.65);
-        animation: map-entry-pulse 2.8s ease-out infinite;
-        pointer-events: none;
-      }
-      @keyframes map-entry-pulse {
-        0% { transform: scale(0.96); opacity: 0.85; }
-        70% { transform: scale(1.14); opacity: 0; }
-        100% { transform: scale(1.14); opacity: 0; }
-      }
-      .map-entry .link-text { position: relative; z-index: 1; }
-      .map-entry .link-title { flex-wrap: wrap; row-gap: 5px; font-size: 1.06rem; }
+      .map-entry:hover .tile { transform: rotate(-5deg) scale(1.08); }
+      .map-entry:hover .tile svg { transform: scale(1.1); }
+      .map-entry:active .tile { transform: scale(0.94); }
+      .map-entry .link-text { flex: 1; min-width: 0; }
+      .map-entry .link-title { flex-wrap: wrap; row-gap: 5px; }
+      /* Etiqueta de mapa: retângulo branco de borda tracejada */
       .map-entry-badge {
         display: inline-flex; align-items: center;
-        padding: 3px 9px; border-radius: 999px;
-        background: rgba(255, 212, 0, 0.16);
-        border: 1px solid rgba(255, 212, 0, 0.55);
-        color: var(--yellow);
+        padding: 2px 8px; border-radius: 6px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px dashed rgba(23, 30, 99, 0.45);
+        color: var(--navy);
         font-size: 0.69rem; font-weight: 800; letter-spacing: 0.02em;
         line-height: 1.35; white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
-      .map-entry .link-sub { color: #d6dbff; max-width: 235px; }
-      .map-entry .arrow {
-        position: relative; z-index: 1;
-        background: rgba(255, 255, 255, 0.16); color: var(--yellow);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-      }
-      .map-entry:hover .arrow { transform: translateX(4px); background: var(--yellow); color: var(--navy-deep); }
-      @media (max-width: 380px) {
-        .map-entry { gap: 12px; padding: 14px; min-height: 80px; }
-        .map-entry .tile { width: 50px; height: 50px; border-radius: 16px; }
-        .map-entry .tile svg { width: 26px; height: 26px; }
-        .map-entry-art { width: 138px; opacity: 0.65; }
-        .map-entry .link-sub { max-width: 195px; }
-      }
+      .map-entry:hover .arrow { transform: translateX(4px); background: var(--yellow-soft); }
       @media (prefers-reduced-motion: reduce) {
-        .map-entry .tile::after { animation: none; opacity: 0.5; }
         .map-entry, .map-entry .arrow { transition: none; }
         .map-entry:hover { transform: none; }
+        .map-entry::after { display: none; }
       }
       .map-toolbar {
         display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
@@ -4038,16 +4046,8 @@
             </li>
             <li class="rise">
               <a class="link-card link-card--featured" href="#noticias" aria-label="Abrir notícias, avisos e informações oficiais">
-                <svg class="premium-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
-                  <circle cx="130" cy="56" r="44" stroke="rgba(255,255,255,0.14)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>
-                  <use href="#gear" x="92" y="-14" width="112" height="112" color="rgba(255,212,0,0.15)"/>
-                  <g fill="rgba(255,255,255,0.5)">
-                    <circle cx="52" cy="26" r="2.2"/><circle cx="74" cy="88" r="2"/><circle cx="38" cy="64" r="1.8"/>
-                  </g>
-                  <circle cx="82" cy="18" r="3" fill="rgba(255,212,0,0.85)"/>
-                </svg>
-                <span class="tile tile--yellow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+                <span class="tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
                 </span>
                 <span class="link-text">
                   <span class="link-title"><span class="featured-title-line">Notícias, avisos e</span><span class="featured-title-line">informações oficiais</span></span>
@@ -4062,25 +4062,13 @@
             <h3 id="cities-title">Municípios e escolas</h3>
             <p>São <strong>41 escolas estaduais</strong> nos 12 municípios atendidos pela 2ª DIREC. Busque pelo nome, toque nos tracinhos da barra de busca para filtrar por etapa, EJA ou curso técnico, veja todas no mapa, ou toque em um município — e toque numa escola para ver endereço, telefone e etapas ofertadas.</p>
             <a class="map-entry" href="#mapa" aria-label="Ver no mapa — as 41 escolas estaduais nos 12 municípios">
-              <svg class="map-entry-art" viewBox="0 0 168 112" fill="none" aria-hidden="true">
-                <path d="M6 92 C42 78 52 96 82 72 C108 51 118 62 150 34" stroke="rgba(255,212,0,0.55)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
-                <path d="M18 24 C56 34 92 18 128 30 C146 36 156 30 164 22" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
-                <path d="M10 52 C48 44 84 58 122 48 C142 43 154 48 164 42" stroke="rgba(255,255,255,0.12)" stroke-width="1.6"/>
-                <g fill="rgba(255,255,255,0.5)">
-                  <circle cx="34" cy="66" r="2.4"/><circle cx="66" cy="40" r="2"/><circle cx="104" cy="84" r="2.2"/><circle cx="132" cy="58" r="1.8"/>
-                </g>
-                <g transform="translate(82 58)">
-                  <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,212,0,0.92)"/>
-                  <circle cx="0" cy="-7" r="4" fill="#10154a"/>
-                </g>
-                <g transform="translate(140 22) scale(0.72)">
-                  <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,255,255,0.85)"/>
-                  <circle cx="0" cy="-7" r="4" fill="#171e63"/>
-                </g>
-                <g transform="translate(24 84) scale(0.6)">
-                  <path d="M0 14 C-8 4 -11 -1 -11 -7 a11 11 0 1 1 22 0 C11 -1 8 4 0 14Z" fill="rgba(255,255,255,0.6)"/>
-                  <circle cx="0" cy="-7" r="4" fill="#171e63"/>
-                </g>
+              <svg class="map-entry-art" viewBox="0 0 190 96" fill="none" aria-hidden="true">
+                <path d="M6 82 C 46 78, 58 44, 96 48 S 148 30, 176 16" stroke="rgba(23,30,99,0.5)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.5 8"/>
+                <circle cx="96" cy="48" r="4" fill="#fff" stroke="rgba(23,30,99,0.65)" stroke-width="2"/>
+                <path d="M176 4c5.2 0 9 3.8 9 8.6 0 6.4-9 13.4-9 13.4s-9-7-9-13.4C167 7.8 170.8 4 176 4Z" fill="var(--yellow)" stroke="rgba(23,30,99,0.55)" stroke-width="1.6"/>
+                <circle cx="176" cy="12.6" r="3" fill="var(--navy)"/>
+                <path d="M138 74c3.6 0 6.2 2.6 6.2 6 0 4.4-6.2 9.2-6.2 9.2S131.8 84.4 131.8 80c0-3.4 2.6-6 6.2-6Z" fill="#fff" stroke="rgba(23,30,99,0.5)" stroke-width="1.6"/>
+                <circle cx="138" cy="80" r="2.1" fill="rgba(23,30,99,0.7)"/>
               </svg>
               <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <span class="link-text">

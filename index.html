@@ -332,7 +332,6 @@
         overflow: hidden;
         transition: transform 240ms var(--spring), box-shadow 240ms ease, border-color 240ms ease;
         -webkit-tap-highlight-color: transparent;
-        will-change: transform;
       }
       /* Brilho que varre o card */
       .link-card::after {
@@ -2270,7 +2269,7 @@
       .school-share-btn:hover { transform: translateY(-2px) scale(1.03); }
       .school-share-btn:active { transform: scale(0.96); transition-duration: 90ms; }
       .school-share-btn:focus-visible, .school-action:focus-visible,
-      .school-info-link:focus-visible, .school-back-home:focus-visible {
+      .school-back-home:focus-visible {
         outline: 3px solid var(--yellow);
         outline-offset: 3px;
       }
@@ -3237,7 +3236,7 @@
           animation: none !important;
           transition: none !important;
         }
-        .rise, .reveal, .reveal .city-chips li {
+        .rise {
           opacity: 1 !important;
           transform: none !important;
         }
@@ -3949,7 +3948,7 @@
           <div class="avatar-stage">
             <div class="avatar-float">
               <div class="avatar-wrap">
-                <img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="118" height="118" />
+                <img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="118" height="118" fetchpriority="high" />
               </div>
             </div>
           </div>
@@ -4256,7 +4255,7 @@
           </a>
         </div>
         <div class="news-head">
-          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
+          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" decoding="async" /></span>
           <div>
             <h2 id="newsTitle" tabindex="-1">Notícias e <span class="accent">avisos</span></h2>
             <p>Informações oficiais da 2ª DIREC · Parnamirim/RN</p>
@@ -4301,7 +4300,7 @@
           </a>
         </div>
         <div class="news-head">
-          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
+          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" decoding="async" /></span>
           <div>
             <h2>Notícias e <span class="accent">avisos</span></h2>
             <p>Informações oficiais da 2ª DIREC · Parnamirim/RN</p>
@@ -4344,7 +4343,7 @@
           </button>
         </div>
         <div class="news-head">
-          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
+          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" decoding="async" /></span>
           <div>
             <h2 id="calTitle" tabindex="-1">Calendário e <span class="accent">prazos</span></h2>
             <p>Matrícula, transferência, ano letivo e recessos da rede estadual</p>
@@ -4383,7 +4382,7 @@
           </button>
         </div>
         <div class="news-head">
-          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
+          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" decoding="async" /></span>
           <div>
             <h2 id="mapTitle" tabindex="-1">Mapa das <span class="accent">escolas</span></h2>
             <p>41 escolas estaduais nos 12 municípios da 2ª DIREC — toque num pino para ver a escola</p>
@@ -4441,7 +4440,7 @@
           </button>
         </div>
         <div class="news-head">
-          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" /></span>
+          <span class="news-avatar"><img src="profile.jpg" alt="Marca oficial da 2ª DIREC" width="64" height="64" decoding="async" /></span>
           <div>
             <h2 id="contactTitle" tabindex="-1">Fale com a <span class="accent">2ª DIREC</span></h2>
             <p>Escolha o assunto — a conversa abre com a mensagem pronta</p>
@@ -4899,7 +4898,7 @@
         var FALLBACK_IMG = "https://danilofelipe271177.github.io/links-2direc/share.jpg";
         function postImgTag(cls, p, lazy) {
           var src = p.imagem_url || FALLBACK_IMG;
-          return '<img class="' + cls + '" src="' + esc(src) + '" alt=""' +
+          return '<img class="' + cls + '" src="' + esc(src) + '" alt="" decoding="async"' +
             (lazy ? ' loading="lazy"' : "") +
             ' onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'" />';
         }

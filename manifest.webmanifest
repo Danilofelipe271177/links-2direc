@@ -1,0 +1,85 @@
+{
+  "background_color": "#171e63",
+  "categories": [
+    "education",
+    "government"
+  ],
+  "description": "Links oficiais da 2ª DIREC — 2ª Diretoria Regional de Educação e Cultura do RN, com sede em Parnamirim/RN.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "icon-maskable-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": ".",
+  "lang": "pt-BR",
+  "name": "2ª DIREC — Links oficiais",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "2ª DIREC",
+  "shortcuts": [
+    {
+      "description": "Publicações oficiais da 2ª DIREC",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Notícias e avisos",
+      "short_name": "Notícias",
+      "url": "./#noticias"
+    },
+    {
+      "description": "Matrícula, transferência, ano letivo e recessos",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Calendário e prazos",
+      "short_name": "Calendário",
+      "url": "./#calendario"
+    },
+    {
+      "description": "WhatsApp por assunto, com a mensagem já pronta",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Fale com a 2ª DIREC",
+      "short_name": "Fale conosco",
+      "url": "./#fale-conosco"
+    }
+  ],
+  "start_url": ".",
+  "theme_color": "#171e63"
+}

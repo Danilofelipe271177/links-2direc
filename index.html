@@ -19,6 +19,15 @@
     <meta name="twitter:image" content="https://danilofelipe271177.github.io/links-2direc/share.jpg">
     <meta name="theme-color" content="#171e63" />
     <link rel="icon" href="profile.jpg" />
+    <!-- PWA instalável: manifesto e ícones em assets/; o service
+         worker (sw.js na prévia) é publicado na raiz do
+         GitHub Pages como sw.js e registrado no fim da página. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="2ª DIREC" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <title>2ª DIREC · Links oficiais</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1554,6 +1563,108 @@
         transition: opacity 280ms ease, transform 380ms var(--spring);
       }
       .share-feedback.show { opacity: 1; transform: translateY(0); }
+      /* Convite discreto para instalar o aplicativo (PWA). Só
+         aparece quando o navegador oferece a instalação, no
+         iPhone (instruções) ou pelo atalho #instalar; some se o
+         aplicativo já estiver instalado. Mesma família visual
+         do card do QR Code, sem competir com os destaques. */
+      .install-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 18px auto 4px;
+        padding: 16px 40px 16px 16px;
+        text-align: left;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--card-shadow);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 320ms ease, transform 420ms var(--spring);
+      }
+      .install-card[hidden] { display: none; }
+      .install-card.show { opacity: 1; transform: translateY(0); }
+      .install-icon {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        border: 1px solid #ece8d8;
+        object-fit: cover;
+      }
+      .install-text { min-width: 0; flex: 1; }
+      .install-text h2 {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .install-text p {
+        margin: 4px 0 0;
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .install-preview-note {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--line);
+        font-size: 0.78rem;
+      }
+      .install-text p svg {
+        width: 15px;
+        height: 15px;
+        vertical-align: -2px;
+        color: var(--blue);
+      }
+      .install-btn {
+        flex: none;
+        min-height: 46px;
+        padding: 11px 18px;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--navy);
+        border: 2px solid var(--navy);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 220ms ease, transform 260ms var(--spring);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .install-btn:hover { background: var(--navy-2); transform: translateY(-2px); }
+      .install-btn:active { transform: scale(0.97); transition-duration: 90ms; }
+      .install-btn:focus-visible, .install-dismiss:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+      }
+      .install-dismiss {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        color: var(--muted);
+        background: transparent;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .install-dismiss svg { width: 15px; height: 15px; }
+      .install-dismiss:hover { color: var(--navy); background: var(--yellow-soft); }
+      @media (max-width: 430px) {
+        .install-card { flex-wrap: wrap; }
+        .install-btn { width: 100%; }
+      }
+      @media print { .install-card { display: none; } }
       /* Rodapé-assinatura: faixa azul-marinho que fecha a página ecoando
          o topo, com a engrenagem em medalhão e hierarquia em dois níveis. */
       footer {
@@ -4232,6 +4343,26 @@
             Compartilhar esta página
           </button>
           <p class="share-feedback" id="shareFeedback" role="status" aria-live="polite"></p>
+          <!-- Instalação do aplicativo (PWA): o JS no fim da página
+               decide quando mostrar — só quando instalável, no
+               iPhone com as instruções, ou pelo atalho #instalar.
+               Já instalado, o convite não aparece. -->
+          <section class="install-card" id="installCard" aria-labelledby="installTitle" hidden>
+            <img class="install-icon" src="profile.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+            <div class="install-text">
+              <h2 id="installTitle">Instalar aplicativo</h2>
+              <p id="installPitch">Os links oficiais da 2ª DIREC na tela de início do celular, abrindo mesmo sem internet.</p>
+              <p id="installIos" hidden>Toque em <strong>Compartilhar</strong>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                e depois em <strong>Adicionar à Tela de Início</strong>.</p>
+              <p id="installGeneric" hidden>No menu do navegador, toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+              <p class="install-preview-note" id="installPreviewNote" hidden>Prévia: a instalação e o funcionamento sem internet só valem na página publicada.</p>
+            </div>
+            <button class="install-btn" id="installBtn" type="button" hidden>Instalar aplicativo</button>
+            <button class="install-dismiss" id="installDismiss" type="button" aria-label="Agora não — fechar o convite para instalar o aplicativo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </section>
         </div>
       </main>
 
@@ -5094,6 +5225,12 @@
             });
         }
 
+        /* A internet voltou: se a leitura tinha falhado (ex.:
+           aplicativo aberto offline), tenta de novo sozinho. */
+        window.addEventListener("online", function () {
+          if (loadState === "error") loadPosts(true);
+        });
+
         /* ---------- Lista ---------- */
         function visiblePosts() {
           if (!posts) return [];
@@ -5229,9 +5366,12 @@
             return;
           }
           if (loadState === "error") {
+            var offline = navigator.onLine === false;
             postArea.innerHTML = stateBox(ICON_ERROR,
-              "Não foi possível carregar as publicações",
-              "Confira sua conexão e tente de novo. Se continuar, fale com a 2ª DIREC pelo WhatsApp (84) 3644-6418.",
+              offline ? "Você está sem internet" : "Não foi possível carregar as publicações",
+              offline
+                ? "As publicações precisam de conexão para carregar. O restante da página continua funcionando — quando a internet voltar, toque em Tentar de novo."
+                : "Confira sua conexão e tente de novo. Se continuar, fale com a 2ª DIREC pelo WhatsApp (84) 3644-6418.",
               "Tentar de novo", "retryBtn");
             var retry = document.getElementById("retryBtn");
             if (retry) retry.addEventListener("click", function () { loadPosts(true); });
@@ -5303,9 +5443,12 @@
             return;
           }
           if (loadState === "error") {
+            var offlineArt = navigator.onLine === false;
             articleBody.innerHTML = stateBox(ICON_ERROR,
-              "Não foi possível carregar a publicação",
-              "Confira sua conexão e tente de novo.",
+              offlineArt ? "Você está sem internet" : "Não foi possível carregar a publicação",
+              offlineArt
+                ? "Esta publicação precisa de conexão para carregar. Quando a internet voltar, toque em Tentar de novo."
+                : "Confira sua conexão e tente de novo.",
               "Tentar de novo", "retryArticleBtn");
             var r = document.getElementById("retryArticleBtn");
             if (r) r.addEventListener("click", function () { loadPosts(true); });
@@ -7682,6 +7825,132 @@
                 sayShare("Fale com a 2ª DIREC: " + CONTACT_URL);
               }
             }
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        /* ---------- Aplicativo instalável (PWA) ----------
+           O convite só aparece quando o navegador oferece a
+           instalação (beforeinstallprompt: Android/Chrome), no
+           iPhone/iPad com as instruções do Safari, ou pelo
+           atalho #instalar. Já instalado (tela cheia, sem barra
+           do navegador), o convite some. Fechar vale só para
+           esta visita — nada é guardado no aparelho. */
+        var card = document.getElementById("installCard");
+        var btn = document.getElementById("installBtn");
+        var dismiss = document.getElementById("installDismiss");
+        var pitch = document.getElementById("installPitch");
+        var iosText = document.getElementById("installIos");
+        var genericText = document.getElementById("installGeneric");
+        var previewNote = document.getElementById("installPreviewNote");
+        /* Fora do endereço publicado (prévia), o card aparece com
+           o aviso de que instalação/offline só valem publicado;
+           no GitHub Pages, volta a aparecer só quando instalável
+           (ou no iPhone, com as instruções). */
+        var host = window.location.hostname;
+        var publishedHost = host === "danilofelipe271177.github.io" ||
+          host === "localhost" || host === "127.0.0.1";
+        var deferredPrompt = null;
+        var dismissed = false;
+
+        function isStandalone() {
+          return window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: fullscreen)").matches ||
+            window.navigator.standalone === true;
+        }
+        function isIOS() {
+          var ua = window.navigator.userAgent || "";
+          return /iPhone|iPad|iPod/i.test(ua) ||
+            (window.navigator.platform === "MacIntel" &&
+             window.navigator.maxTouchPoints > 1);
+        }
+        function hide() {
+          if (!card) return;
+          card.classList.remove("show");
+          card.hidden = true;
+        }
+        function show(mode) {
+          if (!card) return;
+          btn.hidden = mode !== "prompt";
+          iosText.hidden = mode !== "ios";
+          genericText.hidden = mode !== "generic";
+          if (previewNote) previewNote.hidden = publishedHost;
+          pitch.hidden = false;
+          card.hidden = false;
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              card.classList.add("show");
+            });
+          });
+        }
+        function evaluate() {
+          if (!card || dismissed || isStandalone()) { hide(); return; }
+          if (deferredPrompt) show("prompt");
+          else if (isIOS()) show("ios");
+          else if (window.location.hash === "#instalar" || !publishedHost) show("generic");
+          else hide();
+        }
+
+        window.addEventListener("beforeinstallprompt", function (event) {
+          event.preventDefault();
+          deferredPrompt = event;
+          evaluate();
+        });
+        window.addEventListener("appinstalled", function () {
+          deferredPrompt = null;
+          hide();
+        });
+        if (btn) {
+          btn.addEventListener("click", function () {
+            if (!deferredPrompt) return;
+            var promptEvent = deferredPrompt;
+            deferredPrompt = null;
+            /* Abre o convite nativo de instalação do navegador
+               (API do beforeinstallprompt, não é caixa de diálogo). */
+            var showInstallPrompt = promptEvent.prompt.bind(promptEvent);
+            showInstallPrompt();
+            promptEvent.userChoice.then(function (choice) {
+              /* O convite do navegador só pode ser usado uma vez:
+                 aceito ou recusado, o card sai de cena nesta visita. */
+              if (!choice || choice.outcome !== "accepted") dismissed = true;
+              evaluate();
+            }).catch(function () { dismissed = true; evaluate(); });
+          });
+        }
+        if (dismiss) {
+          dismiss.addEventListener("click", function () {
+            dismissed = true;
+            hide();
+          });
+        }
+        window.addEventListener("hashchange", function () {
+          evaluate();
+          if (window.location.hash === "#instalar" && card && !card.hidden) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+        evaluate();
+        if (window.location.hash === "#instalar" && card && !card.hidden) {
+          window.setTimeout(function () {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 350);
+        }
+
+        /* ---------- Funcionamento offline ----------
+           O service worker só existe no endereço publicado
+           (sw.js na raiz do GitHub Pages; na prévia ele fica em
+           data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIDLCqiBESVJFQyDCtyBMaW5rcyBvZmljaWFpcyDigJQgc2VydmljZSB3b3JrZXIgKFBXQSkKCiAgIFB1YmxpY2HDp8OjbyBubyBHaXRIdWIgUGFnZXM6IGVzdGUgYXJxdWl2byB2YWkgcGFyYSBhIFJBSVogZG8KICAgcmVwb3NpdMOzcmlvIChzdy5qcywgYW8gbGFkbyBkbyBpbmRleC5odG1sKSwgcG9ycXVlIG8gZXNjb3BvCiAgIGRlIHVtIHNlcnZpY2Ugd29ya2VyIMOpIGEgcGFzdGEgb25kZSBlbGUgZXN0w6EuIE8gbWFuaWZlc3RvIGUKICAgb3Mgw61jb25lcyBmaWNhbSBlbSBhc3NldHMvIChhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QpLgoKICAgRXN0cmF0w6lnaWE6CiAgIC0gTmF2ZWdhw6fDo28gKGEgcMOhZ2luYSk6IHJlZGUgcHJpbWVpcm8sIGNhY2hlIGNvbW8gcmVzZXJ2YS4KICAgICBPbmxpbmUsIGEgcGVzc29hIHNlbXByZSB2w6ogYSB2ZXJzw6NvIG1haXMgbm92YSBwdWJsaWNhZGE7CiAgICAgb2ZmbGluZSwgYWJyZSBhIMO6bHRpbWEgdmVyc8OjbyBndWFyZGFkYS4KICAgLSBBcnF1aXZvcyBkYSBwcsOzcHJpYSBww6FnaW5hICjDrWNvbmVzLCBpbWFnZW5zLCBtYW5pZmVzdG8pOgogICAgIGNhY2hlIHByaW1laXJvLCBhdHVhbGl6YW5kbyBlbSBzZWd1bmRvIHBsYW5vLgogICAtIE5vdMOtY2lhcyAocGxhbmlsaGEgZG8gR29vZ2xlKTogcmVkZSBwcmltZWlybzsgb2ZmbGluZSwKICAgICBtb3N0cmEgYSDDumx0aW1hIGxlaXR1cmEgZ3VhcmRhZGEuIFNlbSBsZWl0dXJhIGFudGVyaW9yLAogICAgIGEgcMOhZ2luYSBleGliZSBhIG1lbnNhZ2VtIGFtaWfDoXZlbCBkZSBzZW0gaW50ZXJuZXQuCiAgIC0gRm9udGVzIGUgYmlibGlvdGVjYXMgZXh0ZXJuYXM6IGNhY2hlIHByaW1laXJvLCBjb20KICAgICBhdHVhbGl6YcOnw6NvIGVtIHNlZ3VuZG8gcGxhbm8uCiAgIEFvIHB1YmxpY2FyIHVtYSBtdWRhbsOnYSBncmFuZGUsIHRyb3F1ZSBvIG7Dum1lcm8gZGEgdmVyc8OjbwogICBhYmFpeG8gcGFyYSBsaW1wYXIgY2FjaGVzIGFudGlnb3MuCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKdmFyIENBQ0hFX1ZFUlNJT04gPSAidjEiOwp2YXIgQ0FDSEVfUEFHRSA9ICIyZGlyZWMtcGFnaW5hLSIgKyBDQUNIRV9WRVJTSU9OOwp2YXIgQ0FDSEVfQVNTRVRTID0gIjJkaXJlYy1hcnF1aXZvcy0iICsgQ0FDSEVfVkVSU0lPTjsKdmFyIENBQ0hFX05FV1MgPSAiMmRpcmVjLW5vdGljaWFzLSIgKyBDQUNIRV9WRVJTSU9OOwp2YXIgS05PV05fQ0FDSEVTID0gW0NBQ0hFX1BBR0UsIENBQ0hFX0FTU0VUUywgQ0FDSEVfTkVXU107CgovKiBHdWFyZGFkb3MgasOhIG5hIGluc3RhbGHDp8Ojby4gQ2FkYSB1bSBwb3Igc2k6IHNlIHVtIGNhbWluaG8gbsOjbwogICBleGlzdGlyIG5hIHB1YmxpY2HDp8OjbyAoZXguOiBwcm9maWxlLmpwZyBuYSByYWl6IMOXIGFzc2V0cy8pLAogICBvcyBkZW1haXMgY29udGludWFtIGVudHJhbmRvIGUgYSBpbnN0YWxhw6fDo28gbsOjbyBmYWxoYS4gKi8KdmFyIFBSRUNBQ0hFID0gWwogICIuLyIsCiAgIi4vaW5kZXguaHRtbCIsCiAgIi4vYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9hc3NldHMvaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvaWNvbi01MTIucG5nIiwKICAiLi9hc3NldHMvaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLAogICIuL3Byb2ZpbGUuanBnIiwKICAiLi9hc3NldHMvcHJvZmlsZS5qcGciLAogICIuL3NoYXJlLmpwZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFX1BBR0UpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbCgKICAgICAgICBQUkVDQUNIRS5tYXAoZnVuY3Rpb24gKHVybCkgewogICAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogY2FtaW5obyBhdXNlbnRlOiBzZWd1ZSAqLyB9KTsKICAgICAgICB9KQogICAgICApOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChuYW1lcykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoCiAgICAgICAgbmFtZXMubWFwKGZ1bmN0aW9uIChuYW1lKSB7CiAgICAgICAgICByZXR1cm4gS05PV05fQ0FDSEVTLmluZGV4T2YobmFtZSkgPT09IC0xID8gY2FjaGVzLmRlbGV0ZShuYW1lKSA6IG51bGw7CiAgICAgICAgfSkKICAgICAgKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBwdXRJbkNhY2hlKGNhY2hlTmFtZSwgcmVxdWVzdCwgcmVzcG9uc2UpIHsKICBpZiAoIXJlc3BvbnNlIHx8IChyZXNwb25zZS5zdGF0dXMgIT09IDIwMCAmJiByZXNwb25zZS50eXBlICE9PSAib3BhcXVlIikpIHJldHVybjsKICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgY2FjaGVzLm9wZW4oY2FjaGVOYW1lKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgY2FjaGUucHV0KHJlcXVlc3QsIGNvcHkpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogY2FjaGUgY2hlaW86IHNlZ3VlIHNlbSBndWFyZGFyICovIH0pOwogIH0pOwp9CgovKiBSZWRlIHByaW1laXJvOyBzZW0gcmVkZSwgYSDDumx0aW1hIGPDs3BpYSBndWFyZGFkYS4gKi8KZnVuY3Rpb24gbmV0d29ya0ZpcnN0KHJlcXVlc3QsIGNhY2hlTmFtZSkgewogIHJldHVybiBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgcHV0SW5DYWNoZShjYWNoZU5hbWUsIHJlcXVlc3QsIHJlc3BvbnNlKTsKICAgIHJldHVybiByZXNwb25zZTsKICB9KS5jYXRjaChmdW5jdGlvbiAoZXJyKSB7CiAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICBpZiAoY2FjaGVkKSByZXR1cm4gY2FjaGVkOwogICAgICB0aHJvdyBlcnI7CiAgICB9KTsKICB9KTsKfQoKLyogQ2FjaGUgcHJpbWVpcm8gKGFicmUgcsOhcGlkbyBlIG9mZmxpbmUpLCBhdHVhbGl6YW5kbyBhdHLDoXMuICovCmZ1bmN0aW9uIHN0YWxlV2hpbGVSZXZhbGlkYXRlKHJlcXVlc3QsIGNhY2hlTmFtZSkgewogIHJldHVybiBjYWNoZXMubWF0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgIHB1dEluQ2FjaGUoY2FjaGVOYW1lLCByZXF1ZXN0LCByZXNwb25zZSk7CiAgICAgIHJldHVybiByZXNwb25zZTsKICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgfSk7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwoKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxdWVzdC51cmwpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQogIGlmICh1cmwucHJvdG9jb2wgIT09ICJodHRwczoiICYmIHVybC5wcm90b2NvbCAhPT0gImh0dHA6IikgcmV0dXJuOwoKICAvKiBBIHDDoWdpbmEgZW0gc2k6IHNlbXByZSBhIG1haXMgbm92YSBxdWFuZG8gaMOhIHJlZGUuICovCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIG5ldHdvcmtGaXJzdChyZXF1ZXN0LCBDQUNIRV9QQUdFKS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiLi9pbmRleC5odG1sIikudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBOb3TDrWNpYXM6IGEgcGxhbmlsaGEgcMO6YmxpY2EgbGlkYSBwZWxhIHDDoWdpbmEuICovCiAgaWYgKHVybC5ob3N0bmFtZSA9PT0gImRvY3MuZ29vZ2xlLmNvbSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKG5ldHdvcmtGaXJzdChyZXF1ZXN0LCBDQUNIRV9ORVdTKSk7CiAgICByZXR1cm47CiAgfQoKICAvKiBBcnF1aXZvcyBkYSBwcsOzcHJpYSBww6FnaW5hLiAqLwogIGlmICh1cmwub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoc3RhbGVXaGlsZVJldmFsaWRhdGUocmVxdWVzdCwgQ0FDSEVfQVNTRVRTKSk7CiAgICByZXR1cm47CiAgfQoKICAvKiBGb250ZXMsIGJpYmxpb3RlY2FzIGRvIG1hcGEgZSBpbWFnZW5zIGRhcyBwdWJsaWNhw6fDtWVzOgogICAgIGd1YXJkYWRhcyBkZXBvaXMgZGEgcHJpbWVpcmEgdmlzaXRhLiBBenVsZWpvcyBkbyBtYXBhCiAgICAgKHRpbGUub3BlbnN0cmVldG1hcC5vcmcpIGZpY2FtIGRlIGZvcmEgcGFyYSBuw6NvIGVuY2hlcgogICAgIG8gYXBhcmVsaG87IG8gbWFwYSBjb250aW51YSBwZWRpbmRvIHJlZGUsIGNvbW8gaG9qZS4gKi8KICB2YXIgaXNGb250ID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdzdGF0aWMuY29tIjsKICB2YXIgaXNMaWJyYXJ5ID0gL1wuKD86Y3NzfGpzKSQvaS50ZXN0KHVybC5wYXRobmFtZSk7CiAgdmFyIGlzSW1hZ2UgPSByZXF1ZXN0LmRlc3RpbmF0aW9uID09PSAiaW1hZ2UiICYmCiAgICAgICAgICAgICAgICB1cmwuaG9zdG5hbWUuaW5kZXhPZigidGlsZS4iKSAhPT0gMDsKICBpZiAoaXNGb250IHx8IGlzTGlicmFyeSB8fCBpc0ltYWdlKSB7CiAgICBldmVudC5yZXNwb25kV2l0aChzdGFsZVdoaWxlUmV2YWxpZGF0ZShyZXF1ZXN0LCBDQUNIRV9BU1NFVFMpKTsKICB9Cn0pOwo= e não é registrado, porque o escopo dele
+           não alcançaria a página). Se um dia a página ganhar
+           domínio próprio, acrescente o domínio na lista
+           publishedHost, no começo deste bloco. */
+        if (publishedHost && "serviceWorker" in window.navigator) {
+          window.addEventListener("load", function () {
+            window.navigator.serviceWorker.register("sw.js").catch(function () {
+              /* Sem service worker, a página segue normal online. */
+            });
           });
         }
       })();

@@ -58,7 +58,11 @@
         color: var(--ink);
         background: linear-gradient(160deg, var(--navy-2) 0%, var(--navy) 46%, var(--navy-deep) 100%);
         min-height: 100dvh;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        /* Sem respiro embaixo do corpo: no celular ele virava uma
+           faixa azul-marinho duplicada abaixo do rodapé. A safe-area
+           mora dentro do próprio rodapé (ver footer), que fecha a
+           página encostado na borda inferior. No desktop o respiro
+           continua no @media (min-width: 640px) abaixo. */
         overflow-x: hidden;
       }
       /* ---------- Fundo vivo: aurora + sinapse (desktop) ---------- */
@@ -1665,12 +1669,28 @@
         .install-btn { width: 100%; }
       }
       @media print { .install-card { display: none; } }
+      /* Cada tela ocupa a altura toda da folha e o rodapé assenta
+         no fim dela: em tela curta não sobra papel embaixo do
+         rodapé, e em tela longa o respiro de 30px antes dele vem
+         da margem do bloco anterior. */
+      .sheet > #viewHome,
+      .sheet > section[id^="view"] {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      main, .news-body, .article-body, #schoolDetail { margin-bottom: 30px; }
       /* Rodapé-assinatura: faixa azul-marinho que fecha a página ecoando
-         o topo, com a engrenagem em medalhão e hierarquia em dois níveis. */
+         o topo, com a engrenagem em medalhão e hierarquia em dois níveis.
+         Encosta na borda inferior sem faixa duplicada embaixo: o
+         respiro da safe-area (e da barra inferior do aparelho) entra
+         no padding dele, pintado do mesmo azul-marinho. */
       footer {
         position: relative;
         overflow: hidden;
-        margin-top: 30px;
+        flex: none;
+        margin-top: auto;
         padding: 26px 24px 28px;
         text-align: center;
         color: #c6cbf0;
@@ -1696,11 +1716,14 @@
         box-shadow: inset 0 0 0 1.5px rgba(255, 212, 0, 0.5), 0 8px 18px rgba(8, 10, 45, 0.35);
       }
       footer .foot-gear { width: 25px; height: 25px; color: var(--yellow); }
+      /* Engrenagem decorativa inteira dentro do rodapé, no canto
+         livre ao lado do medalhão — nada cortado vazando pela
+         borda, que no celular parecia peça quebrada. */
       footer .foot-ghost {
         position: absolute;
-        right: -44px; bottom: -58px;
-        width: 158px; height: 158px;
-        color: rgba(255, 255, 255, 0.055);
+        top: 18px; right: 18px;
+        width: 64px; height: 64px;
+        color: rgba(255, 255, 255, 0.07);
         pointer-events: none;
       }
       @media (prefers-reduced-motion: no-preference) {
@@ -1739,7 +1762,10 @@
         background: rgba(255, 212, 0, 0.75);
       }
       footer .foot-handle {
-        padding: 3px 11px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 6px 14px;
         border-radius: 999px;
         color: var(--yellow);
         text-decoration: none;
@@ -1750,10 +1776,18 @@
       footer .foot-handle:hover { background: var(--yellow); color: var(--navy-deep); transform: translateY(-1px); }
       footer .foot-handle:active { transform: scale(0.96); transition-duration: 90ms; }
       footer .foot-handle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      /* Celular: rodapé de ponta a ponta encostado na borda
+         inferior, com a safe-area pintada dentro dele. */
+      @media (max-width: 639.98px) {
+        footer {
+          padding-bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+      }
       @media (max-width: 380px) {
-        footer { padding: 22px 18px 24px; border-radius: 26px 26px 0 0; }
+        footer { padding: 22px 18px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         footer .foot-mark { width: 42px; height: 42px; margin-bottom: 11px; }
         footer .foot-gear { width: 23px; height: 23px; }
+        footer .foot-ghost { top: 14px; right: 14px; width: 54px; height: 54px; }
         footer .foot-name { font-size: 0.9rem; }
         footer .foot-meta { margin-top: 9px; font-size: 0.78rem; }
       }

@@ -1215,6 +1215,268 @@
       .school-search-clear:focus-visible, .school-result:focus-visible, .school-results-clear:focus-visible {
         outline: 3px solid var(--yellow); outline-offset: 2px;
       }
+      /* ---------- Busca global (topo da página principal) ----------
+         Fechada, é só uma lupa discreta: botão circular
+         azul-marinho com ícone amarelo, encostado na borda
+         inferior do hero e alinhado à direita, sem inflar a
+         tela. Ao tocar, o círculo se expande para a esquerda
+         virando a barra completa (pílula branca, lupa em círculo
+         amarelo-claro, foco azul-marinho com anel amarelo) e os
+         resultados abrem num cartão logo abaixo, agrupados por
+         tipo, empurrando o banner — nunca cobrindo o conteúdo.
+         Fechar (X, Esc ou tocar fora sem texto) volta à lupa. */
+      .global-search-wrap {
+        position: relative;
+        z-index: 2;
+        /* Fechada, a lupa monta na borda inferior do hero para
+           quase não empurrar o banner para baixo. */
+        margin: -42px 0 8px;
+        transition: margin 420ms var(--ease-out);
+      }
+      .global-search-wrap.is-open { margin: -27px 0 14px; }
+      .global-search {
+        position: relative;
+        width: 48px; height: 48px;
+        margin-left: auto;
+        border-radius: 999px;
+        background: linear-gradient(150deg, var(--navy-2), var(--navy-deep));
+        border: 1.5px solid var(--yellow);
+        box-shadow: 0 10px 22px rgba(16, 21, 74, 0.35);
+        transition: width 460ms var(--spring), height 360ms var(--ease-out),
+          background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+      }
+      .global-search-wrap.is-open .global-search {
+        width: 100%; height: 54px;
+        background: #fff;
+        border-color: var(--line);
+        box-shadow: 0 14px 30px rgba(16, 21, 74, 0.22);
+      }
+      .global-search-wrap.is-open .global-search:focus-within {
+        border-color: var(--navy-2);
+        box-shadow: 0 16px 34px rgba(16, 21, 74, 0.28);
+      }
+      /* A lupa: alvo de 48px fechada; aberta, vira o ícone da barra */
+      .global-search-toggle {
+        position: absolute; left: 0; top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        width: 100%; height: 100%;
+        display: grid; place-items: center;
+        padding: 0;
+        color: var(--yellow); background: transparent;
+        border: 0; border-radius: 999px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: width 460ms var(--spring), height 360ms var(--ease-out),
+          left 460ms var(--spring), background 260ms ease, color 260ms ease;
+      }
+      .global-search-toggle svg { width: 20px; height: 20px; transition: width 300ms ease, height 300ms ease; }
+      .global-search-toggle:hover { color: #ffe45c; }
+      .global-search-toggle:active { transform: translateY(-50%) scale(0.94); }
+      .global-search-toggle:focus-visible {
+        outline: 3px solid var(--yellow); outline-offset: 3px;
+      }
+      .global-search-wrap.is-open .global-search-toggle {
+        left: 6px;
+        width: 42px; height: 42px;
+        background: var(--yellow-soft);
+        color: var(--navy);
+      }
+      .global-search-wrap.is-open .global-search-toggle svg { width: 19px; height: 19px; }
+      .global-search-wrap.is-open .global-search:focus-within .global-search-toggle {
+        background: var(--yellow); color: var(--navy-deep);
+      }
+      .global-search input {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        padding: 13px 52px 13px 58px;
+        font: inherit;
+        /* 16px: o iPhone não dá zoom ao focar o campo */
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: transparent;
+        border: 0;
+        border-radius: 999px;
+        opacity: 0;
+        transform: translateX(10px);
+        pointer-events: none;
+        transition: opacity 200ms ease, transform 300ms var(--ease-out);
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .global-search-wrap.is-open .global-search input {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+        transition-delay: 130ms, 130ms;
+      }
+      .global-search input::-webkit-search-cancel-button { display: none; }
+      .global-search input::placeholder { color: #5b6285; font-weight: 500; opacity: 1; }
+      .global-search input:focus { outline: none; }
+      .global-search input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+      /* X de fechar: só aparece com a barra aberta */
+      .global-search-clear {
+        position: absolute; right: 7px; top: 50%;
+        z-index: 2;
+        transform: translateY(-50%) scale(0.6);
+        width: 40px; height: 40px;
+        display: grid; place-items: center;
+        padding: 0;
+        color: var(--muted); background: transparent;
+        border: 0; border-radius: 50%; cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 200ms ease, background 200ms ease,
+          opacity 200ms ease, transform 300ms var(--spring);
+      }
+      .global-search-wrap.is-open .global-search-clear {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+        transition-delay: 0ms, 0ms, 160ms, 160ms;
+      }
+      .global-search-clear svg { width: 16px; height: 16px; }
+      .global-search-clear:hover { color: var(--navy-deep); background: var(--yellow-soft); }
+      .global-search-clear:focus-visible, .global-result:focus-visible,
+      .global-empty-clear:focus-visible {
+        outline: 3px solid var(--yellow); outline-offset: 2px;
+      }
+      .global-results {
+        margin-top: 10px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: 0 18px 38px rgba(16, 21, 74, 0.18);
+        overflow: hidden;
+        animation: schools-in 420ms var(--spring) both;
+      }
+      .global-group { padding: 6px 6px 8px; }
+      .global-group + .global-group { border-top: 1px solid #f0eddd; }
+      .global-group-head {
+        display: flex; align-items: center; gap: 8px;
+        margin: 0; padding: 9px 10px 5px;
+        font-size: 0.74rem; font-weight: 800;
+        letter-spacing: 0.07em; text-transform: uppercase;
+        color: var(--navy);
+      }
+      .global-group-icon {
+        flex: none;
+        width: 26px; height: 26px;
+        display: grid; place-items: center;
+        border-radius: 9px;
+        background: var(--yellow-soft);
+        color: var(--navy);
+      }
+      .global-group-icon svg { width: 15px; height: 15px; }
+      .global-group-count {
+        margin-left: auto;
+        min-width: 23px; height: 23px;
+        display: inline-grid; place-items: center;
+        padding: 0 7px; border-radius: 999px;
+        background: var(--yellow-soft); color: var(--navy);
+        font-size: 0.74rem; font-weight: 800; letter-spacing: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .global-result-list { margin: 0; padding: 0; list-style: none; }
+      .global-result-list li + li { border-top: 1px solid #f6f3e4; }
+      .global-result {
+        display: flex; align-items: center; gap: 11px;
+        min-height: 54px;
+        padding: 8px 10px;
+        border-radius: 15px;
+        color: var(--ink);
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 200ms ease;
+      }
+      .global-result:hover, .global-result:active { background: var(--yellow-soft); }
+      .global-result .tile {
+        width: 37px; height: 37px; border-radius: 12px;
+        background: var(--paper); color: var(--navy);
+        border: 1.5px solid var(--line);
+      }
+      .global-result .tile svg { width: 18px; height: 18px; }
+      .global-result:hover .tile { transform: none; background: var(--yellow); color: var(--navy-deep); border-color: var(--yellow); }
+      .global-result-text { flex: 1; min-width: 0; }
+      .global-result-title {
+        display: block;
+        font-size: 0.9rem; font-weight: 700; line-height: 1.32;
+        overflow-wrap: anywhere;
+      }
+      .global-result-sub {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-top: 1px;
+        font-size: 0.78rem; font-weight: 600; line-height: 1.38;
+        color: var(--muted);
+      }
+      .global-result .arrow { width: 29px; height: 29px; }
+      .global-result .arrow svg { width: 14px; height: 14px; }
+      .global-result:hover .arrow { transform: translateX(3px); background: #fff; }
+      .global-more {
+        margin: 0; padding: 7px 10px 4px;
+        font-size: 0.79rem; line-height: 1.45; color: var(--muted);
+      }
+      .global-more strong { color: var(--navy); font-weight: 800; }
+      .global-note {
+        display: flex; align-items: center; gap: 10px;
+        margin: 0; padding: 13px 16px;
+        font-size: 0.85rem; line-height: 1.45; color: var(--muted);
+      }
+      .global-note + .global-group,
+      .global-group + .global-note { border-top: 1px solid #f0eddd; }
+      .global-spinner {
+        flex: none; width: 17px; height: 17px;
+        border-radius: 50%;
+        border: 2.5px solid var(--yellow-soft);
+        border-top-color: var(--navy-2);
+        animation: spin 0.8s linear infinite;
+      }
+      .global-empty { padding: 18px 18px 16px; text-align: center; }
+      .global-empty-icon {
+        width: 46px; height: 46px;
+        display: grid; place-items: center;
+        margin: 0 auto 10px;
+        border-radius: 15px;
+        background: var(--yellow-soft); color: var(--navy);
+      }
+      .global-empty-icon svg { width: 22px; height: 22px; }
+      .global-empty h3 { margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--navy); }
+      .global-empty p {
+        margin: 6px auto 0; max-width: 34ch;
+        font-size: 0.86rem; line-height: 1.52; color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .global-empty p strong { color: var(--navy); }
+      .global-empty-clear {
+        min-height: 44px;
+        margin-top: 13px; padding: 9px 18px;
+        font: inherit; font-size: 0.86rem; font-weight: 800;
+        color: var(--navy-deep); background: var(--yellow);
+        border: 1.5px solid var(--yellow); border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 260ms var(--spring);
+      }
+      .global-empty-clear:hover { transform: translateY(-2px); }
+      .global-empty-clear:active { transform: scale(0.96); transition-duration: 90ms; }
+      /* Prazo vindo da busca global, aceso ao chegar no calendário */
+      .cal-item--search-hit .cal-card {
+        box-shadow: 0 0 0 2.5px var(--yellow), 0 14px 30px rgba(255, 212, 0, 0.35);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .global-results { animation: none; }
+        .global-spinner { animation-duration: 1.6s; }
+        .global-empty-clear:hover { transform: none; }
+        .global-search-wrap, .global-search, .global-search-toggle,
+        .global-search-toggle svg, .global-search input,
+        .global-search-clear { transition: none; }
+        .global-search-toggle:active { transform: translateY(-50%); }
+      }
+
       /* ---------- Filtro inteligente de escolas ----------
          Os filtros moram dentro da barra de pesquisa: o botão de
          três tracinhos (sliders), à direita e dentro da barra, abre
@@ -4249,6 +4511,25 @@
       </header>
 
       <main>
+        <!-- Busca global: fechada, é só a lupa discreta no topo;
+             ao tocar, ela se expande virando a barra completa,
+             um campo só para escolas, notícias e avisos, prazos
+             do calendário e atalhos/serviços. As notícias só são
+             lidas da planilha quando a pessoa começa a buscar. -->
+        <div class="global-search-wrap" id="globalSearchWrap" role="search">
+          <div class="global-search">
+            <button type="button" class="global-search-toggle" id="globalSearchToggle" aria-label="Buscar" aria-expanded="false" aria-controls="globalSearch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <label class="sr-only" id="globalSearchLabel" for="globalSearch" hidden>Buscar em tudo: escola, notícia, prazo ou serviço</label>
+            <input id="globalSearch" type="search" placeholder="Buscar escola, prazo, serviço…" autocomplete="off" enterkeyhint="search" tabindex="-1" aria-hidden="true" aria-controls="globalResults" aria-expanded="false" />
+            <button type="button" class="global-search-clear" id="globalSearchClear" aria-label="Fechar busca" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <p class="sr-only" id="globalSearchStatus" role="status" aria-live="polite"></p>
+          <div class="global-results" id="globalResults" hidden></div>
+        </div>
         <section class="enroll-banner rise" id="enrollBanner" aria-labelledby="enrollTitle">
           <div class="enroll-top">
             <span class="enroll-seal">
@@ -5264,6 +5545,7 @@
 
         var posts = null;          /* null = ainda não carregou */
         var loadState = "idle";    /* idle | loading | ready | error */
+        var postsWaiters = [];     /* busca global aguardando a leitura */
         var activeFilter = "todas";
         var searchTerm = "";
         /* Paginação: 3 publicações por página. Busca e filtro
@@ -5315,6 +5597,13 @@
           return /^https?:\/\//i.test(s) ? s : "";
         }
 
+        function notifyPostsWaiters() {
+          var waiters = postsWaiters.splice(0, postsWaiters.length);
+          waiters.forEach(function (resolve) {
+            resolve({ state: loadState, posts: posts });
+          });
+        }
+
         /* ---------- Leitura da planilha (gviz, sem login) ---------- */
         function loadPosts(force) {
           if (loadState === "loading") return;
@@ -5323,6 +5612,7 @@
             posts = EXAMPLE_POSTS.slice();
             loadState = "ready";
             renderAll();
+            notifyPostsWaiters();
             return;
           }
           loadState = "loading";
@@ -5391,10 +5681,12 @@
               posts = real.length ? real : EXAMPLE_POSTS.slice();
               loadState = "ready";
               renderAll();
+              notifyPostsWaiters();
             })
             .catch(function () {
               loadState = "error";
               renderAll();
+              notifyPostsWaiters();
             });
         }
 
@@ -5776,6 +6068,22 @@
           renderList();
         });
 
+        /* Busca global da página principal: lê as publicações sob
+           demanda (só quando a pessoa busca) e reaproveita a
+           mesma leitura da tela de notícias, sem baixar de novo. */
+        window.DIREC_NEWS = {
+          peek: function () { return { state: loadState, posts: posts }; },
+          ensure: function () {
+            if (loadState === "ready") {
+              return Promise.resolve({ state: loadState, posts: posts });
+            }
+            return new Promise(function (resolve) {
+              postsWaiters.push(resolve);
+              loadPosts(false);
+            });
+          }
+        };
+
         route();
       })();
     </script>
@@ -5937,6 +6245,22 @@
           "escola-estadual-jose-alves-aciole": { nome: "Escola Estadual José Alves Aciole", municipio: "Senador Georgino Avelino", endereco: "Rua Santa Luzia, 355, Carnauba, Senador Georgino Avelino/RN, CEP 59168-000", telefone: "(84) 3248-0139", etapas: ["Ensino Médio"], maps: "-6.15048,-35.14226" },
           "escola-estadual-presidente-tancredo-neves": { nome: "Escola Estadual Presidente Tancredo Neves", municipio: "Vila Flor", endereco: "Rua João Felipe de Oliveira, s/n, Centro, Vila Flor/RN, CEP 59192-000", telefone: "(84) 99116-7291", etapas: ["Ensino Fundamental II", "Ensino Médio"], maps: "-6.31733,-35.0771" },
         };
+
+        /* Busca global da página principal: índice das 41 escolas
+           (nome, município, etapas, EJA e cursos) a partir das
+           mesmas fichas, sem duplicar os dados. */
+        window.DIREC_SCHOOLS = Object.keys(SCHOOL_DETAILS).map(function (slug) {
+          var d = SCHOOL_DETAILS[slug];
+          return {
+            slug: slug,
+            nome: d.nome,
+            municipio: d.municipio,
+            endereco: d.endereco || "",
+            etapas: d.etapas || [],
+            eja: d.eja || [],
+            cursos: (d.cursos || []).map(function (c) { return c.nome; })
+          };
+        });
 
         /* Coordenadas das 41 escolas para o mapa (#mapa): 28 já
            estavam nas fichas; as 13 restantes foram geocodificadas
@@ -7602,6 +7926,21 @@
           return "";
         }
 
+        /* Busca global da página principal: índice dos prazos a
+           partir dos mesmos itens do calendário (encerrados ficam
+           de fora, como na tela do calendário). */
+        window.DIREC_CALENDAR = ITEMS.map(function (item, index) {
+          var group = GROUPS.filter(function (g) { return g.key === item.cat; })[0];
+          return {
+            titulo: item.titulo,
+            desc: item.desc || "",
+            categoria: group ? group.label : "",
+            periodo: fmtRange(item),
+            encerrado: stateOf(item, dayNumber(todayLocal())) === "encerrado",
+            ordem: index
+          };
+        });
+
         /* Próximo prazo: entre os destaques vigentes, o que começa
            (ou termina, se já começou) primeiro. */
         function nextDeadline(todayNum) {
@@ -8126,6 +8465,511 @@
             });
           });
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+
+        /* ============================================================
+           Busca global da página principal
+           Uma lupa discreta no topo que, ao ser tocada, se
+           expande virando a barra de busca: um campo só,
+           buscando em tudo:
+           as 41 escolas (nome, município, etapas, EJA e cursos),
+           notícias/avisos da planilha (título e resumo, lidos sob
+           demanda ao buscar), prazos do calendário e os
+           atalhos/serviços (SIGEduc, Contracheque, SEEC/RN,
+           Diário Oficial, WhatsApp por assunto, matrícula...).
+           Ignora acentos e maiúsculas; resultados agrupados por
+           tipo e cada toque leva direto ao destino. As buscas das
+           telas internas (escolas e publicações) seguem como estão.
+           ============================================================ */
+        var wrap = document.getElementById("globalSearchWrap");
+        var toggleBtn = document.getElementById("globalSearchToggle");
+        var label = document.getElementById("globalSearchLabel");
+        var input = document.getElementById("globalSearch");
+        var clearBtn = document.getElementById("globalSearchClear");
+        var resultsBox = document.getElementById("globalResults");
+        var status = document.getElementById("globalSearchStatus");
+        if (!wrap || !toggleBtn || !input || !clearBtn || !resultsBox) return;
+
+        /* ---------- Lupa que vira barra ----------
+           Fechada, só a lupa aparece (campo e X fora da ordem de
+           tabulação e da leitura assistiva). Abrir expande a
+           barra com animação e já foca o campo — o foco é
+           síncrono no toque, para o teclado do celular abrir
+           junto. Fechar limpa texto e resultados e volta a ser
+           só a lupa; pelo X ou Esc, o foco retorna à lupa. */
+        function searchIsOpen() {
+          return wrap.classList.contains("is-open");
+        }
+        function openSearch() {
+          if (searchIsOpen()) { input.focus(); return; }
+          wrap.classList.add("is-open");
+          toggleBtn.setAttribute("aria-expanded", "true");
+          if (label) label.hidden = false;
+          input.removeAttribute("aria-hidden");
+          input.tabIndex = 0;
+          clearBtn.removeAttribute("aria-hidden");
+          clearBtn.tabIndex = 0;
+          input.focus({ preventScroll: true });
+        }
+        function closeSearch(returnFocus) {
+          if (!searchIsOpen()) return;
+          input.value = "";
+          closeResults();
+          wrap.classList.remove("is-open");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          if (label) label.hidden = true;
+          input.setAttribute("aria-hidden", "true");
+          input.tabIndex = -1;
+          clearBtn.setAttribute("aria-hidden", "true");
+          clearBtn.tabIndex = -1;
+          if (returnFocus) toggleBtn.focus({ preventScroll: true });
+        }
+        toggleBtn.addEventListener("click", openSearch);
+        /* Tocar fora fecha só sem texto: com texto, a busca e os
+           resultados ficam onde estão. O fechamento espera o
+           clique completar, para a página não se mexer debaixo
+           do dedo no meio do toque. */
+        document.addEventListener("click", function (event) {
+          if (!searchIsOpen() || input.value.trim()) return;
+          if (!wrap.contains(event.target)) closeSearch(false);
+        });
+        /* Esc fecha de qualquer ponto da busca (campo ou resultado) */
+        wrap.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && searchIsOpen()) {
+            event.preventDefault();
+            closeSearch(true);
+          }
+        });
+
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        function norm(s) {
+          return String(s == null ? "" : s).toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/\s+/g, " ").trim();
+        }
+
+        /* Ícones na mesma linguagem dos cards da página */
+        function icon(paths) {
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+        }
+        var ICONS = {
+          escola: icon('<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>'),
+          noticia: icon('<path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>'),
+          prazo: icon('<rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 16 2 2 4-4"/>'),
+          servico: icon('<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/>'),
+          cap: icon('<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>'),
+          recibo: icon('<path d="M5 2h14v20l-2.3-1.6L14.4 22l-2.4-1.6L9.6 22l-2.3-1.6L5 22Z"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/>'),
+          predio: icon('<path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 3 9 5H3Z"/>'),
+          chat: icon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>'),
+          lapis: icon('<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>'),
+          pin: icon('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
+          fone: icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>'),
+          onibus: icon('<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 11h16"/><path d="M8 18v2"/><path d="M16 18v2"/><circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" stroke="none"/>'),
+          documento: icon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/>'),
+          megafone: icon('<path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'),
+          camera: icon('<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/>'),
+          livro: icon('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7"/>')
+        };
+        var ARROW = '<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>';
+        var EXTERNAL = '<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>';
+
+        function entry(title, sub, href, opts) {
+          opts = opts || {};
+          return {
+            title: title,
+            sub: sub || "",
+            href: href,
+            external: !!opts.external,
+            icon: opts.icon || "servico",
+            calTitle: opts.calTitle || "",
+            ordem: opts.ordem || 0,
+            hay: norm(title + " " + (sub || "") + " " + (opts.keywords || "")),
+            titleNorm: norm(title),
+            subNorm: norm(sub || "")
+          };
+        }
+
+        /* ---------- Escolas (índice das fichas) ---------- */
+        var schoolEntries = (window.DIREC_SCHOOLS || []).map(function (s) {
+          var ofertas = s.etapas.concat(s.eja, s.cursos);
+          var sub = s.municipio + (ofertas.length ? " · " + ofertas.join(" · ") : "");
+          return entry(s.nome, sub, "#escola/" + s.slug, {
+            icon: "escola",
+            keywords: "escola estadual " + s.municipio + " " + s.endereco + " " + ofertas.join(" ")
+          });
+        });
+
+        /* ---------- Prazos (índice do calendário) ---------- */
+        var calendarEntries = (window.DIREC_CALENDAR || [])
+          .filter(function (item) { return !item.encerrado; })
+          .map(function (item) {
+            var sub = [item.periodo, item.categoria].filter(Boolean).join(" · ");
+            return entry(item.titulo, sub, "#calendario", {
+              icon: "prazo",
+              calTitle: item.titulo,
+              ordem: item.ordem,
+              keywords: item.categoria + " " + item.periodo + " " + item.desc
+            });
+          });
+
+        /* ---------- Atalhos e serviços ----------
+           Lidos dos próprios cards da página (professor, WhatsApp
+           por assunto e sede), para endereço e rótulo nunca
+           divergirem do que está publicado; mais os destinos
+           internos e a matrícula. */
+        var serviceEntries = [];
+        var seenService = {};
+        function addService(title, sub, href, opts) {
+          if (!title || !href) return;
+          var key = norm(title) + "|" + href;
+          if (seenService[key]) return;
+          seenService[key] = true;
+          serviceEntries.push(entry(title, sub, href, opts));
+        }
+        function textOf(el, selector) {
+          var node = el.querySelector(selector);
+          return node ? node.textContent.replace(/\s+/g, " ").trim() : "";
+        }
+        function serviceIcon(title) {
+          var t = norm(title);
+          if (t.indexOf("sigeduc") >= 0 || t.indexOf("vida escolar") >= 0) return "cap";
+          if (t.indexOf("contracheque") >= 0) return "recibo";
+          if (t.indexOf("seec") >= 0) return "predio";
+          if (t.indexOf("diario oficial") >= 0 || t.indexOf("noticias") >= 0) return "noticia";
+          if (t.indexOf("matricula") >= 0) return "lapis";
+          if (t.indexOf("transporte") >= 0) return "onibus";
+          if (t.indexOf("documento") >= 0) return "documento";
+          if (t.indexOf("ouvidoria") >= 0) return "megafone";
+          if (t.indexOf("instagram") >= 0) return "camera";
+          if (t.indexOf("contatos") >= 0) return "livro";
+          if (t.indexOf("mapa") >= 0 || t.indexOf("chegar") >= 0 || t.indexOf("sede") >= 0) return "pin";
+          if (t.indexOf("calendario") >= 0 || t.indexOf("prazo") >= 0) return "prazo";
+          if (t.indexOf("ligar") >= 0) return "fone";
+          return "chat";
+        }
+        function serviceKeywords(title) {
+          var t = norm(title);
+          if (t.indexOf("sigeduc") >= 0) return "gestao escolar portal familia estudante notas frequencia";
+          if (t.indexOf("contracheque") >= 0) return "salario holerite servidor pagamento vencimento";
+          if (t.indexOf("diario oficial") >= 0) return "doe estado rn publicacao portaria ato oficial";
+          if (t.indexOf("seec") >= 0) return "secretaria de educacao portal telefones setores";
+          if (t.indexOf("matricula") >= 0) return "vaga renovacao transferencia inscricao sigeduc";
+          if (t.indexOf("transporte") >= 0) return "onibus rota ponto whatsapp";
+          if (t.indexOf("documento") >= 0) return "declaracao historico certificado whatsapp";
+          if (t.indexOf("vida escolar") >= 0) return "frequencia notas boletim falta whatsapp";
+          if (t.indexOf("ouvidoria") >= 0) return "reclamacao elogio denuncia whatsapp";
+          if (t.indexOf("whatsapp") >= 0) return "contato telefone falar mensagem assunto";
+          if (t.indexOf("mapa") >= 0) return "escolas municipios perto de mim localizacao";
+          if (t.indexOf("calendario") >= 0) return "prazos datas ano letivo recesso feriado";
+          if (t.indexOf("noticias") >= 0) return "avisos informacoes oficiais publicacoes";
+          if (t.indexOf("sede") >= 0 || t.indexOf("chegar") >= 0) return "endereco rua tenente osorio parnamirim como chegar";
+          if (t.indexOf("ligar") >= 0) return "telefone contato 3644-6418";
+          return "";
+        }
+
+        addService("Matrícula e transferência 2027",
+          "Renovação, vaga nova ou mudança de escola pelo SIGEduc",
+          "https://sigeduc.rn.gov.br/",
+          { external: true, icon: "lapis", keywords: serviceKeywords("matricula") });
+        addService("WhatsApp da 2ª DIREC",
+          "Escolha o assunto · (84) 3644-6418", "#fale-conosco",
+          { icon: "chat", keywords: serviceKeywords("whatsapp") });
+        addService("Notícias, avisos e informações oficiais",
+          "Publicações da 2ª DIREC", "#noticias",
+          { icon: "noticia", keywords: serviceKeywords("noticias") });
+        addService("Calendário e prazos",
+          "Matrícula, transferência, ano letivo e recessos", "#calendario",
+          { icon: "prazo", keywords: serviceKeywords("calendario") });
+        addService("Mapa das escolas",
+          "As 41 escolas nos 12 municípios", "#mapa",
+          { icon: "pin", keywords: serviceKeywords("mapa") });
+
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".teacher-card"), function (card) {
+            var title = textOf(card, ".teacher-name");
+            addService(title, textOf(card, ".teacher-sub"),
+              card.getAttribute("href"),
+              { external: true, icon: serviceIcon(title), keywords: serviceKeywords(title) });
+          });
+        Array.prototype.forEach.call(
+          document.querySelectorAll("#viewContact .contact-card"), function (card) {
+            var title = textOf(card, ".link-title");
+            addService(title, "WhatsApp · " + textOf(card, ".link-sub"),
+              card.getAttribute("href"),
+              { external: true, icon: serviceIcon(title), keywords: serviceKeywords(title) + " whatsapp" });
+          });
+        Array.prototype.forEach.call(
+          document.querySelectorAll("#viewHome .link-card"), function (card) {
+            if (card.id === "calHomeCard") return;
+            var title = textOf(card, ".link-title");
+            var href = card.getAttribute("href") || "";
+            if (!/^https?:\/\//.test(href)) return;
+            addService(title, textOf(card, ".link-sub"), href,
+              { external: true, icon: serviceIcon(title), keywords: serviceKeywords(title) });
+          });
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".sede-btn"), function (btn) {
+            var name = textOf(btn, ".sede-btn-name");
+            var title = name === "Como chegar" ? "Como chegar à sede" : name + " para a 2ª DIREC";
+            addService(title, textOf(btn, ".sede-btn-sub"),
+              btn.getAttribute("href"),
+              { external: /^https?:\/\//.test(btn.getAttribute("href") || ""),
+                icon: serviceIcon(title), keywords: serviceKeywords(title) });
+          });
+
+        /* ---------- Notícias (sob demanda) ---------- */
+        var CAT_LABEL = { noticia: "Notícia", aviso: "Aviso", informacao: "Informação" };
+        var newsState = "idle"; /* idle | loading | ready | error */
+        var newsEntries = [];
+        var newsErrorAt = 0;
+        function buildNewsEntries(posts) {
+          return (posts || [])
+            .filter(function (p) { return !p.exemplo; })
+            .map(function (p) {
+              var when = "";
+              if (p.data) {
+                try {
+                  when = p.data.toLocaleDateString("pt-BR",
+                    { day: "numeric", month: "short", year: "numeric" });
+                } catch (e) { when = ""; }
+              }
+              var sub = [CAT_LABEL[p.categoria] || "Publicação", when]
+                .filter(Boolean).join(" · ") + (p.resumo ? " — " + p.resumo : "");
+              return entry(p.titulo, sub, "#noticias/" + encodeURIComponent(p.id), {
+                icon: "noticia",
+                keywords: (CAT_LABEL[p.categoria] || "") + " " + (p.resumo || "") + " " + (p.fonte || "")
+              });
+            });
+        }
+        function ensureNews() {
+          /* Erro não tenta de novo sozinho (sem conexão, viraria um
+             ciclo de leituras): a nova tentativa só vem de uma
+             digitação depois de alguns segundos, no ouvinte do
+             campo abaixo. */
+          if (newsState === "loading" || newsState === "ready" ||
+              newsState === "error") return;
+          if (!window.DIREC_NEWS) { newsState = "error"; return; }
+          var peek = window.DIREC_NEWS.peek();
+          if (peek.state === "ready") {
+            newsState = "ready";
+            newsEntries = buildNewsEntries(peek.posts);
+            return;
+          }
+          newsState = "loading";
+          window.DIREC_NEWS.ensure().then(function (result) {
+            if (result.state === "ready") {
+              newsState = "ready";
+              newsEntries = buildNewsEntries(result.posts);
+            } else {
+              newsState = "error";
+              newsErrorAt = Date.now();
+            }
+            render();
+          });
+        }
+
+        /* ---------- Pontuação e agrupamento ---------- */
+        function score(item, tokens, phrase) {
+          for (var i = 0; i < tokens.length; i++) {
+            if (item.hay.indexOf(tokens[i]) < 0) return -1;
+          }
+          var points = 0;
+          if (item.titleNorm === phrase) points += 120;
+          else if (item.titleNorm.indexOf(phrase) === 0) points += 70;
+          else if (item.titleNorm.indexOf(phrase) >= 0) points += 45;
+          tokens.forEach(function (token) {
+            if (item.titleNorm.indexOf(token) >= 0) points += 12;
+            else if (item.subNorm.indexOf(token) >= 0) points += 4;
+            else points += 1;
+          });
+          return points;
+        }
+        function searchIn(entries, tokens, phrase) {
+          return entries
+            .map(function (item) { return { item: item, points: score(item, tokens, phrase) }; })
+            .filter(function (r) { return r.points >= 0; })
+            .sort(function (a, b) {
+              if (b.points !== a.points) return b.points - a.points;
+              if (a.item.ordem !== b.item.ordem) return a.item.ordem - b.item.ordem;
+              return a.item.title.localeCompare(b.item.title, "pt-BR");
+            })
+            .map(function (r) { return r.item; });
+        }
+
+        var GROUPS = [
+          { key: "escolas", label: "Escolas", icon: "escola", limit: 5,
+            more: function (n) { return "+" + n + (n === 1 ? " escola" : " escolas"); } },
+          { key: "noticias", label: "Notícias e avisos", icon: "noticia", limit: 4,
+            more: function (n) { return "+" + n + (n === 1 ? " publicação" : " publicações"); } },
+          { key: "prazos", label: "Prazos do calendário", icon: "prazo", limit: 4,
+            more: function (n) { return "+" + n + (n === 1 ? " prazo" : " prazos"); } },
+          { key: "servicos", label: "Atalhos e serviços", icon: "servico", limit: 6,
+            more: function (n) { return "+" + n + (n === 1 ? " atalho" : " atalhos"); } }
+        ];
+
+        function resultHtml(item) {
+          return '<li><a class="global-result" href="' + esc(item.href) + '"' +
+            (item.external ? ' target="_blank" rel="noopener"' : "") +
+            (item.calTitle ? ' data-cal-title="' + esc(item.calTitle) + '"' : "") + ">" +
+            '<span class="tile" aria-hidden="true">' + ICONS[item.icon] + "</span>" +
+            '<span class="global-result-text">' +
+              '<span class="global-result-title">' + esc(item.title) + "</span>" +
+              (item.sub ? '<span class="global-result-sub">' + esc(item.sub) + "</span>" : "") +
+            "</span>" + (item.external ? EXTERNAL : ARROW) + "</a></li>";
+        }
+
+        function closeResults() {
+          resultsBox.hidden = true;
+          resultsBox.innerHTML = "";
+          input.setAttribute("aria-expanded", "false");
+          status.textContent = "";
+        }
+
+        function render() {
+          var raw = input.value;
+          var phrase = norm(raw);
+          if (phrase.length < 2) { closeResults(); return; }
+          ensureNews();
+          var tokens = phrase.split(" ").filter(Boolean);
+          var found = {
+            escolas: searchIn(schoolEntries, tokens, phrase),
+            noticias: newsState === "ready" ? searchIn(newsEntries, tokens, phrase) : [],
+            prazos: searchIn(calendarEntries, tokens, phrase),
+            servicos: searchIn(serviceEntries, tokens, phrase)
+          };
+          var total = found.escolas.length + found.noticias.length +
+            found.prazos.length + found.servicos.length;
+
+          /* Grupo com o resultado mais relevante vem primeiro;
+             no empate, vale a ordem escolas → notícias → prazos
+             → atalhos. */
+          var groups = GROUPS.map(function (group, index) {
+            var items = found[group.key];
+            var best = items.length ? score(items[0], tokens, phrase) : -1;
+            return { group: group, items: items, best: best, index: index };
+          }).filter(function (g) { return g.items.length; })
+            .sort(function (a, b) {
+              if (b.best !== a.best) return b.best - a.best;
+              return a.index - b.index;
+            });
+
+          var html = "";
+          if (newsState === "loading") {
+            html += '<p class="global-note"><span class="global-spinner" aria-hidden="true"></span>' +
+              "Buscando também nas notícias e avisos…</p>";
+          }
+          groups.forEach(function (g) {
+            var shown = g.items.slice(0, g.group.limit);
+            var rest = g.items.length - shown.length;
+            html += '<section class="global-group" aria-label="' + esc(g.group.label) + '">' +
+              '<h3 class="global-group-head">' +
+                '<span class="global-group-icon" aria-hidden="true">' + ICONS[g.group.icon] + "</span>" +
+                esc(g.group.label) +
+                '<span class="global-group-count" aria-label="' + g.items.length +
+                  (g.items.length === 1 ? " resultado" : " resultados") + '">' +
+                  g.items.length + "</span>" +
+              "</h3>" +
+              '<ul class="global-result-list">' + shown.map(resultHtml).join("") + "</ul>" +
+              (rest > 0
+                ? '<p class="global-more"><strong>' + esc(g.group.more(rest)) +
+                  "</strong> — continue digitando para refinar.</p>"
+                : "") +
+              "</section>";
+          });
+          if (!total && newsState !== "loading") {
+            html += '<div class="global-empty">' +
+              '<span class="global-empty-icon" aria-hidden="true">' +
+                icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/>') +
+              "</span>" +
+              "<h3>Nada encontrado para “" + esc(raw.trim()) + "”</h3>" +
+              "<p>Tente o nome de uma escola, um prazo como <strong>matrícula</strong> " +
+              "ou um serviço como <strong>contracheque</strong>. A busca ignora acentos.</p>" +
+              '<button type="button" class="global-empty-clear" id="globalEmptyClear">Limpar busca</button>' +
+              "</div>";
+          }
+          if (newsState === "error") {
+            html += '<p class="global-note">Não foi possível buscar nas notícias agora — ' +
+              "confira a conexão e tente de novo.</p>";
+          }
+          resultsBox.innerHTML = html;
+          resultsBox.hidden = false;
+          input.setAttribute("aria-expanded", "true");
+          status.textContent = total
+            ? total + (total === 1 ? " resultado" : " resultados") + " para " + raw.trim()
+            : (newsState === "loading" ? "Buscando…" : "Nenhum resultado para " + raw.trim());
+          var emptyClear = document.getElementById("globalEmptyClear");
+          if (emptyClear) emptyClear.addEventListener("click", clearSearch);
+        }
+
+        /* "Limpar busca" do estado vazio: apaga o texto e segue
+           com a barra aberta, pronta para outra tentativa. */
+        function clearSearch() {
+          input.value = "";
+          closeResults();
+          input.focus();
+        }
+
+        input.addEventListener("input", function () {
+          if (newsState === "error" && Date.now() - newsErrorAt > 10000) {
+            newsState = "idle";
+          }
+          render();
+        });
+        input.addEventListener("focus", function () {
+          if (norm(input.value).length >= 2) render();
+        });
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            var first = resultsBox.querySelector(".global-result");
+            if (first) { event.preventDefault(); first.click(); }
+          } else if (event.key === "ArrowDown") {
+            var firstResult = resultsBox.querySelector(".global-result");
+            if (firstResult) { event.preventDefault(); firstResult.focus(); }
+          }
+        });
+        /* O X fecha a barra inteira e volta a ser só a lupa */
+        clearBtn.addEventListener("click", function () {
+          closeSearch(true);
+        });
+
+        /* Prazo tocado na busca: abre o calendário já rolando até
+           o item, aceso por alguns segundos. */
+        resultsBox.addEventListener("click", function (event) {
+          var link = event.target.closest ? event.target.closest("[data-cal-title]") : null;
+          if (!link) return;
+          var title = link.getAttribute("data-cal-title");
+          var attempts = 0;
+          var timer = setInterval(function () {
+            attempts++;
+            var items = document.querySelectorAll("#viewCalendar .cal-item");
+            var target = null;
+            Array.prototype.forEach.call(items, function (item) {
+              var heading = item.querySelector("h4");
+              if (heading && heading.textContent.trim() === title) target = item;
+            });
+            var view = document.getElementById("viewCalendar");
+            if (target && view && !view.hidden) {
+              clearInterval(timer);
+              target.classList.remove("cal-pending");
+              target.classList.add("cal-in", "cal-item--search-hit");
+              var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+              setTimeout(function () {
+                target.classList.remove("cal-item--search-hit");
+              }, 3000);
+            } else if (attempts > 40) {
+              clearInterval(timer);
+            }
+          }, 60);
+        });
       })();
     </script>
     <div class="call-toast" id="callToast" role="status" aria-live="polite">

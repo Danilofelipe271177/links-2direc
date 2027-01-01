@@ -1995,8 +1995,11 @@
       /* Avisos de publicação nova (notificações push): mesma
          família visual do card de instalação, logo abaixo dele,
          sem competir com os destaques. O JS no fim da página
-         mostra o estado real do aparelho (ativado, bloqueado,
-         não suportado, iPhone sem instalar, prévia). */
+         mostra o estado real do aparelho (bloqueado, não
+         suportado, iPhone sem instalar, prévia). Ativado, o
+         card some da página e só resta o link discreto
+         "Desativar avisos" no rodapé (.foot-push-off); ao
+         desativar, o card volta. */
       .push-card {
         display: flex;
         flex-wrap: wrap;
@@ -2021,7 +2024,6 @@
         color: var(--yellow);
       }
       .push-icon svg { width: 25px; height: 25px; }
-      .push-card.is-active .push-icon { background: var(--yellow); color: var(--navy-deep); }
       .push-text { min-width: 0; flex: 1 1 220px; }
       .push-text h2 {
         margin: 0;
@@ -2039,11 +2041,10 @@
       }
       .push-status { font-weight: 600; color: var(--navy-2); }
       .push-status:empty { display: none; }
-      /* Ações em linha própria, largura total: a folha tem no
+      /* Ação em linha própria, largura total: a folha tem no
          máximo 480px, então botão ao lado do texto (com rótulos
          longos como "Disponível na página publicada") espremeria
-         a leitura. Ativado, "Avisos ativados" e "Desativar
-         avisos" dividem a linha. */
+         a leitura. */
       .push-actions {
         flex: 1 1 100%;
         display: flex;
@@ -2067,34 +2068,11 @@
       }
       .push-btn:hover:not(:disabled) { background: var(--navy-2); transform: translateY(-2px); }
       .push-btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 90ms; }
-      .push-btn:focus-visible, .push-off-btn:focus-visible {
+      .push-btn:focus-visible {
         outline: 3px solid var(--yellow);
         outline-offset: 3px;
       }
       .push-btn:disabled { cursor: default; opacity: 0.75; }
-      .push-card.is-active .push-btn {
-        color: var(--navy-deep);
-        background: var(--yellow);
-        border-color: var(--yellow);
-        opacity: 1;
-      }
-      .push-off-btn {
-        flex: 1;
-        min-height: 46px;
-        padding: 8px 14px;
-        font: inherit;
-        font-size: 0.82rem;
-        font-weight: 700;
-        color: var(--navy);
-        background: transparent;
-        border: 1.5px solid var(--line);
-        border-radius: 999px;
-        cursor: pointer;
-        transition: background 220ms ease, border-color 220ms ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .push-off-btn:hover:not(:disabled) { background: var(--yellow-soft); border-color: var(--navy-2); }
-      .push-off-btn:disabled { cursor: default; opacity: 0.6; }
       @media print { .push-card { display: none; } }
       /* Cada tela ocupa a altura toda da folha e o rodapé assenta
          no fim dela: em tela curta não sobra papel embaixo do
@@ -2203,12 +2181,49 @@
       footer .foot-handle:hover { background: var(--yellow); color: var(--navy-deep); transform: translateY(-1px); }
       footer .foot-handle:active { transform: scale(0.96); transition-duration: 90ms; }
       footer .foot-handle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      /* "Desativar avisos": só aparece com os avisos push
+         ativados (quando o card some da página). Link pequeno
+         e discreto, sem competir com a assinatura. */
+      footer .foot-push-off {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        margin-top: 4px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: rgba(198, 203, 240, 0.85);
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-color: rgba(255, 212, 0, 0.5);
+        text-underline-offset: 3px;
+        transition: color 200ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      footer .foot-push-off:hover:not(:disabled) { color: var(--yellow); }
+      footer .foot-push-off:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+      footer .foot-push-off:disabled { cursor: default; opacity: 0.6; }
+      /* Sem avisos ativados, o link some de verdade: o
+         display:inline-block acima não pode vencer o hidden
+         que o JS alterna conforme o estado. */
+      footer .foot-push-off[hidden] { display: none; }
       /* Celular: rodapé de ponta a ponta encostado na borda
          inferior, com a safe-area pintada dentro dele. */
       @media (max-width: 639.98px) {
         footer {
           padding-bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         }
+        /* No celular o "Desativar avisos" segue a mesma regra
+           do desktop — aparece só com os avisos ativados e
+           some sem eles (quem manda é o hidden). Aqui só a
+           cor se adapta, um pouco mais clara sobre o
+           azul-marinho; nada de esconder sempre. */
+        footer .foot-push-off { color: rgba(198, 203, 240, 0.92); }
       }
       @media (max-width: 380px) {
         footer { padding: 22px 18px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
@@ -2230,6 +2245,7 @@
         footer .foot-gear { color: #d9a800; animation: none; }
         footer .foot-ghost { display: none; }
         footer .foot-handle { color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--line); }
+        footer .foot-push-off { display: none; }
       }
 
       /* ---------- Entradas e revelações ---------- */
@@ -4985,10 +5001,11 @@
             </button>
           </section>
           <!-- Avisos de publicação nova (push): o JS no fim da
-               página decide o estado — ativar, ativado (com
-               desativar), bloqueado, não suportado, iPhone sem
-               o aplicativo instalado ou prévia. Tocar no aviso
-               abre direto a postagem (#noticias/<id>). -->
+               página decide o estado — ativar, bloqueado, não
+               suportado, iPhone sem o aplicativo instalado ou
+               prévia. Ativado, este card some e o "Desativar
+               avisos" fica no rodapé. Tocar no aviso abre direto
+               a postagem (#noticias/<id>). -->
           <section class="push-card" id="pushCard" aria-labelledby="pushTitle">
             <span class="push-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
@@ -5000,7 +5017,6 @@
             </div>
             <div class="push-actions">
               <button class="push-btn" id="pushBtn" type="button">Ativar notificações</button>
-              <button class="push-off-btn" id="pushOffBtn" type="button" hidden>Desativar avisos</button>
             </div>
           </section>
         </div>
@@ -5011,6 +5027,9 @@
         <span class="foot-mark"><svg class="foot-gear" aria-hidden="true"><use href="#gear" /></svg></span>
         <strong class="foot-name">2ª Diretoria Regional de Educação e Cultura do RN</strong>
         <span class="foot-meta">Parnamirim/RN <span class="foot-dot" aria-hidden="true"></span> <a class="foot-handle" href="https://www.instagram.com/2direc_rn/" target="_blank" rel="noopener" aria-label="Instagram da 2ª DIREC: @2direc_rn">@2direc_rn</a></span>
+        <!-- Só com os avisos push ativados: o card some da
+             página e desativar fica aqui, discreto. -->
+        <button class="foot-push-off" id="pushOffBtn" type="button" hidden>Desativar avisos</button>
       </footer>
      </div>
 
@@ -8674,6 +8693,9 @@
            No iPhone/iPad o push só existe com o aplicativo
            instalado na Tela de Início (limitação da Apple);
            sem instalar, o card instrui a instalar primeiro.
+           Ativado, o card desaparece da página e só resta o
+           link "Desativar avisos" no rodapé; ao desativar, o
+           card volta a aparecer.
            Na prévia (fora do endereço publicado) o service
            worker não alcança a página, então o card mostra o
            estado honesto em vez de fingir que ativou. */
@@ -8693,7 +8715,10 @@
         }
         function setPushState(state, statusText) {
           if (!pushCard || !pushBtn) return;
-          pushCard.classList.toggle("is-active", state === "active");
+          /* Ativado, o card some e o "Desativar avisos" do
+             rodapé é o único acesso; nos demais estados o card
+             fica e o link do rodapé some. */
+          pushCard.hidden = state === "active";
           if (pushStatus) pushStatus.textContent = statusText || "";
           if (pushOffBtn) pushOffBtn.hidden = state !== "active";
           var labels = {
@@ -8777,8 +8802,11 @@
             setPushState("default", "");
             return;
           }
-          /* Permissão já concedida: só mostra "ativado" se este
-             aparelho tiver uma inscrição de verdade. */
+          /* Permissão já concedida: só some o card se este
+             aparelho tiver uma inscrição de verdade. Enquanto
+             confere, o card fica escondido para não piscar na
+             tela de quem já ativou. */
+          pushCard.hidden = true;
           pushRegistration().then(function (registration) {
             return registration.pushManager.getSubscription();
           }).then(function (subscription) {
@@ -8864,7 +8892,12 @@
             pushBusy = false;
             pushOffBtn.textContent = "Desativar avisos";
             refreshPushState();
-            if (pushStatus) {
+            if (pushCard && pushCard.hidden) {
+              /* Ainda ativado: o card está escondido, então o
+                 aviso de erro vai no próprio link do rodapé. */
+              pushOffBtn.textContent =
+                "Não foi possível desativar — tocar para tentar de novo";
+            } else if (pushStatus) {
               pushStatus.textContent =
                 "Não foi possível desativar agora. Tente de novo em instantes.";
             }
